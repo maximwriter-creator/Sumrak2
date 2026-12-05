@@ -4,8 +4,7 @@
   "private": true,
   "description": "Сумрак 2096 — лист персонажа и карта «Проект Мекка» (Android через Capacitor)",
   "scripts": {
-    "build:www": "python3 build_www.py",
-    "build:web": "python3 build_www.py && python3 build_web.py"
+    "build:www": "python3 build_www.py"
   },
   "dependencies": {
     "@capacitor/android": "8.5.3",

@@ -52,7 +52,7 @@ select.sel,input.inp,textarea.inp{border:1px solid var(--line);background:var(--
 textarea.inp{width:100%;min-height:70px;resize:vertical;font-family:var(--serif);line-height:1.55}
 .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;margin-top:20px}
 .titlerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:1px solid var(--line);background:var(--panel);border-radius:4px;color:var(--accent);cursor:pointer}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:1px solid var(--line);background:var(--panel);border-radius:3px;color:var(--accent);cursor:pointer}
 .iconbtn:hover{border-color:var(--ink)}
 .toolbar{flex-direction:column;align-items:stretch}
 #charSel{width:100%;flex:none}
@@ -87,7 +87,7 @@ nav.rail button[aria-current="step"]::before{color:var(--accent)}
 .state.pending{background:var(--warn);border-color:var(--warn)}
 main h2{font-family:var(--narrow);font-size:30px;margin:0 0 4px;line-height:1.1}
 .lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin-bottom:16px}
 .card h3{font-family:var(--narrow);font-size:21px;margin:0 0 8px}
 .card h4{font-family:var(--narrow);font-size:17px;margin:14px 0 4px;color:var(--muted)}
 .rules{font-family:var(--serif);font-size:15.5px;line-height:1.62;max-width:72ch}
@@ -103,7 +103,7 @@ details.entry>summary h5{font-size:18px}
 .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--panel);font-weight:700}
 .opt small{color:var(--muted);font-weight:400}
 .rollrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
-.stamp{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:48px;padding:0 12px;border:3px double var(--stamp);color:var(--stamp);font-family:var(--narrow);font-weight:700;font-size:28px;transform:rotate(-4deg);border-radius:4px;background:color-mix(in srgb,var(--stamp) 6%,transparent)}
+.stamp{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:48px;padding:0 12px;border:3px double var(--stamp);color:var(--stamp);font-family:var(--narrow);font-weight:700;font-size:28px;transform:rotate(-4deg);border-radius:3px;background:color-mix(in srgb,var(--stamp) 6%,transparent)}
 .stamp.hit{animation:stamp .38s cubic-bezier(.2,1.6,.4,1)}
 @keyframes stamp{0%{transform:rotate(-12deg) scale(1.9);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.stamp.hit{animation:none}}
@@ -116,18 +116,18 @@ details.entry>summary h5{font-size:18px}
 .statrow{display:grid;grid-template-columns:minmax(0,1fr) 70px 46px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--soft)}
 .statrow .tot{font-family:var(--narrow);font-weight:700;font-size:20px;text-align:right}
 .note{font-size:14px;color:var(--muted)}
-.warnbox{border-left:3px solid var(--warn);padding:6px 10px;background:color-mix(in srgb,var(--warn) 8%,transparent);margin:10px 0;font-size:14.5px}
-.okbox{border-left:3px solid var(--ok);padding:6px 10px;margin:10px 0;font-size:14.5px}
+.warnbox{border-left:3px solid var(--warn);padding:6px 10px;background:color-mix(in srgb,var(--warn) 8%,transparent);margin:10px 0;font-size:14px}
+.okbox{border-left:3px solid var(--ok);padding:6px 10px;margin:10px 0;font-size:14px}
 .choice{border-top:1px dashed var(--line);padding:10px 0 4px;margin-top:8px}
 .choice .q{font-weight:700;margin-bottom:6px}
 .pillset{display:flex;flex-wrap:wrap;gap:6px}
-.pill{border:1px solid var(--line);background:var(--bg);padding:4px 10px;border-radius:20px;cursor:pointer;font-size:14.5px}
+.pill{border:1px solid var(--line);background:var(--bg);padding:4px 10px;border-radius:20px;cursor:pointer;font-size:14px}
 .pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .fxsum{font-family:var(--narrow);font-size:16px;margin-top:10px}
 .fxsum b{color:var(--accent)}
 .navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
 /* sheet */
-.sheet{background:var(--panel);border:1px solid var(--line);padding:22px 26px;border-radius:4px}
+.sheet{background:var(--panel);border:1px solid var(--line);padding:22px 26px;border-radius:3px}
 .sheet h3{font-family:var(--narrow);font-size:23px;margin:26px 0 8px;border-bottom:2px solid var(--ink);padding-bottom:2px}
 .sheet h3:first-child{margin-top:0}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
@@ -145,10 +145,10 @@ details.entry>summary h5{font-size:18px}
 .kv>div{padding:6px 8px;border-bottom:1px solid var(--soft)}
 .kv>div:nth-child(odd){color:var(--muted);font-family:var(--narrow);font-size:16px}
 .trk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.gainbox{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:4px}
+.gainbox{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:3px}
 .trkrow{display:flex;gap:6px;align-items:stretch}
 .trkrow input{flex:1 1 auto;min-width:0}
-.pm{flex:0 0 42px;min-height:42px;border:1px solid var(--line);background:var(--panel);border-radius:4px;font-size:22px;font-weight:700;color:var(--accent);cursor:pointer;line-height:1;padding:0}
+.pm{flex:0 0 42px;min-height:42px;border:1px solid var(--line);background:var(--panel);border-radius:3px;font-size:22px;font-weight:700;color:var(--accent);cursor:pointer;line-height:1;padding:0}
 .pm:hover{border-color:var(--ink)} .pm:active{transform:translateY(1px)}
 .trk .trkl{display:flex;flex-direction:column;font-family:var(--narrow);font-size:15px;color:var(--muted)}
 .trk .trkl input{font-size:20px;font-family:var(--narrow);font-weight:700;width:100%}
@@ -165,28 +165,28 @@ details.entry.flash{animation:flash 1.4s ease-out}
 .talbody{margin-top:6px}
 .talbody.shut{display:none}
 @media print{.talbody.shut{display:block}.taltog .caret{display:none}}
-.calcscreen{max-width:520px;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:10px;min-height:96px}
+.calcscreen{max-width:520px;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin-bottom:10px;min-height:96px}
 .calcexpr{font-family:var(--narrow);font-size:22px;word-break:break-all;min-height:30px}
 .calcres{text-align:right;min-height:46px}
 .calcbig{font-family:var(--narrow);font-weight:700;font-size:40px;color:var(--accent);line-height:1.1}
 .calcbreak{text-align:right;min-height:20px}
 .calckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;max-width:520px}
 .dicekeys{grid-template-columns:repeat(6,1fr)}
-.ck{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:12px 4px;font-family:var(--narrow);font-size:20px;cursor:pointer;min-height:48px}
+.ck{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:12px 4px;font-family:var(--narrow);font-size:20px;cursor:pointer;min-height:48px}
 .ck:hover{border-color:var(--ink)}
 .ck.num{background:var(--bg);font-weight:700}
 .ck.op{color:var(--accent);font-weight:700}
 .ck.fn{color:var(--warn)}
 .ck.die{font-size:17px;font-weight:700}
 .ck.eq{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
-.tempbox{margin-top:8px;padding:6px 10px;border-left:3px solid var(--light);background:color-mix(in srgb,var(--light) 9%,transparent);font-size:14.5px}
-.rollpanel{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;box-shadow:0 8px 28px rgba(10,8,20,.22);z-index:8}
+.tempbox{margin-top:8px;padding:6px 10px;border-left:3px solid var(--light);background:color-mix(in srgb,var(--light) 9%,transparent);font-size:14px}
+.rollpanel{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:3px;padding:12px 14px;box-shadow:0 8px 28px rgba(10,8,20,.22);z-index:8}
 .rollpanel>.inline{flex-wrap:nowrap}
 #rollNow{flex:1;min-width:0}
 @media (max-width:600px){.col-type{display:none}.tbl th,.tbl td{padding:6px 5px}}
 body.panel-open .wrap{padding-bottom:200px}
 .rollpanel .big{font-family:var(--narrow);font-size:15px;color:var(--muted)}
-.rollpanel ol{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);max-height:96px;overflow:auto}
+.rollpanel ol{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted);max-height:96px;overflow:auto}
 .verdict{font-family:var(--narrow);font-size:18px;font-weight:700}
 .verdict.ok{color:var(--ok)} .verdict.bad{color:var(--warn)}
 .hidemods .mods,.hidemods .modsh{display:none!important}
@@ -219,7 +219,7 @@ body.panel-open .wrap{padding-bottom:200px}
 .stbtn .sval{font-weight:700;white-space:nowrap}
 .isbase .stbtn{color:var(--base);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--base) 55%,transparent),0 2px 6px rgba(20,18,30,.12)}
 .stsub{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:28px}
-.smods{font-size:13.5px;line-height:1.4}
+.smods{font-size:13px;line-height:1.4}
 .smods span{display:inline-block;margin-right:6px}
 .smods .pos{color:var(--ok)} .smods .neg{color:var(--warn)}
 @supports (font-size:1cqi){.stbtn{font-size:clamp(11px,calc((100cqi - 44px) / (var(--len) * .54)),24px);letter-spacing:0}}
@@ -238,12 +238,12 @@ details.sec[open]>summary>h3::before{content:"▾"}
 .card details.sec[open]>summary>h3{margin-bottom:8px}
 .sheet details.sec>summary>h3{margin:14px 0 8px}
 #sheet.sheet{background:transparent!important;border:0!important;padding:0!important}
-.sheet details.sec{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 16px;margin:0 0 14px}
+.sheet details.sec{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:12px 16px;margin:0 0 14px}
 .sheet details.sec>summary>h3{margin:0!important;border-bottom:0!important;padding:2px 0!important;font-size:21px}
 .sheet details.sec[open]>summary>h3{margin-bottom:8px!important;border-bottom:0!important;padding-bottom:2px!important}
 @media (max-width:820px){.sheet details.sec{padding:10px 12px}}
 @media print{.sheet details.sec{border:0;padding:0;margin:0 0 10px;background:#fff}}
-.draghandle{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:32px;color:var(--muted);cursor:grab;touch-action:none;border-radius:4px;flex:none}
+.draghandle{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:32px;color:var(--muted);cursor:grab;touch-action:none;border-radius:3px;flex:none}
 .draghandle:hover{color:var(--accent);background:var(--soft)}
 .dragging{opacity:.75;outline:2px dashed var(--accent);outline-offset:2px}
 body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
@@ -269,7 +269,7 @@ details.sec>summary>h3{width:100%}
 #sheet .geartbl td{border:0!important;padding:0!important;min-width:0}
 #sheet .geartbl td:first-child{grid-column:1/-1}
 #sheet .geartbl td:nth-child(2){display:flex;align-items:center;gap:6px}
-#sheet .geartbl td:nth-child(2)::before{content:"Количество";font-size:13.5px;color:var(--muted)}
+#sheet .geartbl td:nth-child(2)::before{content:"Количество";font-size:13px;color:var(--muted)}
 #sheet .geartbl td:nth-child(3){justify-self:end;align-self:center}
 #sheet .wcard,#sheet details.sec .card{background:var(--bg)!important;border:1px solid var(--line);border-radius:6px}
 @media print{#sheet .kvi,#sheet .trk>label,#sheet .trk>.trkl,#sheet details.sec .entry,#sheet .geartbl tr{background:#fff;border-color:#bbb}}
@@ -307,11 +307,11 @@ details.sec>summary>h3{border-bottom:0!important}
 .newdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--chg);box-shadow:0 0 0 3px color-mix(in srgb,var(--chg) 25%,transparent);margin-left:8px;flex:none;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--chg) 10%,transparent)}}
 @media (prefers-reduced-motion:reduce){.newdot{animation:none}}
-.hist{font-size:14.5px;padding:2px 0}.hist.pos{color:var(--ok)}.hist.neg{color:var(--warn)}
+.hist{font-size:14px;padding:2px 0}.hist.pos{color:var(--ok)}.hist.neg{color:var(--warn)}
 .kitopts{display:grid;gap:8px}
 .kitopt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:6px;padding:9px 11px;cursor:pointer}
 .kitopt:hover{border-color:var(--base)}
-.kitopt .note{font-size:13.5px}
+.kitopt .note{font-size:13px}
 .fivebox{margin:12px 0;padding:12px 14px;border:2px solid var(--base);border-radius:8px;background:color-mix(in srgb,var(--base) 12%,transparent);display:flex;flex-direction:column;gap:10px}
 .bigbtn{font-size:17px;padding:11px 16px;background:var(--base)!important;border-color:var(--base)!important;color:#fff!important}
 .statrow{box-sizing:border-box}
@@ -319,7 +319,7 @@ details.sec>summary>h3{border-bottom:0!important}
 .statrow .tot{padding-right:2px}
 .statrow>span:first-child{display:flex;align-items:center;gap:5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:420px){.statgrid .statrow{grid-template-columns:minmax(0,1fr) 62px 32px;gap:6px}.statrow>span:first-child{font-size:15px}}
-@media (max-width:340px){.statgrid .statrow{grid-template-columns:minmax(0,1fr) 56px 28px;gap:5px}.statrow>span:first-child{font-size:13.5px;gap:3px}.statrow.asg,.statrow.unasg{padding:6px 8px 6px 7px}}
+@media (max-width:340px){.statgrid .statrow{grid-template-columns:minmax(0,1fr) 56px 28px;gap:5px}.statrow>span:first-child{font-size:13px;gap:3px}.statrow.asg,.statrow.unasg{padding:6px 8px 6px 7px}}
 .groups .group .opt{overflow-wrap:anywhere;hyphens:auto}
 .statrow.unasg{border-left:4px solid var(--base);padding-left:8px;background:color-mix(in srgb,var(--base) 8%,transparent)}
 .statrow.asg{border-left:4px solid var(--ok);padding-left:8px;background:color-mix(in srgb,var(--ok) 7%,transparent)}
@@ -341,7 +341,7 @@ details.missec>summary h3::before{content:none!important}
 .pips i{width:7px;height:14px;border-radius:2px;border:1px solid var(--accent);display:block}
 .pips i.f{background:var(--accent)}
 .pm.sm{flex:none;min-height:28px;width:28px;font-size:16px}
-.fateval{flex:1 1 auto;min-width:46px;display:flex;align-items:baseline;justify-content:center;gap:2px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font-family:var(--narrow);font-size:20px;padding:4px 2px}
+.fateval{flex:1 1 auto;min-width:46px;display:flex;align-items:baseline;justify-content:center;gap:2px;border:1px solid var(--line);border-radius:3px;background:var(--panel);font-family:var(--narrow);font-size:20px;padding:4px 2px}
 .misonly{display:none}
 body.mis .misonly{display:inline-flex;margin-left:6px}
 body.mis [data-delgear],body.mis #addArs,body.mis #addGear,body.mis .upbtn,body.mis #toggleMods,body.mis .basenote,body.mis #sheet .note.noprint{display:none!important}
@@ -350,8 +350,8 @@ body.mis [data-delgear],body.mis #addArs,body.mis #addGear,body.mis .upbtn,body.
 .editable:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .basestat{color:var(--base);font-weight:700}
 .ownname{border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:left}
-.dmgbtn{border:1.5px solid var(--accent);background:var(--panel);color:var(--accent);border-radius:4px;padding:1px 9px;font-family:var(--narrow);font-weight:700;font-size:17px;cursor:pointer;line-height:1.4}
-.tag{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:1px 9px;font-size:13.5px}
+.dmgbtn{border:1.5px solid var(--accent);background:var(--panel);color:var(--accent);border-radius:3px;padding:1px 9px;font-family:var(--narrow);font-weight:700;font-size:17px;cursor:pointer;line-height:1.4}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:1px 9px;font-size:13px}
 .cfxrow{display:flex;gap:6px;align-items:center;margin-top:6px;min-width:0}
 .cfxrow .sel{flex:1 1 auto;min-width:0}
 .dmgbtn:hover{background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
@@ -360,11 +360,11 @@ body.mis [data-delgear],body.mis #addArs,body.mis #addGear,body.mis .upbtn,body.
 .cfields .inp,.cfields .sel{width:100%;min-width:0;color:var(--ink)}
 .ownname:hover{text-decoration:underline dotted;text-underline-offset:3px}
 .del{border:0;background:none;color:var(--warn);cursor:pointer;font-size:14px}
-.delico{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:4px;flex:none}
+.delico{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:3px;flex:none}
 .delico:hover{background:color-mix(in srgb,var(--warn) 12%,transparent)}
-dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;max-width:min(560px,92vw);padding:18px 20px}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;max-width:min(560px,92vw);padding:18px 20px}
 dialog::backdrop{background:rgba(10,8,20,.45)}
-.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:3px;font-size:14.5px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:3px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 html,body{overflow-x:hidden;max-width:100%}
 .lbl-short{display:none}
@@ -383,7 +383,7 @@ img,svg,canvas{max-width:100%}
   .toolbar .btn{padding:7px 9px;font-size:14px}
   .layout{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
   nav.rail ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;position:static;counter-reset:st}
-  nav.rail button{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px 8px;border-left:0;border-bottom:3px solid transparent;background:var(--panel);border-radius:3px;font-size:13.5px;line-height:1.15;text-align:center;white-space:normal}
+  nav.rail button{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px 8px;border-left:0;border-bottom:3px solid transparent;background:var(--panel);border-radius:3px;font-size:13px;line-height:1.15;text-align:center;white-space:normal}
   nav.rail button::before{font-size:12px}
   nav.rail button[aria-current="step"]{border-bottom-color:var(--accent)}
   nav.rail .state{display:none}
@@ -418,20 +418,20 @@ img,svg,canvas{max-width:100%}
   .stattbl td:nth-child(1){grid-column:1;grid-row:1}
   .stattbl td.big{grid-column:2;grid-row:1;font-size:22px}
   .stattbl td:last-child{grid-column:3;grid-row:1}
-  .stattbl td.mods{grid-column:1/-1;grid-row:2;font-size:13.5px}
+  .stattbl td.mods{grid-column:1/-1;grid-row:2;font-size:13px}
   .stattbl td.mods span{white-space:normal}
   .stattbl td.mods.nomods{display:none}
   .stattbl .rollstat{font-size:16px}
   .geartbl td:first-child{grid-column:1/-1}
   .geartbl td:nth-child(2){display:flex;align-items:center;gap:6px}
-  .geartbl td:nth-child(2)::before{content:"Количество";font-size:13.5px;color:var(--muted)}
+  .geartbl td:nth-child(2)::before{content:"Количество";font-size:13px;color:var(--muted)}
   .geartbl td:nth-child(3){justify-self:end;align-self:center}
   /* снаряжение карточками */
   .geartbl thead{display:none}
   .geartbl,.geartbl tbody{display:block}
   .geartbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--soft);align-items:start}
   .geartbl td{border:0;padding:0;min-width:0}
-  .tbl{font-size:14.5px}
+  .tbl{font-size:14px}
   .tbl th,.tbl td{padding:6px 5px}
   .scroll{overflow-x:visible}
   .calckeys{max-width:none}
@@ -456,7 +456,7 @@ img,svg,canvas{max-width:100%}
 .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;transition:bottom .15s}
 .totop[hidden]{display:none}
 @media print{.totop{display:none}}
-#modeTabs.five button{font-size:13.5px;padding-left:2px;padding-right:2px}
+#modeTabs.five button{font-size:13px;padding-left:2px;padding-right:2px}
 .tshort{display:none}#modeTabs.six .tlong{display:none}#modeTabs.six .tshort{display:inline}
 #modeTabs.six button{font-size:12.5px;letter-spacing:-.01em}
 .gmpm{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
@@ -474,7 +474,7 @@ img,svg,canvas{max-width:100%}
 body.mis #openCat,body.mis [data-unbuy],body.mis [data-buyfree]{display:none!important}
 .geartbl tbody>tr[data-gid]{position:relative}
 .geartbl tbody>tr[data-gid] .gname{padding-right:76px}.peek .geartbl tbody>tr[data-gid] .gname{padding-right:0}
-.gdrag{position:absolute;right:4px;top:4px;width:32px;height:36px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;color:var(--muted);border-radius:4px;user-select:none;-webkit-user-select:none;z-index:1}
+.gdrag{position:absolute;right:4px;top:4px;width:32px;height:36px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;color:var(--muted);border-radius:3px;user-select:none;-webkit-user-select:none;z-index:1}
 .gdrag:hover,.gdrag:focus-visible{color:var(--accent);background:var(--soft)}
 tr.gdragging{opacity:.9;outline:2px dashed var(--accent);outline-offset:-2px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .peek .gdrag{display:none}.peek #sheet .geartbl tbody>tr[data-gid]>td:first-child{padding-right:0!important}
@@ -491,18 +491,18 @@ tr.gdragging{opacity:.9;outline:2px dashed var(--accent);outline-offset:-2px;box
 .peek .gname:disabled{opacity:1}
 .ggrp{border:1px solid var(--line);border-radius:8px;padding:4px 10px 6px;margin:10px 0;background:var(--panel)}
 .ggh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px 0;font:inherit;font-family:var(--narrow);font-size:17px;font-weight:700;color:inherit;cursor:pointer;text-align:left}
-.ggh .ggn{margin-left:auto;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 8px}
+.ggh .ggn{margin-left:auto;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
 .ggrp .geartbl tr{margin:8px 0!important}
 .peek .ggh:disabled{opacity:1}
 @media print{.ggrp{border:0;padding:0;background:none}}
-.gedit{position:absolute;right:40px;top:4px;width:34px;height:36px;display:flex;align-items:center;justify-content:center;border:0;border-radius:4px;background:none;color:var(--muted);cursor:pointer;z-index:1}
+.gedit{position:absolute;right:40px;top:4px;width:34px;height:36px;display:flex;align-items:center;justify-content:center;border:0;border-radius:3px;background:none;color:var(--muted);cursor:pointer;z-index:1}
 .gedit:hover,.gedit:focus-visible{color:var(--accent);background:var(--soft)}
 .gedit[aria-pressed="true"]{color:#fff;background:var(--accent)}
 .peek .gedit{display:none}
 .arssec{font-family:var(--narrow);margin:18px 0 4px;font-size:20px}
 .arsgrp{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}
 .arsgh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:10px 12px;font:inherit;font-family:var(--narrow);font-size:17px;font-weight:700;color:inherit;cursor:pointer;text-align:left}
-.arsgh .ggn{margin-left:auto;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 8px}
+.arsgh .ggn{margin-left:auto;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
 .arsitems{padding:0 10px 8px}
 .arsitems>.entry{margin:8px 0}
 .mstip{font-size:14px;color:var(--muted)}@media print{.mstip{display:none}}
@@ -529,14 +529,14 @@ tr.gdragging{opacity:.9;outline:2px dashed var(--accent);outline-offset:-2px;box
 .cbreact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:8px}.rxpen{font-weight:400;opacity:.85}.rxbox{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .nbpad,.nbtext{font:inherit;font-size:15px;line-height:1.45}
 .nbpad{width:100%;min-height:120px;resize:vertical;box-sizing:border-box}
-.nbitem{border:1px solid var(--line);border-radius:4px;margin:6px 0;background:var(--bg)}
+.nbitem{border:1px solid var(--line);border-radius:3px;margin:6px 0;background:var(--bg)}
 .nbhd{display:flex;align-items:center;gap:6px}.nbitem>.nbhd{padding:4px 6px 4px 4px}
 .nbtog{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:7px 6px;cursor:pointer}
 .nbtog .caret{color:var(--accent);flex:none}.nbtitle{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nbdate{flex:none}
-.pedit{width:36px;height:36px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:4px;background:none;color:var(--muted);cursor:pointer}
+.pedit{width:36px;height:36px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:3px;background:none;color:var(--muted);cursor:pointer}
 .pedit:hover,.pedit:focus-visible{color:var(--accent);background:var(--soft)}
 .nbbody{padding:0 12px 12px}.nbtext{width:100%;min-height:140px;resize:vertical;box-sizing:border-box}
-.nbview{white-space:pre-wrap;cursor:text;padding:8px 10px;border-radius:4px;border:1px dashed transparent;min-height:1.5em;line-height:1.45}
+.nbview{white-space:pre-wrap;cursor:text;padding:8px 10px;border-radius:3px;border:1px dashed transparent;min-height:1.5em;line-height:1.45}
 .nbview:hover{border-color:var(--line);background:var(--soft)}.nbpadv{border:1px solid var(--line);background:var(--bg);min-height:48px}
 .mangrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px}.manrow{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}.manrow .inp{width:72px;box-sizing:border-box}.mann{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gmtabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}
@@ -549,10 +549,10 @@ tr.gdragging{opacity:.9;outline:2px dashed var(--accent);outline-offset:-2px;box
 .lcard:hover{border-color:var(--accent)}.lcard.lsec{padding:16px 14px}.ltxt{display:flex;flex-direction:column;gap:3px;min-width:0}.ltxt b{font-size:17px;font-family:var(--narrow)}
 .lthumb{width:72px;height:72px;flex:none;object-fit:cover;border-radius:6px;background:var(--soft)}.lnoimg{display:block}
 .loreart{max-width:720px;margin:10px auto 0;line-height:1.6;font-size:16.5px}.loreart h2{font-family:var(--narrow);margin:8px 0 4px}.loreart h3{font-family:var(--narrow);margin:22px 0 6px}
-.loreart figure{margin:16px 0}.loreart img{display:block;width:100%;height:auto;border-radius:8px}.loreart figcaption{font-size:13.5px;color:var(--muted);text-align:center;margin-top:6px;font-style:italic}
+.loreart figure{margin:16px 0}.loreart img{display:block;width:100%;height:auto;border-radius:8px}.loreart figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px;font-style:italic}
 .loreart blockquote{margin:12px 0;padding:6px 14px;border-left:3px solid var(--accent);color:var(--muted)}
 .skiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin:14px 0 -4px}
-.cbwtitle{font-weight:700;margin:12px 0 4px;font-family:var(--narrow);cursor:pointer}.cbdebt{font-size:13px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:10px;padding:1px 7px}.cbw{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.cbwtitle{font-weight:700;margin:12px 0 4px;font-family:var(--narrow);cursor:pointer}.cbdebt{font-size:13px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:6px;padding:1px 7px}.cbw{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
 .cbwrow{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg)}.cbwhd{display:flex;flex-direction:column;gap:2px}.cbwbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .dmgbig{font-size:19px;font-family:var(--narrow)}
 .enthd{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:nowrap}
@@ -585,7 +585,7 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:no
 .rlog li{display:block;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .rlog li:last-child{border-bottom:0}
 .rlog .rlt{display:inline-block;min-width:44px;margin-right:6px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
-.rlog li.fresh{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:4px;padding-left:6px;padding-right:6px}
+.rlog li.fresh{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:3px;padding-left:6px;padding-right:6px}
 
 /* ---- подсказки по кнопке ---- */
 .hint{margin:8px 0}
@@ -594,7 +594,7 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:no
 .hintbtn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent);font-family:var(--narrow);font-size:16px;cursor:pointer;user-select:none}
 .hintbtn .ico{width:20px;height:20px}
 .hint[open]>.hintbtn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.hintbody{margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--soft);border-radius:4px;font-size:15px;line-height:1.45}
+.hintbody{margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--soft);border-radius:3px;font-size:15px;line-height:1.45}
 .hintbody p{margin:0 0 6px}.hintbody p:last-child{margin-bottom:0}
 .hintbody .hsub{font-weight:700;margin-top:8px}
 /* ---- раскрывающиеся заголовки ---- */
@@ -696,7 +696,7 @@ body.camp .layout{margin-top:0}
 .dangerrow{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .dangerrow .btn{flex:none}
 header.top .modebar{flex:1 0 100%;order:3;margin-top:4px}
-#modeTabs{display:grid!important;width:100%;border-radius:4px}
+#modeTabs{display:grid!important;width:100%;border-radius:3px}
 #modeTabs button{min-height:44px;font-size:17px!important;letter-spacing:0!important;padding:10px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #modeTabs .tlong{display:none!important}#modeTabs .tshort{display:inline!important}
 @media (max-width:560px){#modeTabs button{font-size:15px!important;padding:10px 2px!important}}
@@ -709,7 +709,7 @@ header.top .modebar{flex:1 0 100%;order:3;margin-top:4px}
 .sheetacts details.more>summary::-webkit-details-marker{display:none}
 .sheetacts details.more>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .sheetacts details.more[open]>summary{border-color:var(--ink)}
-.morepop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;gap:6px;min-width:230px;max-width:calc(100vw - 32px);padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(10,8,20,.25)}
+.morepop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;gap:6px;min-width:230px;max-width:calc(100vw - 32px);padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:3px;box-shadow:0 8px 24px rgba(10,8,20,.25)}
 .morepop .btn{width:100%;text-align:left}
 .upbtn .upcost{white-space:nowrap}
 .secsum{margin-left:auto;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -735,8 +735,8 @@ details.sec>summary>h3 .secsum+.draghandle{margin-left:10px}
 :root[data-theme="dark"]{--chg:#3FC27F;--crit:#E2BE57}
 
 /* досье */
-.dossier{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;margin:0 0 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gc,var(--accent));border-radius:4px;position:relative}
-.dsph{position:relative;width:96px;height:96px;border-radius:4px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.dossier{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;margin:0 0 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gc,var(--accent));border-radius:3px;position:relative}
+.dsph{position:relative;width:96px;height:96px;border-radius:3px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 .dsph img{width:100%;height:100%;object-fit:cover;display:block}
 .dsinit{font-family:var(--narrow);font-weight:700;font-size:36px;color:var(--muted);letter-spacing:.04em}
 .dsedit{position:absolute;left:0;right:0;bottom:0;padding:3px 0;text-align:center;font-size:12px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--ink);opacity:0;transition:opacity .15s ease}
@@ -745,16 +745,16 @@ details.sec>summary>h3 .secsum+.draghandle{margin-left:10px}
 .dsbody{min-width:0;display:flex;flex-direction:column;gap:6px}
 .dsk{font-family:var(--narrow);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .dsname{font-family:var(--narrow);font-weight:700;font-size:26px;line-height:1.1;overflow-wrap:anywhere}
-.dsmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14.5px;color:var(--muted)}
+.dsmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted)}
 .dsmeta b{color:var(--ink)}
 .dsgrp{color:var(--gc,var(--accent))!important;font-weight:700}
 .dsdel{position:absolute;top:10px;right:12px}
 @media (max-width:560px){.dossier{grid-template-columns:72px minmax(0,1fr);gap:10px 12px;padding:12px}.dsph{width:72px;height:72px}.dsname{font-size:21px}.dsdel{position:static;grid-column:1/-1;justify-self:start}}
 
 /* шкала кармы */
-.kbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin:2px 0}
+.kbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin:2px 0}
 .kbar b{color:var(--ink)}
-.ktrack{position:relative;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.ktrack{position:relative;height:8px;border-radius:3px;background:var(--soft);overflow:hidden}
 .ktrack i{position:absolute;top:0;bottom:0;transition:width .3s cubic-bezier(.23,1,.32,1)}
 .ktrack .kL{right:50%;background:var(--light)}
 .ktrack .kD{left:50%;background:var(--dark)}
@@ -763,9 +763,9 @@ details.sec>summary>h3 .secsum+.draghandle{margin-left:10px}
 details.sec .kbar{margin:0 0 10px}
 
 /* полоса ОЗ */
-.hpbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin:2px 0}
+.hpbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin:2px 0}
 .hpbar b{color:var(--ink)}
-.htrack{position:relative;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.htrack{position:relative;height:8px;border-radius:3px;background:var(--soft);overflow:hidden}
 .htrack i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);transition:width .3s cubic-bezier(.23,1,.32,1)}
 .htrack em{position:absolute;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
 .hpbar.heavy .htrack i{background:var(--warn)}
@@ -778,11 +778,11 @@ html,body{overflow-x:clip}
 .mstrip{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:8px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px}
 .msini{border-color:var(--accent)}.msini b{color:var(--accent)}
 .misjump .mj#openFate{display:none}
-.msi{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font-variant-numeric:tabular-nums}
+.msi{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--panel);font-variant-numeric:tabular-nums}
 .msi b{font-family:var(--narrow);font-size:22px;line-height:1}
 .msi small{font-size:14px;color:var(--muted);font-weight:400}
 .msl{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--narrow)}
-.msb{width:34px;height:32px;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.msb{width:34px;height:32px;border:1px solid var(--line);border-radius:3px;background:var(--soft);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .mshp.heavy b{color:var(--warn)}
 button.msi{cursor:pointer;color:inherit;font:inherit}
 .msi.warn{border-color:var(--warn)}.msi.warn b{color:var(--warn)}
@@ -804,7 +804,7 @@ button.msi{cursor:pointer;color:inherit;font:inherit}
 .chgpips i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;transition:background-color .15s ease}
 .chgpips i.on{background:var(--accent)}
 .chgnum{font-family:var(--narrow);font-weight:700;font-size:20px;min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
-.remind{margin-top:10px;padding:8px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);font-size:14.5px}
+.remind{margin-top:10px;padding:8px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);font-size:14px}
 .x3note{margin-top:6px;color:var(--ok)}
 
 /* временные модификаторы в миссии скрыты, пока не включены */
@@ -823,7 +823,7 @@ body.mis:not(.x3pm) .stile.haspm>.stbtn{padding-bottom:10px!important}
 
 /* предпросмотр характеристик */
 .x3prevgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 10px;margin-top:8px}
-.x3pv{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px dashed var(--line);border-radius:4px;color:var(--muted)}
+.x3pv{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px dashed var(--line);border-radius:3px;color:var(--muted)}
 .x3pv .ico{width:18px;height:18px;color:var(--accent)}
 .x3pv b{margin-left:auto;font-family:var(--narrow);font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
 
@@ -833,7 +833,7 @@ body.mis:not(.x3pm) .stile.haspm>.stbtn{padding-bottom:10px!important}
 
 /* каталог: только доступные */
 #catBody.onlyok .entry:has(button[data-buy]:disabled),#catBody.onlyok .entry:not(:has(button[data-buy])){display:none}
-#catBody.onlyok:not(:has(.entry button[data-buy]:not(:disabled)))::before{content:"Сейчас взять нечего: не хватает опыта, ранга или требований. Снимите галочку «Только доступные сейчас», чтобы увидеть весь список.";display:block;padding:12px;color:var(--muted);border:1px dashed var(--line);border-radius:4px;margin:8px 0}
+#catBody.onlyok:not(:has(.entry button[data-buy]:not(:disabled)))::before{content:"Сейчас взять нечего: не хватает опыта, ранга или требований. Снимите галочку «Только доступные сейчас», чтобы увидеть весь список.";display:block;padding:12px;color:var(--muted);border:1px dashed var(--line);border-radius:3px;margin:8px 0}
 #catBody.onlyok h4:not(:has(~ .entry button[data-buy]:not(:disabled))){display:none}
 
 /* Устойчивость и Инициатива видны и в режиме редактирования листа */
@@ -850,9 +850,9 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:fl
 @media (hover:hover) and (pointer:fine){.apip:hover{transform:scale(1.12)}}
 @media (max-width:560px){.apip{width:26px;height:26px}}
 .cbspent .apip{border-color:var(--line)}
-.cbbanner{margin:8px 0 2px;padding:8px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:14.5px}
+.cbbanner{margin:8px 0 2px;padding:8px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:14px}
 .rxbox .note{display:inline-flex;flex-wrap:wrap;gap:6px}
-.rxchip{display:inline-flex;gap:4px;align-items:baseline;padding:1px 8px;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+.rxchip{display:inline-flex;gap:4px;align-items:baseline;padding:1px 8px;border:1px solid var(--line);border-radius:6px;font-size:13px;color:var(--muted)}
 .rxchip b{color:var(--ink)}
 .rxchip.pen{border-color:color-mix(in srgb,var(--warn) 60%,var(--line))}.rxchip.pen b{color:var(--warn)}
 .ammo{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:4px 0 2px}
@@ -860,9 +860,9 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:fl
 .ammo i.f{background:var(--light);box-shadow:none}
 .ammo .note{margin-left:6px;font-variant-numeric:tabular-nums}
 .ammo.empty .note{color:var(--warn)}
-.ammobar{display:inline-block;width:140px;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.ammobar i{display:block;height:100%;background:var(--light)}
+.ammobar{display:inline-block;width:140px;height:8px;border-radius:3px;background:var(--soft);overflow:hidden}.ammobar i{display:block;height:100%;background:var(--light)}
 .wprops{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px}
-.wprop{font-size:12.5px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.wprop{font-size:12.5px;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
 .cblog{margin-top:10px;padding-top:8px;border-top:1px solid var(--soft)}
 .cblogh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cblogh b{font-family:var(--narrow);font-size:16px;margin-right:auto}
@@ -876,21 +876,21 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:fl
 /* комната мастера */
 .gmx3{border-top:3px solid var(--accent)}
 .gmx3h{display:flex;gap:12px;align-items:center;margin-bottom:8px}
-.gmph{width:52px;height:52px;border-radius:4px;object-fit:cover}
+.gmph{width:52px;height:52px;border-radius:3px;object-fit:cover}
 .gmname{font-family:var(--narrow);font-size:20px}
-.gmrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:5px 0;border-top:1px solid var(--soft);font-size:14.5px}
+.gmrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:5px 0;border-top:1px solid var(--soft);font-size:14px}
 .gmv{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:3px}
 .gmv.ok{color:var(--ok)}
 .gpip{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--accent);display:inline-block}
 .gpip.on{background:var(--accent)}
-.gmlog{list-style:none;margin:4px 0 0;padding:0;font-size:13.5px}
+.gmlog{list-style:none;margin:4px 0 0;padding:0;font-size:13px}
 .gmlog li{display:flex;gap:8px;padding:2px 0}
 .gmlog .lr{min-width:2.2em;color:var(--muted);font-family:var(--narrow)}
 .ptabs3{font-size:12px;color:var(--accent);white-space:nowrap}
 
 /* запросы мастера у игрока */
 .x3asks{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 32px));max-height:60vh;overflow:auto}
-.askc{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:10px 12px;box-shadow:0 8px 24px rgba(10,8,20,.25)}
+.askc{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:3px;padding:10px 12px;box-shadow:0 8px 24px rgba(10,8,20,.25)}
 .askh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .askh b{font-family:var(--narrow);font-size:17px}
 .askb{font-size:14px;color:var(--muted);margin:4px 0 6px}
@@ -903,7 +903,7 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:fl
 .gmevl{min-width:110px;font-family:var(--narrow);color:var(--muted);text-transform:uppercase;font-size:12.5px;letter-spacing:.06em}
 .cohv{font-family:var(--narrow);font-size:22px;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
 .gmact{margin-top:10px}
-.gmuf{margin:6px 0;padding:8px 10px;border:1px dashed var(--warn);border-radius:4px}
+.gmuf{margin:6px 0;padding:8px 10px;border:1px dashed var(--warn);border-radius:3px}
 .gmufo{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
 @media (max-width:560px){.gmevl{min-width:0;flex:1 0 100%}}
 
@@ -914,7 +914,7 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:fl
 /* защита и восстановление */
 .defpanel{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .dfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.dfi{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid var(--soft);border-radius:4px;font-variant-numeric:tabular-nums}
+.dfi{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid var(--soft);border-radius:3px;font-variant-numeric:tabular-nums}
 .dfi b{font-family:var(--narrow);font-size:22px;line-height:1.1}.dfi b small{font-size:14px;color:var(--muted);font-weight:400}
 .dfi.warn{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}.dfi.warn b{color:var(--warn)}
 .dfi.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}.dfi.ok b{color:var(--ok)}
@@ -922,7 +922,7 @@ body.sheetedit .dbtn[data-rollres],body.sheetedit .dbtn[data-rollini]{display:fl
 .dforder{margin-top:6px;font-size:13px}
 
 /* бой: урон по противнику, инициатива, панель на телефоне */
-.sendhit{margin-top:8px;padding:8px 10px;border:1px dashed var(--accent);border-radius:4px;font-size:14px}
+.sendhit{margin-top:8px;padding:8px 10px;border:1px dashed var(--accent);border-radius:3px;font-size:14px}
 .gmhits{border-left:3px solid var(--accent)}
 .gmhit{padding:8px 0;border-top:1px solid var(--soft)}
 .gmhit select{max-width:100%}
@@ -967,15 +967,15 @@ details.missec>summary h3::before{content:none!important}
 .x3turn.now .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
 .x3turn.next b{font-size:15px;color:var(--muted)}
 /* предупреждения в бою */
-.cbwarn{margin-top:6px;padding:6px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);font-size:13.5px;border-radius:0 4px 4px 0}
+.cbwarn{margin-top:6px;padding:6px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);font-size:13px;border-radius:0 4px 4px 0}
 .cbwarn.top{margin:8px 0 2px}
 .x3debt{box-shadow:inset 0 0 0 2px var(--warn)}
 .x3hopeless{background:color-mix(in srgb,var(--warn) 30%,var(--panel))!important;border-color:var(--warn)!important;color:var(--ink)!important}
 /* полоса Безумия */
-.insbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin:2px 0 10px}
+.insbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin:2px 0 10px}
 .insbar b{color:var(--ink)}
-.itrack{position:relative;height:8px;border-radius:4px;background:var(--soft);overflow:visible}
-.itrack i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--dark)}
+.itrack{position:relative;height:8px;border-radius:3px;background:var(--soft);overflow:visible}
+.itrack i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--dark)}
 .itrack em{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--warn);opacity:.8}
 details.sec>.insbar{margin-top:6px}
 /* значки на плитках */
@@ -1001,8 +1001,8 @@ details.sec>.insbar{margin-top:6px}
 tr.ko td{opacity:.55;text-decoration:line-through}tr.ko td:last-child,tr.ko td:has(input){text-decoration:none}
 /* Благословения */
 .blbars{margin:6px 0 10px;display:flex;flex-direction:column;gap:6px}
-.blrow{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;font-variant-numeric:tabular-nums}
-.bltrack{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.bltrack i{display:block;height:100%}
+.blrow{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.bltrack{height:8px;border-radius:3px;background:var(--soft);overflow:hidden}.bltrack i{display:block;height:100%}
 .bltrack.light i{background:var(--light)}.bltrack.dark i{background:var(--dark)}.bltrack.dusk i{background:linear-gradient(90deg,var(--light),var(--dark))}
 /* строка состояния кликабельна */
 .mstrip .msi{cursor:pointer}
@@ -1011,13 +1011,13 @@ tr.ko td{opacity:.55;text-decoration:line-through}tr.ko td:last-child,tr.ko td:h
 /* таблица вариантов */
 .x3tbl>summary{cursor:pointer;list-style:none}.x3tbl>summary::-webkit-details-marker{display:none}
 .x3tblgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;margin-top:8px}
-.x3tr{display:flex;gap:8px;align-items:baseline;text-align:left;padding:5px 8px;border:1px solid var(--soft);border-radius:4px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.x3tr{display:flex;gap:8px;align-items:baseline;text-align:left;padding:5px 8px;border:1px solid var(--soft);border-radius:3px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .x3tr.static{cursor:default}.x3tr.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:700}
 .x3n{min-width:2.4em;font-family:var(--narrow);color:var(--muted);font-variant-numeric:tabular-nums}
 /* итог создания */
 .fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin-top:8px}
 .fcs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:4px 0;border-bottom:1px solid var(--soft)}.fcs b{font-family:var(--narrow);font-size:18px}.fcs .note{grid-column:1/-1;font-size:12.5px}
-.statrow.acaset{background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:4px}
+.statrow.acaset{background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:3px}
 /* ===== телефон: удобные для пальца размеры по всему приложению ===== */
 @media (max-width:560px){
   .btn.small{min-height:40px;padding:8px 12px;font-size:15px}
@@ -1171,7 +1171,7 @@ nav.rail button.x3railbar{display:none}
 .x3och b{font-family:var(--narrow);font-size:17px;line-height:1.2}
 .x3ocm{flex:none;font-size:12px;font-family:var(--narrow);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:2px 8px;border:1px solid var(--line);border-radius:999px}
 .x3oc[aria-pressed="true"] .x3ocm{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
-.x3ocd{font-size:14.5px;line-height:1.4;color:var(--ink)}
+.x3ocd{font-size:14px;line-height:1.4;color:var(--ink)}
 .x3ock{display:block;font-size:12px;font-family:var(--narrow);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
 @media (max-width:560px){.x3optc{grid-template-columns:1fr}.x3oc{padding:12px 14px}.x3ocd{font-size:15px}}
 
@@ -1226,14 +1226,13 @@ nav.rail button.x3railbar{display:none}
   .sqcards{display:flex;flex-direction:column;gap:8px}
   .sqc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
   .sqc.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
-  .sqc.turn{box-shadow:inset 3px 0 0 var(--accent)}
   .sqch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .sqch>b{font-family:var(--narrow);font-size:18px;min-width:0;overflow-wrap:anywhere}
   .sqctags{display:flex;gap:4px;flex-wrap:wrap}
   .sqchp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}
   .sqchp b{font-family:var(--narrow);font-size:20px}.sqchp small{font-size:13px;color:var(--muted);font-weight:400}
-  .sqcbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
-  .sqcbar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+  .sqcbar{height:8px;border-radius:3px;background:var(--soft);overflow:hidden}
+  .sqcbar i{display:block;height:100%;background:var(--ok);border-radius:3px}
   .sqchp.low .sqcbar i{background:var(--warn)}.sqchp.low b{color:var(--warn)}
   .sqcl{font-size:11.5px;font-family:var(--narrow);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   .sqcchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
@@ -1287,7 +1286,7 @@ nav.rail button.x3railbar{display:none}
 .x3rmod b{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
 .x3rmod .btn{min-width:40px}
 .x3robc select.sel{max-width:100%}
-@media (max-width:560px){.x3invgrid{grid-template-columns:1fr 1fr}.x3robc select.sel{width:100%}.x3rmod{font-size:14.5px}}
+@media (max-width:560px){.x3invgrid{grid-template-columns:1fr 1fr}.x3robc select.sel{width:100%}.x3rmod{font-size:14px}}
 
 /* ===== аудит, раздел 2 ===== */
 .x3book{display:flex;flex-direction:column;gap:4px;padding:6px 0;border-bottom:1px solid var(--soft)}
@@ -1379,7 +1378,7 @@ html{scrollbar-color:var(--line) transparent}
 .x37resc,.x37embc{display:flex;flex-direction:column;gap:8px}
 .x37res{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-bottom:1px solid var(--soft)}
 .x37resh,.x37embh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
-.x37bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.x37bar{height:8px;border-radius:3px;background:var(--soft);overflow:hidden}
 .x37bar i{display:block;height:100%;background:var(--accent);transition:width .3s ease}
 .x37res.done .x37bar i{background:var(--ok)}
 .x37add>summary,.x37tal>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--narrow);font-size:16px}
@@ -1401,7 +1400,7 @@ html{scrollbar-color:var(--line) transparent}
 .x38acts .btn{min-height:44px}
 .x38left{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:var(--cbR,6px);background:var(--line);font-family:var(--narrow);font-weight:700;font-variant-numeric:tabular-nums}
 .x38seg{display:flex;flex-wrap:wrap;gap:1px;margin:4px 0 12px;border:1px solid var(--line);border-radius:var(--cbR,6px);background:var(--line);overflow:hidden}
-.x38seg .pill{flex:1 1 30%;min-width:0;min-height:44px;margin:0;border:0;border-radius:0;background:var(--panel,var(--card));font-size:14.5px;padding:6px 4px;white-space:nowrap}
+.x38seg .pill{flex:1 1 30%;min-width:0;min-height:44px;margin:0;border:0;border-radius:0;background:var(--panel,var(--card));font-size:14px;padding:6px 4px;white-space:nowrap}
 .x38seg .pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .x38tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px;margin-bottom:10px}
 .x38st{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:52px;padding:8px 12px;text-align:left}
@@ -1615,8 +1614,8 @@ body.x40fight.x3cbseen .x3cbbar{transform:none!important;opacity:1!important;poi
   .x43grid .sqctags{display:flex;gap:4px;flex-wrap:wrap}
   .x43grid .sqchp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}
   .x43grid .sqchp b{font-family:var(--narrow);font-size:20px}.x43grid .sqchp small{font-size:13px;color:var(--muted);font-weight:400}
-  .x43grid .sqcbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
-  .x43grid .sqcbar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+  .x43grid .sqcbar{height:8px;border-radius:3px;background:var(--soft);overflow:hidden}
+  .x43grid .sqcbar i{display:block;height:100%;background:var(--ok);border-radius:3px}
   .x43grid .sqchp.low .sqcbar i{background:var(--warn)}.x43grid .sqchp.low b{color:var(--warn)}
   .x43grid .sqcl{font-size:12.5px;font-family:var(--narrow);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   .x43grid .sqcchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
@@ -1736,8 +1735,8 @@ body.x40fight.x3cbseen .x3cbbar{transform:none!important;opacity:1!important;poi
 .x46op .sqctags{display:inline-flex;flex-wrap:wrap;gap:4px}
 .x46z{background:var(--warn)!important;color:var(--bg)!important;border-color:transparent!important;font-weight:700}
 .x46op .sqchp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;margin:0;font-variant-numeric:tabular-nums}
-.x46op .sqcbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
-.x46op .sqcbar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.x46op .sqcbar{height:8px;border-radius:3px;background:var(--soft);overflow:hidden}
+.x46op .sqcbar i{display:block;height:100%;background:var(--ok);border-radius:3px}
 .x46op .sqchp.low .sqcbar i{background:var(--warn)}
 .x46op .sqchp b{font-family:var(--narrow);font-size:18px;line-height:1.1}
 .x46op .sqchp.low b{color:var(--warn)}
@@ -2029,7 +2028,7 @@ body:not(.sheetedit) #sheet details.sec>summary .draghandle{display:none}
 @media (prefers-reduced-motion:reduce){.x66nn>summary::before{transition:none}}
 
 /* ===== ux67: бой на узком экране ===== */
-#x3cbbar .x54w{padding:4px 10px;font-size:13.5px;font-weight:400;line-height:1.25}
+#x3cbbar .x54w{padding:4px 10px;font-size:13px;font-weight:400;line-height:1.25}
 #x3cbbar .x54w.x67hid{display:none}
 /* стрелки ряда переходов */
 .misbar.x67bar{position:relative}
@@ -2120,7 +2119,7 @@ header.top .titlerow #soundBtn{order:2}
 /* предупреждение в бою с классом .top попадало под правило шапки: подложка прибора и тень. В потоке тени нет */
 .cbwarn.top{background:color-mix(in srgb,var(--warn) 10%,transparent)!important;border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)!important;box-shadow:none!important}
 /* итог урона и лечения — нейтральная запись */
-.x73res{margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--cbR,6px);background:var(--soft);font-size:14.5px;line-height:1.4}
+.x73res{margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--cbR,6px);background:var(--soft);font-size:14px;line-height:1.4}
 /* чей ход в отряде мастера: полная рамка вместо полосы сбоку */
 @media (max-width:560px){
   .sqc.turn{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent)}
@@ -2329,7 +2328,6 @@ body.x86 .x86tabs{position:sticky;z-index:14;top:calc(env(safe-area-inset-top,0p
 #main[data-x86t="dmg"] > [data-x86]:not([data-x86~="dmg"]):not([data-x86~="all"]){display:none!important}
 #main[data-x86t="tal"] > [data-x86]:not([data-x86~="tal"]):not([data-x86~="all"]){display:none!important}
 #main[data-x86t="log"] > [data-x86]:not([data-x86~="log"]):not([data-x86~="all"]){display:none!important}
-#main[data-x86t="sheet"] > [data-x86]:not([data-x86~="sheet"]):not([data-x86~="all"]){display:none!important}
 /* карточка боя: во «Ходе» без журнала, в «Журнале» только журнал */
 #main[data-x86t="hod"] .combat > .cblog{display:none!important}
 #main[data-x86t="log"] .combat > :not(.cblog){display:none!important}
@@ -2342,12 +2340,17 @@ body.x86 .x86tabs{position:sticky;z-index:14;top:calc(env(safe-area-inset-top,0p
 
 /* ===== ux87: «Лист» — вкладки (вид кнопок общий с ux86) ===== */
 #main .x87tabs{display:grid;position:sticky;z-index:14;top:calc(env(safe-area-inset-top,0px) + var(--x3hdrh,0px));
-  grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0 0 12px;padding:4px;background:var(--bg);border-bottom:1px solid var(--line);transition:top .22s cubic-bezier(.23,1,.32,1)}
+  grid-template-columns:repeat(var(--x87n,8),minmax(0,1fr));gap:2px;margin:0 0 12px;padding:4px;background:var(--bg);border-bottom:1px solid var(--line);transition:top .22s cubic-bezier(.23,1,.32,1)}
 #sheet[data-x87t="char"] > details.sec[data-x87]:not([data-x87="char"]),
 #sheet[data-x87t="state"] > details.sec[data-x87]:not([data-x87="state"]),
+#sheet[data-x87t="trk"] > details.sec[data-x87]:not([data-x87="trk"]),
 #sheet[data-x87t="gear"] > details.sec[data-x87]:not([data-x87="gear"]),
 #sheet[data-x87t="tal"] > details.sec[data-x87]:not([data-x87="tal"]),
+#sheet[data-x87t="merit"] > details.sec[data-x87]:not([data-x87="merit"]),
+#sheet[data-x87t="bless"] > details.sec[data-x87]:not([data-x87="bless"]),
 #sheet[data-x87t="bio"] > details.sec[data-x87]:not([data-x87="bio"]){display:none!important}
+/* 7–8 вкладок в строку на телефоне не влезают — две строки по четыре («Лист» и «Кубы») */
+@media (max-width:480px){#main .x87tabs:not(.x91sub){grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* печать — весь лист */
 @media print{#sheet[data-x87t] > details.sec[data-x87]{display:block!important}}
 
@@ -2400,6 +2403,8 @@ body.x86:not(.x88) #main .x89jump{top:calc(env(safe-area-inset-top,0px) + var(--
 /* «Кубы»: вкладки (вид — ux86/ux87) */
 #main .x90dt{grid-template-columns:repeat(var(--x90n,5),minmax(0,1fr))}
 #main[data-x90d="test"] > .card[data-x90d]:not([data-x90d="test"]),
+#main[data-x90d="inv"] > .card[data-x90d]:not([data-x90d="inv"]),
+#main[data-x90d="tech"] > .card[data-x90d]:not([data-x90d="tech"]),
 #main[data-x90d="skill"] > .card[data-x90d]:not([data-x90d="skill"]),
 #main[data-x90d="fear"] > .card[data-x90d]:not([data-x90d="fear"]),
 #main[data-x90d="calc"] > .card[data-x90d]:not([data-x90d="calc"]),
@@ -2452,21 +2457,26 @@ body.x86:not(.x88) #main .x89jump{top:calc(max(var(--sat,0px),var(--x3hdrh,0px))
 @media (prefers-reduced-motion:reduce){header.top,#main .x87tabs,body.x86 .x86tabs,#main .x89jump,.mstrip{transition:none!important}}
 
 /* --- подвкладки (Таланты · Заслуги · Благословения; Тест · Взывание · Техника) --- */
-.x91sub{display:grid;grid-template-columns:repeat(var(--x91n,3),minmax(0,1fr));gap:4px;margin:-4px 0 12px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.x91sub{display:grid;grid-template-columns:repeat(var(--x91n,3),minmax(0,1fr));gap:4px;margin:-4px 0 12px;padding:3px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 .x91sub .x86t{min-height:40px;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 .x91sub .x86t[aria-selected="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
 #sheet[data-x91] > details.sec[data-x91]:not(.x91on){display:none!important}
-#main[data-x91d="test"] > .card[data-x91d]:not([data-x91d="test"]),
-#main[data-x91d="inv"] > .card[data-x91d]:not([data-x91d="inv"]),
-#main[data-x91d="tech"] > .card[data-x91d]:not([data-x91d="tech"]){display:none!important}
-@media print{.x91sub{display:none!important}#sheet[data-x91] > details.sec[data-x91],#main[data-x91d] > .card[data-x91d]{display:block!important}}
+@media print{.x91sub{display:none!important}#sheet[data-x91] > details.sec[data-x91]}
 
 /* раздел — единственный во вкладке: его заголовок повторяет вкладку */
 #sheet[data-x87t="char"] > details.sec[data-x87="char"] > summary,
 #sheet[data-x87t="gear"] > details.sec[data-x87="gear"] > summary,
+#sheet[data-x87t="trk"] > details.sec[data-x87="trk"] > summary,
+#sheet[data-x87t="tal"] > details.sec[data-x87="tal"] > summary,
+#sheet[data-x87t="merit"] > details.sec[data-x87="merit"] > summary,
+#sheet[data-x87t="bless"] > details.sec[data-x87="bless"] > summary,
 #sheet[data-x91] > details.sec[data-x91] > summary{display:none}
 #sheet[data-x87t="char"] > details.sec[data-x87="char"],
 #sheet[data-x87t="gear"] > details.sec[data-x87="gear"],
+#sheet[data-x87t="trk"] > details.sec[data-x87="trk"],
+#sheet[data-x87t="tal"] > details.sec[data-x87="tal"],
+#sheet[data-x87t="merit"] > details.sec[data-x87="merit"],
+#sheet[data-x87t="bless"] > details.sec[data-x87="bless"],
 #sheet[data-x91] > details.sec[data-x91]{padding-top:10px}
 
 /* --- 9: характеристики — 10 плиток на экран: подпись слева (переносится целиком), значение справа --- */
@@ -2520,7 +2530,7 @@ body.x86:not(.x88) #main .x89jump{top:calc(max(var(--sat,0px),var(--x3hdrh,0px))
   .combat .cbactrow .apip::after{content:"";position:absolute;inset:-11px -3px}
   .combat .cbactrow .cbfree{flex:0 1 auto;min-height:36px!important;padding:4px 10px!important;font-size:14px!important;white-space:normal;line-height:1.15}
   .cbw .cbwrow:not(.x90c) .cbwbtns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
-  .cbw .cbwrow:not(.x90c) .cbwbtns .btn{min-height:44px!important;padding:4px 8px!important;margin:0!important;font-size:14.5px;line-height:1.15;white-space:normal;hyphens:manual}
+  .cbw .cbwrow:not(.x90c) .cbwbtns .btn{min-height:44px!important;padding:4px 8px!important;margin:0!important;font-size:14px;line-height:1.15;white-space:normal;hyphens:manual}
   .cbw .cbwrow .cbwhd{row-gap:2px}
   .cbw .cbwrow .x35tag{display:inline-block!important;width:auto!important;max-width:100%;padding:2px 8px!important;font-size:13px!important;align-self:flex-start}
 }
@@ -2557,7 +2567,7 @@ body.x86:not(.x88) #main .x89jump{top:calc(max(var(--sat,0px),var(--x3hdrh,0px))
 @media (min-width:561px){.card.x3tal .x3cfrow{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
 .card.x3tal .x3cfrow > .btn{justify-self:start;padding-left:16px;padding-right:16px}
 .card.x3tal .x3cfrow > .btn{margin:0!important;min-height:44px;justify-content:center}
-.card.x3tal .x3cfrow > .x3cfsw{display:flex!important;align-items:center;gap:10px;min-height:44px;margin:0!important;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background-color .15s}
+.card.x3tal .x3cfrow > .x3cfsw{display:flex!important;align-items:center;gap:10px;min-height:44px;margin:0!important;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background-color .15s}
 .card.x3tal .x3cfrow > .x3cfsw:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
 .card.x3tal .x3cfrow > .x3cfsw{flex-wrap:nowrap!important;flex-direction:row!important}
 .card.x3tal .x3cfrow > .x3cfsw input[type=checkbox]{width:20px!important;height:20px!important;min-width:20px;margin:0!important;flex:none!important;accent-color:var(--accent);display:inline-block!important}
@@ -2568,7 +2578,7 @@ body.x86:not(.x88) #main .x89jump{top:calc(max(var(--sat,0px),var(--x3hdrh,0px))
 /* --- 10, 11: комната мастера — код, связь, видимость бросков и выход одной карточкой --- */
 #roomView .x43code{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:stretch;gap:6px;padding:8px 10px!important}
 #roomView .x43code > .x43cr{grid-column:1 / -1}
-#roomView .x43code > .x46eye{grid-column:1;width:auto;margin:0!important;min-height:44px;padding:4px 8px;font-size:13.5px;line-height:1.15;text-align:left}
+#roomView .x43code > .x46eye{grid-column:1;width:auto;margin:0!important;min-height:44px;padding:4px 8px;font-size:13px;line-height:1.15;text-align:left}
 #roomView .x91exit{display:contents}
 #roomView .x91exit .btn{min-height:44px;margin:0!important;padding:4px 12px;white-space:nowrap}
 #roomView .x91exit .btn.danger{font-weight:700}
@@ -2592,13 +2602,13 @@ body.mis.x3pm #sheet .stile.haspm>.gmpm{left:4px;right:4px;bottom:4px;gap:3px}
 body.mis.x3pm #sheet .stile.haspm>.gmpm .gmb{height:40px;font-size:22px}
 
 /* --- опыт в «Талантах» --- */
-.x92xp{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.x92xp{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 .x92xpn{display:flex;align-items:center;gap:6px;font-family:var(--narrow)}
 .x92xpn b{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
 .x92xpn span{font-size:11.5px;line-height:1.15;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .x92xpn.neg b{color:var(--warn)}
 .x92xpr{display:grid;gap:6px;min-width:0}
-.x92xpbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.x92xpbar{display:flex;height:8px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .x92xpbar i{display:block;height:100%}
 .x92xp i.t{background:var(--accent)}
 .x92xp i.s{background:color-mix(in srgb,var(--accent) 45%,var(--panel))}
@@ -2608,7 +2618,7 @@ body.mis.x3pm #sheet .stile.haspm>.gmpm .gmb{height:40px;font-size:22px}
 .x92xpl i{width:8px;height:8px;border-radius:2px}
 
 /* --- «Получить»: строка − число + [Получить], тип над ней --- */
-.gainbox:has(.x92gain){border:1px solid var(--line)!important;border-radius:10px!important;background:var(--panel);padding:10px!important}
+.gainbox:has(.x92gain){border:1px solid var(--line)!important;border-radius:6px!important;background:var(--panel);padding:10px!important}
 .x92gain{display:grid!important;grid-template-columns:44px minmax(44px,1fr) 44px minmax(0,1.5fr);gap:6px!important;align-items:stretch}
 .x92gain>.note:first-child{display:none}
 .x92gain>select{order:-1;grid-column:1 / -1;width:100%;min-height:44px}
@@ -2623,7 +2633,7 @@ body.mis.x3pm #sheet .stile.haspm>.gmpm .gmb{height:40px;font-size:22px}
   #sheet .trk{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
   #sheet .trk>.trkl{display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:space-between;gap:4px;padding:6px 6px 6px 8px!important;min-width:0;border-radius:8px}
   #sheet .trk>.trkl>span:first-child{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;text-align:left;align-items:center;gap:4px!important;min-height:30px;min-width:0}
-  #sheet .trk>.trkl>span:first-child>span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:13.5px!important;min-width:0}
+  #sheet .trk>.trkl>span:first-child>span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:13px!important;min-width:0}
   #sheet .trk>.trkl>span:first-child>.btn{margin-left:auto!important;min-height:30px!important;padding:0 8px!important;font-size:13px;flex:none}
   #sheet .trk>.trkl>.trkrow{grid-column:auto;width:auto!important;display:grid!important;grid-template-columns:40px minmax(0,1fr) 40px;gap:4px!important}
   #sheet .trk>.trkl>.trkrow>button.pm:first-of-type{order:-1}
@@ -2656,7 +2666,7 @@ body.mis.x3pm #sheet .stile.haspm>.gmpm .gmb{height:40px;font-size:22px}
 #x3nav,#x3cbbar{background:var(--panel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* --- сокращения у тестов на «Ходе» --- */
-.x93abbr{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.x93abbr{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .x93abbr summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--accent);width:max-content}
 .x93abbr p{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 0}
 .x93abbr b{color:var(--ink);font-family:var(--narrow)}
@@ -2719,15 +2729,156 @@ body.x40fight .mis99.on{display:none}
 [data-go="10"].mis99nav{position:relative}
 [data-go="10"].mis99nav::after{content:"";position:absolute;top:6px;right:calc(50% - 22px);width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--bg)}
 /* ux101: «Миссия» по фазам. Вне миссии — только плашка, ОЗ/Судьба и разделы; до боя — без счётчика действий и реакций */
-body.mis99off #main[data-x86t="hod"] > [data-x86~="hod"]:not(.mis99):not(.x101off){display:none!important}
+body.mis99off:not(.x40fight) #main[data-x86t="hod"] > [data-x86~="hod"]:not(.mis99):not(.x101off){display:none!important}
 .x101off{margin:0 0 10px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;font-size:14px;line-height:1.4}
-body:not(.mis99off) .x101off,#main:not([data-x86t="hod"]) > .x101off{display:none!important}
+body:not(.mis99off) .x101off,body.x40fight .x101off,#main:not([data-x86t="hod"]) > .x101off{display:none!important}
 body.x101pre #main .combat .cbactrow,body.x101pre #main .combat .cbreact{display:none!important}
 /* ux101: крупный системный шрифт — переносить, а не резать */
 body.x86 #main .x86tabs{display:flex!important;flex-wrap:wrap;overflow:visible}
 body.x86 #main .x86tabs .x86t{flex:1 1 auto}
 .mstrip .msl{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;hyphens:auto!important}
 #x3cbbar .cbb{white-space:normal!important;hyphens:manual!important;overflow-wrap:anywhere}
+/* ===== ux102: общий вид — плитка теста, −/+, окна, сегменты, метки, тост, пунктир ===== */
+/* тост — плавающая панель поверх всего, в цветах темы */
+.toast{z-index:1000!important;background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:6px!important;box-shadow:0 8px 28px rgba(10,8,20,.22);font-size:14px!important;max-width:calc(100vw - 32px);text-align:center}
+/* плитка теста — одна форма везде: название строчными слева, число справа; базовая — лавандовая обводка */
+.stbtn{text-transform:none!important;letter-spacing:0!important}
+.x38st.isbase,.x88s.isbase{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 60%,transparent)}
+.x38st.isbase[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.x88sg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+.x88sg .x88s{flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;min-height:44px;padding:6px 12px!important;border-radius:6px;text-align:left}
+.x88sg .x88s span{font-size:14px!important;color:var(--ink)!important;text-align:left!important;line-height:1.15}
+.x88sg .x88s b{font-family:var(--narrow);font-size:20px!important}
+.x88sh{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
+/* −/+ у числовых полей: одна форма */
+.x102step{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel);vertical-align:middle;max-width:100%}
+.x102step .inp{width:56px!important;min-width:0;flex:none;border:0!important;border-radius:0!important;text-align:center;font-family:var(--narrow);font-weight:700;font-size:18px!important;-moz-appearance:textfield;appearance:textfield;background:transparent;box-shadow:none!important}
+.x102step .inp::-webkit-inner-spin-button,.x102step .inp::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.x102step button{width:44px;min-height:44px;flex:none;border:0;background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.x102step button:active{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.x102step button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+label:has(> .x102step){align-items:flex-start}
+/* окна: заголовок слева, крестик справа — как в «Тесте» */
+dialog .x102hd{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:nowrap}
+dialog .x102hd h3{margin:0!important;min-width:0}
+.x102x{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.x102x:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.x102x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#rollClose.x102x{border-color:transparent;font-size:0}
+/* сегменты (выбор внутри вкладки) — одна форма с «Типом теста» */
+.x91sub{gap:1px!important;padding:0!important;border-radius:6px!important;background:var(--line)!important;overflow:hidden}
+.x91sub .x86t{border:0!important;border-radius:0!important;background:var(--panel)!important;min-height:44px!important;color:var(--ink)}
+.x91sub .x86t[aria-selected="true"]{background:var(--accent)!important;color:var(--accent-ink)!important}
+/* прописные — только у меток с данными; подписи и подзаголовки строчными */
+.msl,.mstrip .msl{text-transform:none!important;letter-spacing:0!important}
+.x3sub,.x3tal .x3sub{text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important;font-weight:700}
+.x92xpn span{text-transform:none!important;letter-spacing:0!important;font-size:12.5px}
+.x91dmg > label.note.inline{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+#rmCode::placeholder{text-transform:none}
+/* пунктир — только пустое место; «выключено» — сплошная рамка и приглушение, статус — обычный чип */
+.rxbox .btn[data-react].x41off,.rxbox .btn[data-react].x41off.primary,.cbb[data-react].x41off{border-style:solid!important;opacity:.6!important}
+.cbfree{border-style:solid!important}
+/* мелочи: строки подписей, висячие слова, флажок рядом с подписью */
+.opt small{line-height:1.35}
+p.lead,.note,.rules p{text-wrap:pretty}
+#settingsDlg label.inline:has(> input[type=checkbox]){display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+#settingsDlg label.inline:has(> input[type=checkbox]) input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent)}
+/* ===== ux103: вкладки — отдельные кнопки: плашка с рамкой; выбранная залита акцентом ===== */
+.x87tabs,body.x86 .x86tabs{gap:4px!important}
+.x86t:not(.x91sub .x86t){color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;font-weight:600;
+  box-shadow:0 1px 2px rgba(10,8,20,.18);transition:background-color .15s cubic-bezier(.23,1,.32,1),border-color .15s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.x86t:not(.x91sub .x86t):not([aria-selected="true"]):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel))}}
+.x86t:not(.x91sub .x86t):active{background:color-mix(in srgb,var(--accent) 18%,var(--panel))}
+.x86t:not(.x91sub .x86t)[aria-selected="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent);font-weight:700;box-shadow:0 2px 6px color-mix(in srgb,var(--accent) 35%,transparent)}
+.x86t[aria-selected="true"] .x86b:not(.bad){background:color-mix(in srgb,var(--accent-ink) 16%,transparent);color:var(--accent-ink)}
+.x86t[aria-selected="true"]:focus-visible{outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.x86t{transition:none}}
+/* ===== ux104: polish по всем экранам ===== */
+/* значки раскрытия — нарисованный шеврон вместо символов ▸▾ */
+.gcar,.caret{font-size:0!important;display:inline-block!important;flex:none!important;box-sizing:content-box!important;width:7px!important;min-width:7px!important;height:7px!important;padding:0!important;margin:0 8px 2px 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s cubic-bezier(.23,1,.32,1);vertical-align:middle;opacity:.75}
+/* в строках, выровненных по базовой линии (предмет, заметка), шеврон без текста — по центру строки, как у групп */
+.gname > .gcar,.nbtog > .caret{font-size:inherit!important;line-height:inherit!important;overflow:hidden;color:transparent!important;border-color:var(--ink)!important;align-self:flex-start!important;margin-bottom:0!important;margin-top:calc(.75em - 6px)!important;margin-top:calc(.5lh - 6px)!important}
+.nbtog > .caret{border-color:var(--accent)!important}
+[aria-expanded="true"] > .gcar,[aria-expanded="true"] > .caret{transform:rotate(45deg) translate(-1px,-1px)}
+@media (prefers-reduced-motion:reduce){.gcar,.caret{transition:none}}
+/* раскрывающиеся заголовки (.taltog): шеврон вне строки текста — заголовок и пояснение «(4, от класса, бесплатно)» на одной базовой линии;
+   перенесённое пояснение встаёт под заголовком, а не под шевроном */
+.taltog{position:relative!important;padding-left:19px!important;text-align:left}
+.taltog{align-items:flex-start!important;padding-top:8px!important;padding-bottom:8px!important;box-sizing:border-box}
+/* шеврон — по первой строке заголовка, даже если тот перенёсся на две */
+.taltog > .caret{font-size:inherit!important;line-height:inherit!important;overflow:hidden;color:transparent!important;border-color:var(--ink)!important;position:absolute!important;left:2px;top:calc(8px + .75em - 6px);top:calc(8px + .5lh - 6px);margin:0!important}
+.taltog[aria-expanded="true"] > .caret{top:calc(8px + .75em - 7px);top:calc(8px + .5lh - 7px)}
+h5:has(> .taltog){display:flex!important;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:0;padding-left:19px}
+h5:has(> .taltog) > .taltog{margin-left:-19px}
+h5:has(> .taltog) > .note{line-height:1.35}
+@media print{.taltog{padding-left:0!important}h5:has(> .taltog){padding-left:0}h5:has(> .taltog) > .taltog{margin-left:0}}
+/* разделы и свёртки на details: тот же нарисованный шеврон вместо символов ▸/▾ */
+details.sec>summary>h3::before,details.sec[open]>summary>h3::before,.rollfeed>summary::before,.rollfeed[open]>summary::before,.cbset>summary::before,.cbset[open]>summary::before,.x85man>summary::before{
+  content:""!important;display:inline-block!important;box-sizing:content-box!important;width:7px!important;height:7px!important;padding:0!important;font-size:inherit;
+  border:0 solid currentColor;border-right-width:2px;border-bottom-width:2px;color:var(--ink);opacity:.75;
+  transform:rotate(-45deg)!important;margin:0 12px 0 3px;vertical-align:calc(.3em - 4.5px);flex:none;transition:transform .18s cubic-bezier(.23,1,.32,1)}
+details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open]>summary::before,.x85man[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)!important}
+@media (prefers-reduced-motion:reduce){.x85man>summary::before,.cbset>summary::before{transition:none}}
+/* «Исправить вручную»: шеврон слева от названия, пояснение под названием */
+.x85man>summary{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-content:center}
+.x85man>summary::before{grid-row:1;grid-column:1;align-self:center;margin-bottom:0}
+.x85man>summary small{grid-column:2}
+@media print{details.sec>summary>h3::before{display:none!important}}
+/* «Кубы»: раздел — единственный во вкладке, его сворачиваемый заголовок повторял вкладку и мог спрятать содержимое */
+#main[data-x90d] > .card[data-x90d] > details > summary{display:none}
+/* подписи полей — строчными, как соседние */
+.x91heal > label.note.inline{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+#x3logclr{text-transform:none!important;letter-spacing:0!important}
+/* −/+ в полях урона и лечения — во всю ширину колонки */
+.x91dmg > label .x102step,.x91heal > label .x102step{display:flex;width:100%}
+.x91dmg > label .x102step .inp,.x91heal > label .x102step .inp{flex:1 1 auto;width:auto!important;min-height:44px}
+/* одиночные вкладки «Листа»: вкладка уже рамка — без карточки вокруг карточек */
+#sheet[data-x87t="char"] > details.sec[data-x87="char"],#sheet[data-x87t="trk"] > details.sec[data-x87="trk"],
+#sheet[data-x87t="gear"] > details.sec[data-x87="gear"],#sheet[data-x87t="tal"] > details.sec[data-x87="tal"],
+#sheet[data-x87t="merit"] > details.sec[data-x87="merit"],#sheet[data-x87t="bless"] > details.sec[data-x87="bless"]{border:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+/* кнопки в заголовках трекеров — не мельче соседних */
+#sheet details.sec[data-sec="Трекеры"] .btn.small{min-height:40px;padding-left:12px;padding-right:12px}
+/* досье: поля — строки с разделителем, а не карточки внутри карточки */
+#sheet .kv{row-gap:0!important}
+#sheet .kv .kvi{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:10px 2px!important}
+/* досье: надпись над именем убрана — имя говорит само */
+.dsk{display:none!important}
+/* ===== ux105: живой бросок — штамп впечатывается в цвет исхода; крит — вспышка или трещина ===== */
+#rollNow .stamp{position:relative}
+#rollNow .stamp .x105ring{position:absolute;inset:-3px;border:2px solid var(--stamp);border-radius:4px;pointer-events:none;opacity:0}
+#rollNow .stamp.r-ok .x105ring{border-color:var(--ok)}#rollNow .stamp.r-bad .x105ring{border-color:var(--warn)}
+#rollNow .stamp.r-cok .x105ring{border-color:var(--crit)}#rollNow .stamp.r-cbad .x105ring{border-color:var(--warn)}
+#rollNow .stamp .x105crack{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);pointer-events:none;overflow:visible}
+#rollNow .stamp .x105crack path{fill:none;stroke:var(--accent-ink);stroke-width:1.7;opacity:.85;stroke-linecap:round;stroke-linejoin:round}
+/* ===== ux106: тихое движение — вкладки, раскрытие, окна, нажатие, трекеры, низкие ОЗ, вспышка кармы ===== */
+@media (prefers-reduced-motion:no-preference){
+  /* раскрывающиеся блоки (родные details): высота от 0 до auto */
+  details{interpolate-size:allow-keywords}
+  /* всплывающие меню на details («Ещё») — не трогать: их содержимое вне потока */
+  details:not(.more):not(:has(> summary.x3ibmore))::details-content{block-size:0;overflow-y:clip;overflow-clip-margin:8px;transition:block-size .2s cubic-bezier(.23,1,.32,1),content-visibility .2s allow-discrete}
+  details:not(.more):not(:has(> summary.x3ibmore))[open]::details-content{block-size:auto}
+  /* окна: вход снизу, уход вниз; затемнение плавно */
+  dialog{transition:opacity .16s ease-in,translate .16s ease-in,overlay .16s allow-discrete,display .16s allow-discrete}
+  dialog:not([open]){opacity:0;translate:0 24px}
+  dialog[open]{transition:opacity .22s cubic-bezier(.23,1,.32,1),translate .22s cubic-bezier(.23,1,.32,1),overlay .22s allow-discrete,display .22s allow-discrete}
+  @starting-style{dialog[open]{opacity:0;translate:0 24px}}
+  dialog::backdrop{opacity:0;transition:opacity .2s,overlay .2s allow-discrete,display .2s allow-discrete}
+  dialog[open]::backdrop{opacity:1}
+  @starting-style{dialog[open]::backdrop{opacity:0}}
+  /* нажатие: кнопка чуть вдавливается */
+  :is(button,.btn,[role=button]):not(:disabled):not(.stamp):active{scale:.97}
+  /* низкие ОЗ: полоса медленно дышит */
+  [data-x3bar="hp"].x106low .htrack{animation:x106breath 2.4s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:560px){
+  /* телефон: лист уезжает вниз целиком; пока уезжает — сохраняет вид листа */
+  dialog:not([open]){translate:0 100%;max-width:100vw!important;width:100%!important;margin:auto 0 0 0!important;max-height:92vh!important;border-radius:14px 14px 0 0!important;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px))!important;border-left:0!important;border-right:0!important;border-bottom:0!important}
+  dialog:not([open])>:first-child{position:sticky;top:0;z-index:3;background:var(--panel);margin:0 -16px 8px!important;padding:14px 16px 10px!important;border-bottom:1px solid var(--soft)}
+  dialog{transition-duration:.2s}
+  @starting-style{dialog[open]{translate:0 48px}}
+}
+@keyframes x106breath{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 45%,transparent),0 0 10px color-mix(in srgb,var(--warn) 35%,transparent)}}
+.x106vig{position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:0}
 </style>
 </head>
 <body>
@@ -15038,7 +15189,7 @@ function renderInner(){
 function navBtns(){
   const i=CREATE.indexOf(STEP); if(i<0) return "";
   const prev=CREATE[i-1], next=CREATE[i+1];
-  const sk=STEP<6?`<div class="skiprow noprint">${C.skip&&C.skip[STEP]?`<span class="note">Этап пропущен — лист открывается и без него.</span><button class="btn small" data-skipstep="${STEP}">Вернуть этап</button>`:`<button class="btn small" data-skipstep="${STEP}" title="Для переноса уже готового персонажа: этап не будет требоваться">Пропустить этап</button>`}${STEP===0?`<button class="btn small" data-skipall="1" title="Отметить все незаконченные этапы пропущенными и открыть лист">Пропустить всё и открыть лист</button><button class="btn small" data-legacy="1" title="Перенести готового персонажа и вписать его значения вручную">У меня уже есть персонаж</button>`:""}</div>`:"";
+  const sk=(STEP<6||(STEP===6&&C.skip&&C.skip[6]))?`<div class="skiprow noprint">${C.skip&&C.skip[STEP]?`<span class="note">Этап пропущен — лист открывается и без него.</span><button class="btn small" data-skipstep="${STEP}">Вернуть этап</button>`:`<button class="btn small" data-skipstep="${STEP}" title="Для переноса уже готового персонажа: этап не будет требоваться">Пропустить этап</button>`}${STEP===0?`<button class="btn small" data-skipall="1" title="Отметить все незаконченные этапы пропущенными и открыть лист">Пропустить всё и открыть лист</button><button class="btn small" data-legacy="1" title="Перенести готового персонажа и вписать его значения вручную">У меня уже есть персонаж</button>`:""}</div>`:"";
   return sk+`<div class="navbtns noprint">${prev!=null?`<button class="btn" data-go="${prev}">Назад: ${STEPS[prev]}</button>`:"<span></span>"}${STEP===6?`<span class="x100fin"><button class="btn" data-go="8" title="Необязательный этап: предметы и бонусы, которые выдаёт Мастер" aria-label="Академия, необязательный этап">Академия</button><button class="btn primary" data-go="7">Готово: открыть лист</button></span>`:next!=null?`<button class="btn primary" data-go="${next}">Далее: ${STEPS[next]}</button>`:`<button class="btn primary" data-go="7">Открыть лист персонажа</button>`}</div>`;
 }
 function stamp(v,key){const hit=LASTSTAMP===key;if(hit)LASTSTAMP=null;return `<span class="stamp ${hit?"hit":""}" aria-label="Результат броска ${esc(v)}">${esc(v)}</span>`;}
@@ -15340,7 +15491,7 @@ function stSheet(R){
   const section=(title,obj,extra="",id="")=>obj?`<details class="entry" ${id?`id="det-${id}"`:""}><summary><h5 style="display:inline">${title}</h5></summary><div class="rules">${extra}${paras(obj)}</div></details>`:"";
   return `<div class="inline" style="justify-content:space-between;align-items:flex-end"><div><h2>Лист персонажа</h2></div>${isFinished(C)?"":`<button class="btn noprint" data-go="${C.lastStep??0}">Вернуться к созданию</button>`}</div>
   ${pend.length?`<div class="warnbox noprint">Не завершены шаги: ${pend.join(", ")}.</div>`:""}
-  <div class="noprint sheetacts"><button class="btn primary" id="openMission">${misOn()?"Завершить миссию":"Начать миссию"}</button><button class="btn ${sheetEditOn()?"primary":""}" id="sheetEdit" aria-pressed="${sheetEditOn()}">${sheetEditOn()?"Готово":"Редактировать лист"}</button><details class="more"><summary class="btn">Ещё</summary><div class="morepop">${!C.legacy&&!isFinished(C)?`<button class="btn" data-legacy="1" title="Перенести готового персонажа: все этапы создания пропускаются, значения вписываются вручную">У меня уже есть персонаж</button>`:""}<button class="btn" id="settingsBtn">Правила группы и настройки</button>${NATIVE?"":`<button class="btn" id="printBtn">Печать или PDF</button>`}<button class="btn" id="dlSheet">${NATIVE?"Поделиться листом":"Скачать лист (.html)"}</button></div></details></div>
+  <div class="noprint sheetacts"><button class="btn primary" id="openMission">${misOn()?"Завершить миссию":"Начать миссию"}</button><button class="btn ${sheetEditOn()?"primary":""}" id="sheetEdit" aria-pressed="${sheetEditOn()}">${sheetEditOn()?"Готово":"Редактировать лист"}</button><details class="more"><summary class="btn">Ещё</summary><div class="morepop">${!C.legacy&&!isFinished(C)?`<button class="btn" data-legacy="1" title="Перенести готового персонажа: все этапы создания пропускаются, значения вписываются вручную">У меня уже есть персонаж</button>`:""}<button class="btn" id="settingsBtn">Правила группы</button>${NATIVE?"":`<button class="btn" id="printBtn">Печать или PDF</button>`}<button class="btn" id="dlSheet">${NATIVE?"Поделиться листом":"Скачать лист (.html)"}</button></div></details></div>
   ${sheetEditOn()?sheetEditPanel(R,res,ini):""}<div class="sheet" id="sheet">
   <h3>Общие сведения</h3>
   <div class="kv">
@@ -15373,7 +15524,7 @@ function stSheet(R){
   ${c.manual.map(m=>`<div class="inline" style="margin:6px 0"><select class="sel" data-man="${m.id}|k">${[...STATS.map(s=>s[0]),"hp","fate","res","ini"].map(k=>`<option value="${k}" ${m.k===k?"selected":""}>${LABEL[k]}</option>`).join("")}</select><input class="inp" type="number" style="width:70px" data-man="${m.id}|v" value="${m.v}"><input class="inp" data-man="${m.id}|src" value="${esc(m.src)}" placeholder="Источник"><button class="del delico" data-delman="${m.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>`).join("")}
 </div>`:""}
   <h3>Трекеры</h3>
-  <div class="trk">${[["light","Светлая карма"],["dark","Тёмная карма"],["ins","Безумие"],["xp","Опыт (EXP)"],["infl","Влияние"]].map(([k,n])=>`<div class="trkl" data-ik="t:${k}"><span class="inline" style="justify-content:space-between;gap:4px;flex-wrap:nowrap"><span>${icon(k)} ${n}</span>${k==="infl"?`<button class="btn small noprint" id="openInfl" style="padding:2px 8px">Запрос</button>`:""}</span><div class="trkrow"><input class="inp" type="number" data-trk="${k}" value="${tr[k]}" aria-label="${n}" ${(k==="light"||k==="dark")&&hasMedBless(R)?"readonly title=\"Карма меняется через блок «Получить» с учётом Благословения\"":""}>${(k==="light"||k==="dark")&&hasMedBless(R)?"":`<button class="pm noprint" data-trkd="${k}|-1" aria-label="Уменьшить ${n}">−</button><button class="pm noprint" data-trkd="${k}|1" aria-label="Увеличить ${n}">+</button>`}</div></div>`).join("")}${C.stats.fate!=null?(()=>{const f=fateInfo();return `<div class="trkl" data-ik="t:fate"><span class="inline" style="justify-content:space-between;gap:4px;flex-wrap:nowrap"><span style="white-space:nowrap;font-size:14px">${stepIco(5).replace('class="rico"','class="ico"')} Очки судьбы</span><button class="btn small noprint" id="openFate" style="padding:2px 8px">Окно</button></span><div class="trkrow"><span class="fateval"><b>${f.left}</b><span class="note">/${f.tot}</span></span><button class="pm noprint" data-fatepm="-1" aria-label="Потратить Очко судьбы" ${f.left<=0?"disabled":""}>−</button><button class="pm noprint" data-fatepm="1" aria-label="Вернуть Очко судьбы" ${f.used<=0?"disabled":""}>+</button></div></div>`;})():""}${resItems(R)}</div>${resExtra(R)}
+  <div class="trk">${[["light","Светлая карма"],["dark","Тёмная карма"],["ins","Безумие"],["xp","Опыт"],["infl","Влияние"]].map(([k,n])=>`<div class="trkl" data-ik="t:${k}"><span class="inline" style="justify-content:space-between;gap:4px;flex-wrap:nowrap"><span>${icon(k)} ${n}</span>${k==="infl"?`<button class="btn small noprint" id="openInfl" style="padding:2px 8px">Запрос</button>`:""}</span><div class="trkrow"><input class="inp" type="number" data-trk="${k}" value="${tr[k]}" aria-label="${n}" ${(k==="light"||k==="dark")&&hasMedBless(R)?"readonly title=\"Карма меняется через блок «Получить» с учётом Благословения\"":""}>${(k==="light"||k==="dark")&&hasMedBless(R)?"":`<button class="pm noprint" data-trkd="${k}|-1" aria-label="Уменьшить ${n}">−</button><button class="pm noprint" data-trkd="${k}|1" aria-label="Увеличить ${n}">+</button>`}</div></div>`).join("")}${C.stats.fate!=null?(()=>{const f=fateInfo();return `<div class="trkl" data-ik="t:fate"><span class="inline" style="justify-content:space-between;gap:4px;flex-wrap:nowrap"><span style="white-space:nowrap;font-size:14px">${stepIco(5).replace('class="rico"','class="ico"')} Очки судьбы</span><button class="btn small noprint" id="openFate" style="padding:2px 8px">Окно</button></span><div class="trkrow"><span class="fateval"><b>${f.left}</b><span class="note">/${f.tot}</span></span><button class="pm noprint" data-fatepm="-1" aria-label="Потратить Очко судьбы" ${f.left<=0?"disabled":""}>−</button><button class="pm noprint" data-fatepm="1" aria-label="Вернуть Очко судьбы" ${f.used<=0?"disabled":""}>+</button></div></div>`;})():""}${resItems(R)}</div>${resExtra(R)}
   ${hasMedBless(R)?gainUI(R):""}
   ${meritFlags("karmaswap").length?`<div class="gainbox noprint"><div class="note">Ритуал Заходящего солнца: 2 очка кармы → 1 очко противоположной</div><div class="inline" style="margin-top:6px"><button class="btn small" data-swap="light">2 светлой → 1 тёмная</button><button class="btn small" data-swap="dark">2 тёмной → 1 светлая</button></div></div>`:""}
   ${(()=>{const act=R.temps.filter(t=>t.active);return act.length?`<h3>Временные эффекты</h3><div class="noprint inline" style="margin-bottom:6px"><button class="btn small" id="tempAll">Миссия завершена: уменьшить все на 1</button></div>${act.map(t=>`<div class="entry"><b>${esc(t.label)}</b> <span class="note">от «${esc(t.title)}», осталось миссий: <b>${t.st.left}</b></span> <button class="btn small noprint" data-tempdec="merit:${t.mid}|${t.path}">Миссия прошла</button></div>`).join("")}`:"";})()}
@@ -15393,7 +15544,7 @@ function stSheet(R){
    if(EDITG.has(g.id)) h+=`<label class="note noprint" style="display:flex;flex-direction:column;gap:3px;margin-top:8px">Описание<textarea class="inp" style="min-height:90px" data-gear="${g.id}|desc" placeholder="Описание предмета">${esc(g.desc??ARS[r].text)}</textarea></label>${wpn?burstFields(g,p):""}${p&&(p.kind==="armor"||p.kind==="shield"||p.kind==="shieldplain")?armPropsUI(g):""}${grpSelect(g)}${plantSelect(g)}<div class="inline noprint" style="gap:8px;margin-top:6px"><button class="btn small primary" data-geardone="${g.id}">Готово</button>${g.desc!=null?`<button class="jump ph" data-geardesc0="${g.id}">вернуть текст книги</button>`:""}</div>`;
    else h+=`${p&&g.desc!=null&&g.desc!==ARS[r].text?`<div class="note" style="margin-top:4px;white-space:pre-wrap">${esc(g.desc)}</div>`:""}`;
    return h;})()}${(()=>{const fe=favorEffects(g.id);return fe.length?`<div class="note" style="margin-top:3px">Улучшено одолжением: ${fe.map(x=>esc(x.eff.note||x.label)+(x.eff.freemod?" (установите через «Улучшения», бесплатно)":"")).join("; ")}</div>`:"";})()}${g.src==="academy"?`<div class="note" style="margin-top:2px">из Академии</div>`:""}${g.src==="step"?`<div class="note" style="margin-top:2px">от ${/\|birth\|/.test("|"+g.stepKey+"|")||/^(step|pick)\|birth/.test(g.stepKey)?"места рождения":/^(step|pick)\|parents/.test(g.stepKey)?"родителей":/^(step|pick)\|char/.test(g.stepKey)?"характера":"создания персонажа"}</div>`:""}${g.src==="favor"?(()=>{const m=C.merits.find(x=>x.id===g.mid);return m?`<div class="note" style="margin-top:2px">от одолжения «${esc(m.title)}»</div>`:"";})():""}${g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<textarea class="inp" style="margin-top:6px;min-height:52px" data-gear="${g.id}|note" placeholder="Описание: характеристики, откуда предмет, как работает">${esc(g.note||"")}</textarea>${customFields(g)}${grpSelect(g)}${plantSelect(g)}<label class="note inline noprint" style="gap:6px;margin-top:6px">Количество <input class="inp" type="number" min="0" value="${g.qty}" data-gear="${g.id}|qty" style="width:70px"></label> <button class="btn small primary noprint" data-geardone="${g.id}" style="margin-top:6px">Готово</button>`:(g.note?`<div class="note" style="margin-top:4px;white-space:pre-wrap;font-size:14.5px">${esc(g.note)}</div>`:"")):""}${g.todo?(g.kit?`<div class="note noprint">Выбор не сделан. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`:`<div class="note">Уточните выбор <button class="btn small noprint" data-arsrep="${g.id}">Выбрать из арсенала</button></div>`):""}</td><td><input class="inp" type="number" min="0" style="width:64px" data-gear="${g.id}|qty" value="${g.qty}"><button class="btn small misonly" data-use="${g.id}" ${g.qty>0?"":"disabled"} title="Израсходовать одну единицу">−1</button></td><td class="noprint"><button class="del delico" data-delgear="${g.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></td></tr>`)}
-  <div class="inline noprint" style="margin-top:8px"><button class="btn small primary" id="addArs">Добавить из арсенала</button><button class="btn small" id="addGear">Добавить свой предмет</button></div>
+  <div class="inline noprint" style="margin-top:8px"><button class="btn small" id="addArs">Добавить из арсенала</button><button class="btn small" id="addGear">Добавить свой предмет</button></div>
   <h3>Детали и особенности</h3><p class="note noprint">Нажмите на раздел, чтобы раскрыть полный текст из книги. При печати все разделы раскрываются.</p>
   ${cl?sectionH("Класс: "+esc(cl.variant)+" ("+esc(cl.group)+")",classBlocks(cl),"cls"):""}
   ${R.cl2?sectionH("Второй класс: "+esc(R.cl2.variant)+" ("+esc(R.cl2.group)+")",cls2Blocks(R),"cls2"):""}
@@ -16047,7 +16198,7 @@ function stAcademy(R){
   <div class="card"><h3>Ресурсы</h3><div class="statgrid">${res.map(([k,n])=>stepper(k,A[k],n)).join("")}</div></div>
   <div class="card"><h3>Снаряжение из Академии</h3>
   ${items.length?items.map(g=>`<div class="entry inline" style="justify-content:space-between"><span><b>${esc(g.name||"Без названия")}</b> <label class="note inline" style="gap:4px;display:inline-flex">× <input class="inp" type="number" min="0" value="${g.qty}" data-gear="${g.id}|qty" style="width:58px"></label>${gearRef(g)!=null?`<div class="note">${esc(ARS[gearRef(g)].text)}</div>`:(g.note?`<div class="note">${esc(g.note)}</div>`:"")}</span><button class="del delico" data-delgear="${g.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>`).join(""):`<p class="note">Пока пусто.</p>`}
-  <div class="inline" style="margin-top:8px"><button class="btn small primary" id="acaArs">Добавить из арсенала</button><button class="btn small" id="acaOwn">Добавить свой предмет</button></div>
+  <div class="inline" style="margin-top:8px"><button class="btn small" id="acaArs">Добавить из арсенала</button><button class="btn small" id="acaOwn">Добавить свой предмет</button></div>
   <p class="note">Свой предмет потом можно переименовать и описать в листе персонажа, нажав на его название.</p></div>`;
 }
 /* ---------- Кубы и тесты ---------- */
@@ -17012,8 +17163,8 @@ document.addEventListener("click",e=>{
     askConfirm(msg,()=>{const idx=C.buys.map(b=>b.tid).lastIndexOf(i);if(idx>=0)C.buys.splice(idx,1);render();toast(bs.length>1?"Уровень снят":"Талант убран");});return;}
   if(d.addle){const id=uid();C[d.addle].push({id,title:"",text:""});EDITG.add(id);render();const el=document.querySelector(`input[data-le="${d.addle}|${id}|title"]`);if(el)el.focus();return;}
   switch(t.id){
-    case "rollPool":{const P=Array.from({length:11},()=>Math.ceil(rnd(10)/2));const msg=[];if(C.settings.fives){let seen=0;const was=[];P.forEach((v,i)=>{if(v===5&&++seen>2){P[i]=Math.ceil(rnd(10)/2);was.push(P[i]);}});if(was.length)msg.push(`лишние пятёрки (${was.length}) переброшены: ${was.join(", ")}`);}C.stats.pool=P;C.stats.fv5=true;C.stats.drop=null;C.stats.assign={};if(C.stats.hp==null){C.stats.hp=rnd(5)+10;msg.push("ОЗ "+C.stats.hp);}if(C.stats.fate==null){C.stats.fate=rnd(3)+3;msg.push("Очки судьбы "+C.stats.fate);}render();if(msg.length)toast("Брошено: "+msg.join("; "));break;}
-    case "autoAssign":{const st=C.stats;if(st.drop==null){let m=0;st.pool.forEach((v,i)=>{if(Number(v)<Number(st.pool[m]))m=i;});st.drop=m;}const vals=keptPool(C).map(Number).sort((a,b)=>b-a),bk=parseBase(C).keys,ord=[...bk,...SKEYS.filter(k=>!bk.includes(k))];st.assign={};ord.forEach((k,i)=>st.assign[k]=vals[i]);render();toast("Распределено: большие значения — в опору класса. Любое можно поменять.");break;}
+    case "rollPool":{const P=Array.from({length:11},()=>Math.ceil(rnd(10)/2));const msg=[];if(C.settings.fives){let seen=0;const was=[];P.forEach((v,i)=>{if(v===5&&++seen>2){P[i]=Math.ceil(rnd(10)/2);was.push(P[i]);}});if(was.length)msg.push(`лишние пятёрки (${was.length}) переброшены: ${was.join(", ")}`);}C.stats.pool=P;C.stats.fv5=!!C.settings.fives;C.stats.drop=null;C.stats.assign={};if(C.stats.hp==null){C.stats.hp=rnd(5)+10;msg.push("ОЗ "+C.stats.hp);}if(C.stats.fate==null){C.stats.fate=rnd(3)+3;msg.push("Очки судьбы "+C.stats.fate);}render();if(msg.length)toast("Брошено: "+msg.join("; "));break;}
+    case "autoAssign":{const st=C.stats;const go=()=>{if(st.drop==null){let m=0;st.pool.forEach((v,i)=>{if(Number(v)<Number(st.pool[m]))m=i;});st.drop=m;}const vals=keptPool(C).map(Number).sort((a,b)=>b-a),bk=parseBase(C).keys,ord=[...bk,...SKEYS.filter(k=>!bk.includes(k))];st.assign={};ord.forEach((k,i)=>st.assign[k]=vals[i]);render();toast("Распределено: большие значения — в опору класса. Любое можно поменять.");};if(Object.values(st.assign||{}).some(v=>v!=null&&v!==""))askConfirm("Распределить заново по классу? Текущее распределение заменится.",go);else go();break;}
     case "rerollFives":{let seen=0;const k=keptPool(C);let idx=C.stats.pool.map((v,i)=>i).filter(i=>i!==C.stats.drop);idx.forEach(i=>{if(Number(C.stats.pool[i])===5){seen++;if(seen>2)C.stats.pool[i]=Math.ceil(rnd(10)/2);}});C.stats.fv5=true;pruneAssign();render();toast("Лишние пятёрки переброшены");break;}
     case "rollHp": C.stats.hp=rnd(5)+10;LASTSTAMP="hp";render();break;
     case "rollFate": C.stats.fate=rnd(3)+3;LASTSTAMP="fate";render();break;
@@ -17038,7 +17189,7 @@ document.addEventListener("click",e=>{
     case "confirmNo": CONFIRM_CB=null;$("#confirmDlg").close();break;
     case "openMission": openMissionDlg();break;
     case "missionClose": $("#missionDlg").close();break;
-    case "misStart": case "misEnd":{const ph=t.id==="misStart"?"start":"end";missionRun(ph);$("#missionDlg").close();render();toast((ph==="start"?`Миссия №${C.misOn} начата`:"Миссия завершена")+(MISSION.res.length?". "+MISSION.res.join(" ").replace(/<[^>]+>/g,"")+" (записано в Журнал)":""));break;}
+    case "misStart": case "misEnd":{const ph=t.id==="misStart"?"start":"end";missionRun(ph);render();if(MISSION.res.length){renderMission();break;}$("#missionDlg").close();toast(ph==="start"?`Миссия №${C.misOn} начата`:"Миссия завершена");break;}
     case "openFate": renderFate("");$("#fateUf").hidden=true;$("#fateDlg").showModal();break;
     case "fateUfRoll": ufRoll($("#fateUfForce").value);$("#fateUfRes").innerHTML=ufHtml();$("#fateUfRoll").disabled=true;break;
     case "fateClose": $("#fateDlg").close();break;
@@ -17962,8 +18113,8 @@ function renderRoomInner(body){ROOM.dirty=false;
   let h="";
   if(!roomCfgOk()||ROOM.editCfg) h=cfgForm;
   else if(!st) h=`<p class="lead">Игроки заходят в комнату по коду. Мастер видит их листы и может добавлять модификаторы на миссию.</p>
-    <div class="card"><h3 style="margin-top:0">Я игрок</h3><div class="note">Войдёт текущий персонаж: <b>${esc(C.name||"Без имени")}</b></div><div class="inline" style="gap:6px;margin-top:8px"><input class="inp" id="rmCode" aria-label="Код комнаты" placeholder="Код комнаты" maxlength="8" style="width:150px;text-transform:uppercase;font-size:18px;letter-spacing:2px" autocomplete="off"><button class="btn primary" data-room="join" ${ROOM.busy?"disabled":""}>Войти</button></div></div>
-    <div class="card"><h3 style="margin-top:0">Я мастер</h3><button class="btn primary" data-room="create" ${ROOM.busy?"disabled":""}>Создать комнату</button>${gmRoomsHTML()}</div>
+    <div class="card"><h3 style="margin-top:0">Я игрок</h3><div class="note">Войдёт текущий персонаж: <b>${esc(C.name||"Без имени")}</b></div><div class="inline" style="gap:6px;margin-top:8px"><input class="inp" id="rmCode" aria-label="Код комнаты" placeholder="код" maxlength="8" style="width:150px;text-transform:uppercase;font-size:18px;letter-spacing:2px" autocomplete="off"><button class="btn primary" data-room="join" ${ROOM.busy?"disabled":""}>Войти</button></div></div>
+    <div class="card"><h3 style="margin-top:0">Я мастер</h3><button class="btn" data-room="create" ${ROOM.busy?"disabled":""}>Создать комнату</button>${gmRoomsHTML()}</div>
     <button class="jump ph" data-room="cfgedit" style="margin-top:8px">настройки сервера</button>`;
   else if(st.role==="player"){const c=roomChar();const mods=(c&&c.gmMods)||[];
     h=`<div class="card"><div>Комната <b style="font-size:24px;letter-spacing:2px">${esc(st.code)}</b> <span class="note">· ${live}</span></div><div class="note">Персонаж: <b>${esc(c?c.name||"Без имени":"удалён")}</b></div>
@@ -18814,7 +18965,7 @@ if(typeof roomFocusInside==="function"){const rf2=roomFocusInside;roomFocusInsid
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rollini]");if(!b)return;setTimeout(()=>{try{const st=document.querySelector("#rollNow .stamp");const vd=document.querySelector("#rollNow .verdict");if(!st||!vd)return;const r=Number(st.dataset.d20||st.textContent);const m=vd.textContent.match(/Инициатива:\s*([-−]?\d+)/);if(!m)return;
   CB().ini={r,n:Number(m[1].replace("−","-")),t:Date.now()};save();render();}catch(_){}} ,0);});
 (function(){const ce=X3.combatEnhance;X3.combatEnhance=function(R){ce.apply(this,arguments);try{const card=document.querySelector("#main .combat");if(!card||card.querySelector(".cbini"))return;const c=CB(),ini=2*R.tot.agi+(R.extra.ini||0);const x=c.ini;
-  const html=x?`<span class="cbini" title="Бросок инициативы в этом бою">Инициатива <b>${x.n}</b> <span class="note">— у кого больше, тот ходит раньше (d20 = ${x.r}${x.r===1?", 8 действий":x.r===20?", 2 действия":""})</span></span>`:`<button class="btn small cbini" data-rollini="${ini}">Бросить инициативу (${ini})</button>`;
+  const html=x?`<span class="cbini" title="Бросок инициативы в этом бою">Инициатива <b>${x.n}</b> <span class="note">— у кого больше, тот ходит раньше (d20 = ${x.r}${x.r===1?", 8 действий":x.r===20?", 2 действия":""})</span></span>`:`<button class="btn small cbini" data-rollini="${ini}">Инициатива: ${ini} − d20</button>`;
   const t=card.querySelector(".cbttl");if(t)t.insertAdjacentHTML("afterend",html);}catch(e){}};})();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cbturn]");if(b&&/Начать бой/.test(b.textContent)){try{CB().ini=null;}catch(_){}}},true);
 document.addEventListener("click",e=>{if(e.target.closest("[data-cbend]")){try{CB().ini=null;save();}catch(_){}}});
@@ -21233,7 +21384,7 @@ X3.dice38=function(){if(STEP!==9)return;const t=$("#tRoll");if(!t)return;const c
   const R=compute(C),E=X3.esc;[$("#tStat"),$("#tType")].forEach(s=>{const l=s&&s.closest("label");if(l)l.style.display="none";});
   const seg=`<div class="x38seg" role="radiogroup" aria-label="Тип теста">${X3.TYPES38.map(([k,n])=>`<button type="button" class="pill" role="radio" aria-checked="${TEST.type===k}" aria-pressed="${TEST.type===k}" data-x38ty="${k}">${n}</button>`).join("")}</div>`;
   const shy=n=>E(n).replace(/^(Сообрази|Наблюда)(тельность)$/,"$1&shy;$2");
-  const tiles=STATS.map(([k,n])=>`<button type="button" class="btn x38st" data-x38st="${k}" aria-pressed="${TEST.stat===k}" aria-label="${E(n)} ${R.tot[k]}"><span>${shy(n)}</span><b>${R.tot[k]}</b></button>`).join("")+
+  const tiles=["rng","mel","str","agi","wil","tou","int","wit","per","cha"].map(k=>[k,LABEL[k]]).map(([k,n])=>`<button type="button" class="btn x38st${parseBase(C).keys.includes(k)?" isbase":""}" data-x38st="${k}" aria-pressed="${TEST.stat===k}" aria-label="${E(n)} ${R.tot[k]}"><span>${shy(n)}</span><b>${R.tot[k]}</b></button>`).join("")+
     `<button type="button" class="btn x38st x38own" data-x38st="custom" aria-pressed="${TEST.stat==="custom"}"><span>Своё значение</span></button>`;
   const grid=card.querySelector(".grid2");if(!grid)return;grid.insertAdjacentHTML("beforebegin",seg);grid.insertAdjacentHTML("afterend",`<div class="x38tiles" role="group" aria-label="Характеристика: касание — бросок">${tiles}</div>`);
   t.textContent=TEST.stat==="custom"?"Бросить тест":`Бросить: ${LABEL[TEST.stat]||"тест"}`;};
@@ -21402,7 +21553,7 @@ X3.pmLabel41=function(b){if(!b)return;const on=X3.pmOn();b.setAttribute("aria-pr
 X3.mj41=function(){if(STEP!==10)return;document.querySelectorAll("#main .misjump .mj").forEach(b=>{const s=b.querySelector(":scope > span");if(!s)return;const full=X3.MJFULL41[s.textContent.trim()];if(full)s.textContent=full;});
   const pm=document.querySelector("#x3pmTog.x40pm");if(pm){const sv=pm.querySelector("svg");if(sv)X3.pmSvg41=sv.outerHTML;X3.pmLabel41(pm);}
   const inf=document.querySelector("#main .misjump #openInfl");if(inf){inf.title="Запрос на Влияние";inf.setAttribute("aria-label","Запрос на Влияние");}
-  const ini=document.querySelector("#main .misjump [data-rollini]");if(ini)ini.title=`Бросить инициативу (${ini.dataset.rollini})`;};
+  const ini=document.querySelector("#main .misjump [data-rollini]");if(ini)ini.title=`Инициатива: ${ini.dataset.rollini} − d20`;};
 /* ux3 стирает иконку тумблера textContent'ом, ux40 потом ищет span — возвращаем иконку и полное название */
 document.addEventListener("click",e=>{const b=e.target.closest("#x3pmTog.x40pm");if(!b)return;setTimeout(()=>X3.pmLabel41(b),0);});
 
@@ -22748,9 +22899,9 @@ X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error
    Характ. · Состояние · Снаряж. · Таланты · Досье; вкладка помнится, разделы внутри открыты ===== */
 (function(){
 const E=s=>X3.esc(String(s==null?"":s));
-const TABS=[["char","Характ.","Характеристики"],["state","Состояние","Состояние"],["gear","Снаряж.","Снаряжение"],["tal","Таланты","Таланты"],["bio","Досье","Досье"]];
-const SEC={"Характеристики":"char","Состояние и ранения":"state","Трекеры":"state","Психические расстройства":"state",
-  "Снаряжение":"gear","Таланты":"tal","Благословения сил":"tal","Заслуги":"tal"};
+const TABS=[["char","Характ.","Характеристики"],["state","Сост.","Состояние"],["trk","Трекеры","Трекеры"],["gear","Снаряж.","Снаряжение"],["tal","Таланты","Таланты"],["merit","Заслуги","Заслуги"],["bless","Благосл.","Благословения сил"],["bio","Досье","Досье"]];
+const SEC={"Характеристики":"char","Состояние и ранения":"state","Трекеры":"trk","Психические расстройства":"state",
+  "Снаряжение":"gear","Таланты":"tal","Благословения сил":"bless","Заслуги":"merit"};
 const LS="x87tab";
 X3.tab87=(()=>{try{return localStorage.getItem(LS)||"char";}catch(e){return "char";}})();
 const setTab=t=>{X3.tab87=t;try{localStorage.setItem(LS,t);}catch(e){}};
@@ -22817,7 +22968,7 @@ document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest
   if(p.dataset.x88end){const b=document.querySelector("#main [data-cbend]");if(b)b.click();else render();return;}
   setTimeout(()=>{try{X3.bottomNav();}catch(_){}},0);});
 /* «Обычное меню» — до выхода из «Миссии» */
-let st88=STEP;const r0=render;render=function(){if(on88()&&X3.tab86==="sheet")X3.tab86="hod";if(STEP!==st88){if(st88===10)X3.plain88=false;st88=STEP;}const out=r0.apply(this,arguments);try{X3.stats88();}catch(e){console.error(e);}return out;};
+let st88=STEP;const r0=render;render=function(){if(STEP!==st88){if(st88===10)X3.plain88=false;st88=STEP;}const out=r0.apply(this,arguments);try{X3.stats88();}catch(e){console.error(e);}return out;};
 
 /* ---------- 3. место прокрутки у каждой вкладки ---------- */
 X3.pos88={};
@@ -22827,7 +22978,7 @@ window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("
   setTimeout(()=>{const y=X3.pos88[nk];scrollTo(0,y!=null?y:0);},0);},true);
 
 /* ---------- 2. свайп влево/вправо — соседняя вкладка ---------- */
-const ORD={m:["hod","dmg","tal","log","sheet"],l:["char","state","gear","tal","bio"]};
+const ORD={m:["hod","dmg","tal","log","sheet"],l:["char","state","trk","gear","tal","merit","bless","bio"]};
 let sw=null;
 const hScroll=(el,stop)=>{for(let n=el;n&&n!==stop;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowX))return true;}return false;};
 document.addEventListener("touchstart",e=>{sw=null;if(e.touches.length!==1)return;const m=document.getElementById("main"),t=e.target;
@@ -22839,11 +22990,11 @@ document.addEventListener("touchend",e=>{if(!sw)return;const p=e.changedTouches[
   const b=document.querySelector(pg==="m"?`[data-x86tab="${n}"]`:`[data-x87tab="${n}"]`);if(b)b.click();},{passive:true});
 
 /* ---------- 4. «Ход»: строка характеристик, касание — тест ---------- */
-const AB={rng:"Дальн. бой",mel:"Ближн. бой",str:"Сила",agi:"Ловк.",tou:"Стойк.",wil:"Воля",int:"Интел.",wit:"Сообр.",per:"Наблюд.",cha:"Харизма"};
+const AB={rng:"Дальний бой",mel:"Ближний бой",str:"Сила",agi:"Ловкость",tou:"Стойкость",wil:"Воля",int:"Интеллект",wit:"Сообразительность",per:"Наблюдательность",cha:"Харизма"};
 X3.stats88=function(){if(STEP!==10)return;const c=document.querySelector("#main .combat");if(!c||c.querySelector(".x88stats"))return;
   const tiles=[...document.querySelectorAll('#main .stile [data-roll]')].filter(b=>AB[b.dataset.roll]);if(!tiles.length)return;
   const chips=tiles.map(b=>{const k=b.dataset.roll,v=(b.querySelector(".sval")||{}).textContent||"",n=LABEL[k]||k;
-    return `<button type="button" class="x88s" data-x88roll="${k}" aria-label="Тест: ${E(n)} ${E(v)}"><span>${AB[k]}</span><b>${E(v)}</b></button>`;}).join("");
+    return `<button type="button" class="x88s${parseBase(C).keys.includes(k)?" isbase":""}" data-x88roll="${k}" aria-label="Тест: ${E(n)} ${E(v)}"><span>${AB[k]}</span><b>${E(v)}</b></button>`;}).join("");
   const at=c.querySelector(":scope > .cbactrow")||c.querySelector(":scope > .cbhead");
   at.insertAdjacentHTML("afterend",`<div class="x88stats"><div class="x88sh">Тест характеристики</div><div class="x88sg">${chips}</div></div>`);};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x88roll]");if(!b)return;const t=document.querySelector(`#main .stile [data-roll="${b.dataset.x88roll}"]`);if(t)t.click();});
@@ -22924,7 +23075,7 @@ X3.sheet90=function(){const m=document.getElementById("main");if(!m)return;if(ST
 document.addEventListener("click",e=>{if(STEP===7&&e.target.closest&&e.target.closest("[data-x87tab],[data-jumpsec]")){const m=document.getElementById("main");if(m)m.dataset.x90s=X3.tab87||"char";}},true);
 
 /* ---------- 2. «Кубы»: вкладки ---------- */
-const DT=[["test","Тесты",/^(Тест|Взывание|Повреждение техники)/],["skill","Навыки",/^Навыки/],["fear","Страх",/^Тест на Страх/],["calc","Калькулятор",/^Калькулятор/],["hist","История",/^История бросков/]];
+const DT=[["test","Характ.",/^Тест/,"Тест характеристики"],["inv","Силы",/^Взывание/,"Взывание к Силам"],["tech","Техника",/^Повреждение техники/,"Повреждение техники"],["skill","Навыки",/^Навыки/],["fear","Страх",/^Тест на Страх/],["calc","Кальк.",/^Калькулятор/,"Калькулятор"],["hist","История",/^История бросков/]];
 const LD="x90dice";
 X3.tab90=ls(LD)||"test";
 const h3=c=>((c.querySelector("h3")||{}).textContent||"").trim();
@@ -22935,7 +23086,7 @@ X3.dice90=function(){const m=document.getElementById("main");if(!m)return;if(STE
   let bar=m.querySelector(":scope > .x90dt");if(!bar){bar=document.createElement("nav");bar.className="x87tabs x90dt noprint";bar.setAttribute("role","tablist");bar.setAttribute("aria-label","Разделы кубов");
     const at=m.querySelector(":scope > .x3quick")||m.querySelector(":scope > h2");if(at)at.after(bar);else m.prepend(bar);}
   bar.style.setProperty("--x90n",String(tabs.length));
-  bar.innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" class="x86t" data-x90tab="${k}" aria-selected="${k===t}">${E(l)}</button>`).join("");
+  bar.innerHTML=tabs.map(([k,l,,full])=>`<button type="button" role="tab" class="x86t" data-x90tab="${k}" aria-selected="${k===t}"${full?` aria-label="${E(full)}" title="${E(full)}"`:""}>${E(l)}</button>`).join("");
   m.dataset.x90d=t;cards.filter(c=>c.dataset.x90d===t).forEach(c=>{const d=c.querySelector(":scope > details");if(d&&!d.open&&t!=="test")d.open=true;});};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x90tab]");if(!b)return;X3.tab90=b.dataset.x90tab;ls(LD,X3.tab90);X3.dice90();
   const m=document.getElementById("main"),c=m&&m.querySelector(`:scope > .card[data-x90d="${X3.tab90}"]`);if(c&&X3.go89)X3.go89(c);});
@@ -22977,7 +23128,7 @@ X3.testDlg90=function(){let R;try{R=compute(C);}catch(e){toast("Сначала �
   const mod=Number(ROLLMOD)||0;
   d.innerHTML=`<div class="x90dhd"><h3 id="x90dh">Тест характеристики</h3><button type="button" class="iconbtn" data-x90close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p class="note x90dn">d20 против значения${mod?` · модификатор ко всем тестам ${mod>0?"+":""}${mod}`:""}. Сложные и встречные тесты — в «Кубах».</p>
-    <div class="x90dg">${STATS.map(([k,n])=>`<button type="button" class="btn x38st" data-roll="${k}" aria-label="Тест: ${E(n)} ${E(R.tot[k])}"><span>${E(n)}</span><b>${E(R.tot[k])}</b></button>`).join("")}</div>`;
+    <div class="x90dg">${["rng","mel","str","agi","wil","tou","int","wit","per","cha"].map(k=>[k,LABEL[k]]).map(([k,n])=>`<button type="button" class="btn x38st${parseBase(C).keys.includes(k)?" isbase":""}" data-roll="${k}" aria-label="Тест: ${E(n)} ${E(R.tot[k])}"><span>${E(n)}</span><b>${E(R.tot[k])}</b></button>`).join("")}</div>`;
   d.showModal();const f=d.querySelector("[data-roll]");if(f)f.focus();};
 document.addEventListener("click",e=>{if(!e.target.closest)return;if(e.target.closest("#x90testBtn")){X3.testDlg90();return;}
   const d=document.getElementById("x90dlg");if(!d||!d.open)return;if(e.target.closest("[data-x90close]")){d.close();return;}
@@ -23010,12 +23161,11 @@ else X3.watch91=sync;
 
 /* ---------- подвкладки: общий ряд кнопок ---------- */
 const subRow=(cls,label,key,items,cur)=>`<nav class="x91sub noprint ${cls}" role="tablist" aria-label="${E(label)}" style="--x91n:${items.length}">${items.map(([k,l])=>`<button type="button" role="tab" class="x86t" data-x91="${key}:${k}" aria-selected="${k===cur}">${E(l)}</button>`).join("")}</nav>`;
-const S={tal:ls("x91tal")||"tal",dice:ls("x91dice")||"test"};
+const S={};
 
 /* ---------- 2. «Лист» → «Таланты» и «Досье»: разделы вкладки — по кнопке ---------- */
-const SUBS={tal:[["tal","Таланты","Таланты"],["merit","Заслуги","Заслуги"],["bless","Благословения","Благословения сил"]],
-  bio:[["gen","Общее","Общие сведения"],["det","Детали","Детали и особенности"],["games","Игры","Прошедшие игры"],["hist","История","История изменений"]]};
-const LBL={tal:"Таланты, заслуги, благословения",bio:"Общие сведения, детали, прошедшие игры, история"};
+const SUBS={bio:[["gen","Общее","Общие сведения"],["det","Детали","Детали и особенности"],["games","Игры","Прошедшие игры"],["hist","История","История изменений"]]};
+const LBL={bio:"Общие сведения, детали, прошедшие игры, история"};
 S.bio=ls("x91bio")||"gen";
 X3.tal91=function(){const sh=STEP===7&&document.getElementById("sheet");if(!sh)return;const t=X3.tab87,L=SUBS[t];
   sh.querySelectorAll(":scope > .x91sub").forEach(r=>{if(!r.classList.contains("x91"+t))r.remove();});
@@ -23027,20 +23177,8 @@ X3.tal91=function(){const sh=STEP===7&&document.getElementById("sheet");if(!sh)r
   sh.dataset.x91=S[t];const html=subRow("x91"+t,LBL[t],t,have,S[t]);const row=sh.querySelector(":scope > .x91sub");
   if(row)row.outerHTML=html;else{const first=sh.querySelector(`:scope > details.sec[data-x87="${t}"]`);if(first)first.insertAdjacentHTML("beforebegin",html);}};
 
-/* ---------- 3. «Кубы» → «Тест» ---------- */
-const DICE=[["test","Характеристика",/^Тест/],["inv","Взывание",/^Взывание/],["tech","Техника",/^Повреждение техники/]];
-X3.dice91=function(){const m=document.getElementById("main");if(!m||STEP!==9){if(m)delete m.dataset.x91d;return;}
-  const cards=[...m.querySelectorAll(':scope > .card[data-x90d="test"]')];let row=m.querySelector(":scope > .x91dice");
-  const have=DICE.filter(([k,,re])=>cards.some(c=>re.test(((c.querySelector("h3")||{}).textContent||"").trim())));
-  if(X3.tab90!=="test"||have.length<2){delete m.dataset.x91d;if(row)row.remove();return;}
-  cards.forEach(c=>{const t=((c.querySelector("h3")||{}).textContent||"").trim();const x=DICE.find(([k,,re])=>k!=="test"&&re.test(t))||DICE[0];c.dataset.x91d=x[0];});
-  if(!have.some(([k])=>k===S.dice))S.dice="test";
-  m.dataset.x91d=S.dice;cards.filter(c=>c.dataset.x91d===S.dice&&S.dice!=="test").forEach(c=>{const d=c.querySelector(":scope > details");if(d&&!d.open)d.open=true;});
-  const html=subRow("x91dice","Тест, Взывание, Повреждение техники","dice",have.map(([k,l])=>[k,l==="Техника"?"Повр. техники":l==="Взывание"?"Взывание к Силам":l]),S.dice);
-  if(row)row.outerHTML=html;else{const bar=m.querySelector(":scope > .x90dt");if(bar)bar.insertAdjacentHTML("afterend",html);}};
-
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x91]");if(!b)return;const [k,v]=b.dataset.x91.split(":");S[k]=v;ls("x91"+k,v);
-  if(k==="dice")X3.dice91();else X3.tal91();
+  X3.tal91();
   const bar=b.closest(".x91sub"),next=bar&&bar.nextElementSibling;
   /* начало выбранного — под вкладками, если оно уехало выше */
   const tabs=document.querySelector("#main .x87tabs:not(.x91sub)");if(next&&tabs){const lim=tabs.getBoundingClientRect().bottom;if(bar.getBoundingClientRect().top<lim)scrollBy(0,bar.getBoundingClientRect().top-lim-4);}
@@ -23064,7 +23202,7 @@ X3.room91=function(){const v=document.getElementById("roomView");if(!v)return;co
 
 const rr=renderRoom;renderRoom=function(){const out=rr.apply(this,arguments);try{X3.room91();}catch(e){console.error(e);}return out;};
 const r0=render;render=function(){const out=r0.apply(this,arguments);
-  for(const f of [X3.tal91,X3.dice91,X3.dmg91,X3.room91,X3.watch91,sync])try{f();}catch(e){console.error(e);}return out;};
+  for(const f of [X3.tal91,X3.dmg91,X3.room91,X3.watch91,sync])try{f();}catch(e){console.error(e);}return out;};
 X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
 })();
 /* ===== ux92: вкладки без рывков, свайп между вкладками, «Получить» и опыт — компактно.
@@ -23130,7 +23268,7 @@ X3.xp92=function(){const sh=document.getElementById("sheet");if(!sh)return;
   const v=[...p.querySelectorAll("b")].map(b=>parseInt(b.textContent,10)||0);if(v.length<3)return;const [tal,st,av]=v,free=Math.max(0,av),sum=tal+st+free||1;
   const pc=x=>(x/sum*100).toFixed(2)+"%";
   p.outerHTML=`<div class="x92xp" role="group" aria-label="Опыт: доступно ${av}, потрачено на таланты ${tal}, на прокачку характеристик ${st}">
-<div class="x92xpn ${av<0?"neg":""}"><b>${av}</b><span>EXP<br>доступно</span></div>
+<div class="x92xpn ${av<0?"neg":""}"><b>${av}</b><span>опыта<br>доступно</span></div>
 <div class="x92xpr"><div class="x92xpbar" aria-hidden="true"><i class="t" style="width:${pc(tal)}"></i><i class="s" style="width:${pc(st)}"></i></div>
 <div class="x92xpl" aria-hidden="true"><span><i class="t"></i>таланты <b>${tal}</b></span><span><i class="s"></i>характеристики <b>${st}</b></span></div></div></div>`;};
 
@@ -23261,8 +23399,8 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-x100uf]"))retu
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sheetEdit,#sheetEditDone");if(!b)return;
     if(SHEETEDIT){snap=JSON.stringify(C);sid=C.id;return;}
     if(!snap||sid!==C.id){snap=null;return;}const was=snap;snap=null;if(was===JSON.stringify(C))return;
-    const el=bar();el.innerHTML=`<span>Лист изменён</span><button type="button" class="btn small" data-x100undo="1">Отменить правку</button><button type="button" class="btn small" data-x101hide="1">Скрыть</button>`;el.hidden=false;el._snap=was;el._id=C.id;el._step=STEP;clearTimeout(el._t);},true);
-  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-x101hide]"))bar().hidden=true;});
+    const el=bar();el.innerHTML=`<span>Лист изменён</span><button type="button" class="btn small" data-x100undo="1">Отменить правку</button>`;el.hidden=false;el._snap=was;el._id=C.id;el._step=STEP;clearTimeout(el._t);},true);
+  document.addEventListener("click",e=>{if(e.target.closest&&!e.target.closest("#x100undo,#sheetEdit,#sheetEditDone"))bar().hidden=true;});
   document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("[data-x100undo]"))return;const el=bar();if(!el._snap||el._id!==C.id){el.hidden=true;return;}
     const o=JSON.parse(el._snap);Object.keys(C).forEach(k=>delete C[k]);Object.assign(C,o);el._snap=null;el.hidden=true;try{pushLog("Правка листа отменена");}catch(_){}save();render();toast("Правка отменена — лист как был");});
   const r0=render;render=function(){const out=r0.apply(this,arguments);try{if(STEP===7){const t=document.querySelector('#main .stile [data-roll]'),g=t&&t.closest(".stile")&&t.closest(".stile").parentElement;if(g&&!g.previousElementSibling?.classList?.contains("x100tip"))g.insertAdjacentHTML("beforebegin",`<p class="note x100tip" style="margin:4px 0 8px">Нажмите на характеристику — бросок d20 против неё. Ошиблись — «Отменить» в панели броска.</p>`);}}catch(e){console.error(e);}return out;};
@@ -23271,6 +23409,183 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-x100uf]"))retu
 /* ===== ux100: оплата переброса кармой — окно без «Сжечь», «Вернуть» и прочего ===== */
 document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest('[data-x38="reroll"],[data-x100karma]'))return;setTimeout(()=>{const d=$("#fateDlg");if(d&&d.open){d.classList.add("x100rr");const h=d.querySelector("h3");if(h)h.textContent="Переброс: оплата кармой";}},0);});
 document.addEventListener("close",e=>{if(e.target&&e.target.id==="fateDlg"){e.target.classList.remove("x100rr");const h=e.target.querySelector("h3");if(h)h.textContent="Очки судьбы";}},true);
+/* ===== ux102: общий вид.
+   1) шаг с готовыми данными — «готово», даже если когда-то отмечен пропущенным;
+   2) −/+ у всех полей модификатора (одна форма вместо голых числовых полей);
+   3) окна: заголовок и крестик в одну строку, как в «Тесте»; крестик панели броска — значок;
+   4) исход броска — одна форма: «Успех · 5 степеней успеха» ===== */
+(function(){
+/* ---------- 1 ---------- */
+const ss0=stepStatus;
+stepStatus=function(c,R,i){if(c&&c.skip&&c.skip[i]){const sk=c.skip[i];let real="";delete c.skip[i];try{real=ss0.call(this,c,R,i);}catch(e){}finally{c.skip[i]=sk;}return real==="done"?"done":"skip";}return ss0.apply(this,arguments);};
+
+/* ---------- 2 ---------- */
+const STEPIDS=["tMod","tOpp","tCustom","rollMod","misMod","inflMod","fearMod","throwMod","natkMod","x32mod","setReload","setBase","wDmg","wAP","wHealN","tdN"];
+X3.step102=function(){STEPIDS.forEach(id=>{const i=document.getElementById(id);if(!i||i.closest(".x102step"))return;
+  const L=i.closest("label");if(L&&!L.htmlFor)L.htmlFor=id; /* иначе касание подписи жмёт «−» — первую кнопку внутри label */
+  const lab=((L&&L.firstChild&&L.firstChild.nodeType===3?L.firstChild.nodeValue:"")||i.getAttribute("aria-label")||"значение").trim();
+  const mk=d=>{const b=document.createElement("button");b.type="button";b.textContent=d<0?"−":"+";b.dataset.x102=d;b.setAttribute("aria-label",(d<0?"Уменьшить: ":"Увеличить: ")+lab);return b;};
+  const w=document.createElement("span");w.className="x102step";i.before(w);w.append(mk(-1),i,mk(1));});};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x102]");if(!b)return;e.preventDefault();const i=b.parentElement.querySelector("input");if(!i)return;
+  const st=Number(i.step)||1,mn=i.min!==""?Number(i.min):-Infinity,mx=i.max!==""?Number(i.max):Infinity;
+  i.value=String(Math.max(mn,Math.min(mx,(Number(i.value)||0)+Number(b.dataset.x102)*st)));
+  i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}));});
+
+/* ---------- 3 ---------- */
+const XSVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const xBtn=b=>{b.classList.remove("btn");b.classList.add("x102x");b.innerHTML=XSVG;b.setAttribute("aria-label","Закрыть");b.title="Закрыть";};
+X3.dlg102=function(){
+  document.querySelectorAll("dialog > div.inline:first-child").forEach(h=>{if(h.classList.contains("x102hd"))return;const t=h.querySelector("h3"),b=h.querySelector("button.btn");if(!t||!b||b.textContent.trim()!=="Закрыть")return;h.classList.add("x102hd");xBtn(b);});
+  /* «Правила группы» и «Сохранить и загрузить»: крестика не было — он делает то же, что «Готово»/«Закрыть» внизу */
+  [["settingsDlg","setClose"],["ioDlg","ioClose"]].forEach(([d,c])=>{const dl=document.getElementById(d),t=dl&&dl.querySelector(":scope > h3");if(!t)return;
+    const h=document.createElement("div");h.className="x102hd";t.before(h);h.appendChild(t);const b=document.createElement("button");b.type="button";xBtn(b);
+    b.addEventListener("click",()=>{const x=document.getElementById(c);if(x)x.click();});h.appendChild(b);});
+  const rc=document.getElementById("rollClose");if(rc&&!rc.classList.contains("x102x")){rc.classList.add("x102x");rc.innerHTML=XSVG;}};
+
+/* ---------- 4 ---------- */
+const deg=(n,w)=>`${n} ${plRu(n,"степень","степени","степеней")} ${w}`;
+X3.verdict102=function(){document.querySelectorAll("#rollNow .verdict,#rollNow .x81v").forEach(v=>{if(v.dataset.x102)return;v.dataset.x102="1";
+  [...v.childNodes].forEach((n,ix)=>{if(n.nodeType!==3)return;let s=n.nodeValue;
+    s=s.replace(/степеней (успеха|провала):?\s*(\d+)/gi,(m,w,d)=>deg(Number(d),w.toLowerCase())).replace(/ст\. (успеха|провала)/g,"степеней $1");
+    if(ix===0)s=s.replace(/^(\s*)(успех|провал),\s*/i,(m,sp,w)=>sp+w[0].toUpperCase()+w.slice(1).toLowerCase()+" · ").replace(/^(\s*)базовый успех/,"$1Базовый успех");
+    s=s.replace(/\.\s*$/,"");n.nodeValue=s;});});};
+setTimeout(()=>{const b=document.getElementById("rollNow");if(b)new MutationObserver(()=>{try{X3.verdict102();}catch(e){}}).observe(b,{childList:true,subtree:true});},0);
+
+/* поля в окнах, которые рисуются не через render() */
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{X3.step102();}catch(e){}});}).observe(document.body,{childList:true,subtree:true});
+try{X3.dlg102();}catch(e){console.error(e);}
+const r0=render;render=function(){const out=r0.apply(this,arguments);for(const f of [X3.step102,X3.dlg102,X3.verdict102])try{f();}catch(e){console.error(e);}return out;};
+X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
+})();
+</script>
+<script>
+/* ===== ux104: исход в журнале боя и истории — та же форма, что на панели броска: «провал · 4 степени провала» ===== */
+(function(){
+const deg=(n,w)=>`${n} ${plRu(n,"степень","степени","степеней")} ${w}`;
+const fix=t=>t.replace(/(успех|провал),\s*степеней (успеха|провала):?\s*(\d+)/gi,(m,v,w,d)=>`${v} · ${deg(Number(d),w.toLowerCase())}`);
+X3.log104=function(){document.querySelectorAll("#main .cblog,#main .gmlog,#main .card[data-x90d=\"hist\"]").forEach(box=>{const tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const v=fix(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}});};
+/* «Кубы»: заголовок раздела скрыт (ux104) — раздел вкладки всегда раскрыт */
+X3.open104=function(){const m=document.getElementById("main");if(!m||STEP!==9)return;m.querySelectorAll(":scope > .card[data-x90d] > details:not([open])").forEach(d=>{d.open=true;});};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-x90tab]"))setTimeout(()=>{try{X3.open104();}catch(_){}},0);});
+const r0=render;render=function(){const out=r0.apply(this,arguments);for(const f of [X3.log104,X3.open104])try{f();}catch(e){console.error(e);}return out;};
+X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
+})();
+</script>
+<script>
+/* ===== ux105: живой бросок d20.
+   Бросает только игрок (кнопкой) — здесь лишь показ уже выпавшего результата:
+   штамп впечатывается в цвет исхода → вердикт; крит-успех — золотая вспышка, крит-провал — трещина.
+   «Уменьшить движение» в системе — результат сразу, как раньше. ===== */
+(function(){
+const RMq=()=>typeof RM==="function"?RM():matchMedia("(prefers-reduced-motion: reduce)").matches;
+const buzz=p=>{if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;if(H&&H.impact){H.impact({style:p.length>1?"HEAVY":"LIGHT"});return;}}catch(_){}try{navigator.vibrate&&navigator.vibrate(p);}catch(_){}};
+const SPEED=()=>X3.k105||1; /* для отладки: X3.k105=4 — в 4 раза медленнее */
+function land(st,quick){
+  const box=document.getElementById("rollNow");
+  const k=SPEED(),cok=st.classList.contains("r-cok"),cbad=st.classList.contains("r-cbad");
+  /* впечатывание: удар, лёгкий отскок, след краски расходится кольцом */
+  st.animate([{transform:"rotate(-11deg) scale(1.42)",filter:"brightness(1.35)"},{transform:"rotate(-3deg) scale(.93)",offset:.55,filter:"brightness(1)"},{transform:"rotate(-4deg) scale(1)"}],{duration:(quick?220:340)*k,easing:"cubic-bezier(.2,.9,.25,1)"});
+  const ring=document.createElement("span");ring.className="x105ring";ring.setAttribute("aria-hidden","true");st.appendChild(ring);
+  ring.animate([{opacity:.9,transform:"scale(1)"},{opacity:0,transform:"scale(1.45)"}],{duration:520*k,easing:"cubic-bezier(.16,1,.3,1)"}).onfinish=()=>ring.remove();
+  if(cok){ /* крит-успех: второе, широкое золотое кольцо и вспышка */
+    const r2=document.createElement("span");r2.className="x105ring";r2.setAttribute("aria-hidden","true");st.appendChild(r2);
+    r2.animate([{opacity:.85,transform:"scale(1)"},{opacity:0,transform:"scale(2.3)"}],{duration:820*k,delay:90*k,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}).onfinish=()=>r2.remove();
+    st.animate([{boxShadow:"0 0 0 0 color-mix(in srgb,var(--crit) 70%,transparent)",filter:"brightness(1.6)"},{boxShadow:"0 0 26px 6px color-mix(in srgb,var(--crit) 35%,transparent)",filter:"brightness(1.15)",offset:.4},{boxShadow:"0 0 0 0 transparent",filter:"brightness(1)"}],{duration:900*k,easing:"ease-out"});
+    buzz([18,50,18]);}
+  else if(cbad){ /* крит-провал: по штампу бежит трещина, штамп вздрагивает */
+    const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("class","x105crack");svg.setAttribute("viewBox","0 0 100 60");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");
+    const pth=document.createElementNS(NS,"path");pth.setAttribute("d","M3 10 L14 20 L10 28 L21 37 L17 46 L26 58 M80 2 L84 12 L92 15 L97 26");svg.appendChild(pth);st.appendChild(svg);
+    const L=pth.getTotalLength?pth.getTotalLength():160;pth.style.strokeDasharray=L;pth.style.strokeDashoffset=L;
+    pth.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:240*k,delay:120*k,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});
+    st.animate([{translate:"0 0"},{translate:"-5px 0"},{translate:"5px 1px"},{translate:"-3px 0"},{translate:"2px 0"},{translate:"0 0"}],{duration:360*k,delay:200*k,easing:"ease-in-out"});
+    buzz([60]);}
+  else buzz([14]);
+  if(box){box.querySelectorAll(".verdict,.x81v").forEach(v=>v.animate([{opacity:0,transform:"translateX(-8px)"},{opacity:1,transform:"none"}],{duration:240*k,delay:(quick?40:110)*k,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));}
+}
+function roll(st){
+  const txt=(st.textContent||"").trim();
+  if(!/^\d{1,3}$/.test(txt)||RMq())return;
+  /* прежние вспышка и тряска крита (слой «Особые броски») — заменены впечатыванием */
+  st.dataset.x3fx="1";try{st.getAnimations().forEach(a=>a.cancel());}catch(_){}
+  land(st,false);
+}
+/* новый штамп на панели броска (класс hit — только что выпал) */
+function scan(){const st=document.querySelector("#rollNow .stamp.hit:not([data-x105])");if(!st)return;st.dataset.x105="1";roll(st);}
+setTimeout(()=>{const b=document.getElementById("rollNow");if(!b)return;new MutationObserver(()=>{try{scan();}catch(e){console.error(e);}}).observe(b,{childList:true,subtree:true});
+},0);
+})();
+</script>
+<script>
+/* ===== ux106: тихое движение.
+   Всё ставится после перерисовки по изменению состояния (#main пересобирается целиком). ===== */
+(function(){
+const RMq=()=>typeof RM==="function"?RM():matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE="cubic-bezier(.23,1,.32,1)";
+const vis=el=>el&&el.getClientRects().length>0&&getComputedStyle(el).position!=="sticky";
+const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+
+/* ---- 1, 8. Вкладки: мягкая смена; первый вход за сессию — каскад ---- */
+let lastKey=null,lastIdx=0,lastStep=null;const seen=new Set();
+function tabs(){
+  const bar=document.querySelector("#main [role=tablist]:not(.x91sub)");
+  const sel=bar&&bar.querySelector("[aria-selected=true]");
+  const idx=sel?[...bar.children].indexOf(sel):0;
+  const key=STEP+"|"+(sel?(sel.dataset.x87tab||sel.dataset.x90tab||sel.dataset.x86tab||sel.textContent):"");
+  if(key===lastKey)return;
+  const first=!seen.has(key),stepChange=lastStep!==STEP;
+  const dir=stepChange?(lastStep==null?0:Math.sign(STEP-lastStep)):Math.sign(idx-lastIdx);
+  seen.add(key);lastKey=key;lastIdx=idx;lastStep=STEP;
+  if(RMq())return;
+  let els=[];
+  if(bar){let n=bar.nextElementSibling;while(n){els.push(n);n=n.nextElementSibling;}}else els=[...document.querySelectorAll("#main > *")];
+  els=els.filter(e=>vis(e)&&!e.classList.contains("navbtns"));
+  if(els.length===1&&els[0].id==="sheet")els=[...els[0].children].filter(vis);
+  els=els.filter(inView);
+  if(first){els.slice(0,8).forEach((e,i)=>e.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:240,delay:i*30,easing:EASE,fill:"backwards"}));return;}
+  const dx=dir*10;
+  els.forEach(e=>e.animate([{opacity:0,transform:`translateX(${dx}px)`},{opacity:1,transform:"none"}],{duration:180,easing:EASE}));
+}
+
+/* ---- 2. Свои раскрывашки (таланты, снаряжение, группы, заметки): высота от старой к новой ---- */
+const TOG="[data-taltog],[data-gtog],[data-ggtog],[data-nbtog],[data-arsgrp]";
+const box=b=>b.closest("tr,.entry,.ggrp,.arsgrp,.nbitem")||b.parentElement;
+let pend=null;
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(TOG);if(!b||RMq())return;
+  const a=[...b.attributes].find(x=>x.name.startsWith("data-")&&TOG.includes("["+x.name+"]"));if(!a)return;
+  const c=box(b);pend={sel:`[${a.name}="${CSS.escape(a.value)}"]`,h:c.getBoundingClientRect().height,t:performance.now()};},true);
+function fold(){if(!pend)return;const p=pend;pend=null;if(performance.now()-p.t>600)return;
+  const b=document.querySelector(p.sel);if(!b||!vis(b))return;const c=box(b);if(getComputedStyle(c).display==="table-row")return;
+  const h=c.getBoundingClientRect().height;if(Math.abs(h-p.h)<2)return;
+  const ov=c.style.overflow;c.style.overflow="clip";
+  const an=c.animate([{height:p.h+"px"},{height:h+"px"}],{duration:200,easing:EASE});
+  const done=()=>{c.style.overflow=ov;};an.onfinish=done;an.oncancel=done;
+  if(h>p.h)[...c.children].filter(x=>!x.contains(b)).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:220,easing:"ease-out"}));}
+
+/* ---- 5. Трекеры: новое число приезжает снизу на +, сверху на − ---- */
+const trkPrev={};
+function trk(){document.querySelectorAll("input[data-trk]").forEach(i=>{const k=C.id+"|"+i.dataset.trk,v=i.value,p=trkPrev[k];trkPrev[k]=v;
+  if(p==null||p===v||RMq()||document.activeElement===i)return;
+  const up=Number(v)>Number(p),col=getComputedStyle(i).color,off=(up?1:-1)*0.8+"em";
+  i.animate([{color:"transparent",textShadow:`0 ${off} 0 ${col}`},{color:"transparent",textShadow:`0 0 0 ${col}`}],{duration:170,easing:EASE});});}
+
+/* ---- 6. Низкие ОЗ (≤ четверти): полоса дышит, ритм не сбивается перерисовкой ---- */
+function lowHp(){document.querySelectorAll('[data-x3bar="hp"]').forEach(el=>{const cur=Number(el.dataset.v),max=Number(String(el.title).match(/из\s*(\d+)/)?.[1])||0;
+  const low=max>0&&cur<=max/4;el.classList.toggle("x106low",low);
+  if(low){const t=el.querySelector(".htrack");if(t)t.style.animationDelay=-(performance.now()%2400)+"ms";}});}
+
+/* ---- 7. Сдвиг кармы или Безумия: края экрана один раз темнеют (Тьма, Безумие) или светлеют (Свет) ---- */
+const kPrev={};
+function vignette(color){let v=document.querySelector(".x106vig");if(!v){v=document.createElement("div");v.className="x106vig";v.setAttribute("aria-hidden","true");document.body.appendChild(v);}
+  v.style.boxShadow=`inset 0 0 120px 24px color-mix(in srgb,${color} 55%,transparent)`;
+  v.getAnimations().forEach(a=>a.cancel());
+  v.animate([{opacity:0},{opacity:RMq()?.5:1,offset:.25},{opacity:0}],{duration:RMq()?500:750,easing:"ease-out"});}
+function karmaFx(){if(!C||!C.id||!C.cls)return;let k,ins;try{const R=compute(C);k=karma(R);ins=X3.insOf(R);}catch(_){return;}
+  const p=kPrev[C.id];kPrev[C.id]={l:k.light,d:k.dark,i:ins};if(!p)return;
+  if(k.dark>p.d||ins>p.i)vignette("var(--dark)");else if(k.light>p.l)vignette("var(--light)");}
+
+const r0=render;render=function(){const out=r0.apply(this,arguments);for(const f of [tabs,fold,trk,lowHp,karmaFx])try{f();}catch(e){console.error(e);}return out;};
+X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
+})();
 </script>
 </body>
 </html>

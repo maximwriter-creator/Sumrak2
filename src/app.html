@@ -2484,12 +2484,16 @@ body.x86:not(.x88) #main .x89jump{top:calc(max(var(--sat,0px),var(--x3hdrh,0px))
 
 /* --- 9: характеристики — 10 плиток на экран: подпись слева (переносится целиком), значение справа --- */
 @media (max-width:560px){
-  #sheet .stiles{gap:6px!important}
+  #sheet .stiles{gap:16px 6px!important}
   #sheet .stile .stbtn{min-height:50px!important;padding:6px 10px!important;grid-template-columns:18px minmax(0,1fr) auto!important;column-gap:6px!important;row-gap:0!important;align-items:center!important}
   #sheet .stile .stbtn > svg{grid-column:1;grid-row:1;width:18px;height:18px}
   #sheet .stile .sname{grid-column:2;grid-row:1;font-size:13px!important;line-height:1.15;letter-spacing:.01em!important;hyphens:auto;overflow-wrap:normal;min-width:0}
   #sheet .stile .sval{grid-column:3;grid-row:1;font-size:24px!important;line-height:1!important;margin:0!important;font-variant-numeric:tabular-nums}
-  #sheet .stile .upbtn{top:auto!important;bottom:-6px!important;right:4px!important;min-height:0!important;padding:1px 6px!important;font-size:11px!important}
+  /* кнопка «N EXP» садится на нижнюю кромку плитки и не закрывает число */
+  #sheet .stile .sval{min-height:0!important}
+  #sheet .stile .upbtn{top:auto!important;bottom:-11px!important;right:4px!important;height:22px!important;min-height:0!important;padding:1px 6px!important;font-size:11px!important}
+  #sheet .stile .upbtn svg{width:15px;height:15px}
+  #sheet .stile .upbtn .upcost{font-size:12px}
   #sheet .stile .smods{font-size:12px}
   /* производные: три в ряд */
   #sheet details.sec[data-sec="Характеристики"] .dgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
@@ -2882,6 +2886,31 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 }
 @keyframes x106breath{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 45%,transparent),0 0 10px color-mix(in srgb,var(--warn) 35%,transparent)}}
 .x106vig{position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:0}
+
+/* --- ux107: окно начала/конца миссии в том же виде, что плашка «Миссия не начата» и карточки листа --- */
+#missionDlg .m107h{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+#missionDlg .m107h h3{font-size:20px;line-height:1.2;text-wrap:balance}
+#missionDlg.m107end .mis99i{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.m107lead{margin:14px 0 12px;font-size:15px;line-height:1.45;color:var(--ink);max-width:62ch}
+.m107list{display:flex;flex-direction:column;gap:8px}
+.m107i{border:1px solid var(--line);border-radius:6px;background:var(--bg);transition:border-color .15s,background-color .15s}
+.m107i:has(input[type=checkbox]:checked){border-color:color-mix(in srgb,var(--accent) 70%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+#missionDlg .m107l{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:12px!important;align-items:start!important;padding:12px;margin:0!important;cursor:pointer;min-height:44px;box-sizing:border-box;width:100%}
+#missionDlg .m107l input[type=checkbox]{width:22px!important;height:22px!important;margin:0!important;flex:none;accent-color:var(--accent);cursor:pointer}
+.m107t{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.m107t b{font-family:var(--narrow);font-size:17px;line-height:1.2}
+.m107t b+span{color:var(--muted)}
+.m107t b+span::first-letter{text-transform:uppercase}
+.m107cs{display:flex;flex-wrap:wrap;gap:10px;padding:0 12px 12px 46px}
+.m107c{display:flex;flex-direction:column;gap:4px;flex:1 1 140px;min-width:0;font-size:13px;color:var(--muted)}
+.m107c .sel,.m107c .inp{width:100%;min-height:44px;box-sizing:border-box;margin:0}
+.m107c .inp{max-width:120px}
+.m107go{margin-top:16px}
+.m107go .btn{width:100%;min-height:48px;font-size:16px}
+.m107src{margin:12px 0 0;font-size:13px;line-height:1.4}
+.m107res{margin:14px 0 0;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
+#missionDlg .warnbox{margin:0 0 12px!important}
+@media (max-width:420px){.m107cs{padding-left:12px}}
 </style>
 </head>
 <body>
@@ -2951,7 +2980,7 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
   <div class="inline" style="justify-content:flex-end"><button class="btn" id="confirmNo">Отмена</button><button class="btn primary" id="confirmYes">Подтвердить</button></div>
 </dialog>
 <dialog id="missionDlg" aria-labelledby="missionTitle" style="max-width:min(600px,94vw)">
-  <div class="inline" style="justify-content:space-between"><h3 id="missionTitle" style="font-family:var(--narrow);margin:0">Миссия</h3><button class="btn" id="missionClose">Закрыть</button></div>
+  <div class="inline m107h" style="justify-content:space-between"><span class="mis99i"><svg class="ico" viewBox="-4 -4 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 29V4"/><path d="M7 5h17l-4 6 4 6H7"/></svg></span><h3 id="missionTitle" style="font-family:var(--narrow);margin:0">Миссия</h3><button class="btn" id="missionClose">Закрыть</button></div>
   <div id="missionBody"></div>
 </dialog>
 <dialog id="notesDlg" style="max-width:min(640px,96vw);width:640px">
@@ -16271,7 +16300,7 @@ function payActs(n,what){const c=CB();if(!(n>0))return true;if(c.round<1){if(STE
 function spendAct(g,p,what){return payActs(atkCost(g,p),what?what[0].toUpperCase()+what.slice(1):"Атака");}
 function itemActs(g){const o=Number(g.cact);if(o>0)return o;const r=gearRef(g);const m=r!=null?String(ARS[r].text).match(/(\d+)\s*[Дд]ействи/):null;return m?Number(m[1]):0;}
 function cbWeapons(R){const c=CB(),on=c.round>0;const ws=C.gear.filter(g=>g.on!==false).map(g=>[g,profile(g,R)]).filter(([g,p])=>p&&(p.kind==="ranged"||p.kind==="melee"));
-  if(!ws.length)return `<p class="note" style="margin:8px 0 0">Оружия с собой нет. Отметьте «взято с собой» в снаряжении.</p>`;
+  if(!ws.length)return `<p class="note" style="margin:8px 0 0">Оружия с собой нет. Отметьте «взято с собой» в снаряжении.</p><button type="button" class="btn small" data-x108gear="1" style="margin-top:8px">Открыть снаряжение</button>`;
   return `<div class="cbw">${ws.map(([g,p])=>{const n=atkCost(g,p),lack=false,mag=p.kind==="ranged"&&p.mag;if(mag&&g.ammo==null)g.ammo=p.mag;const a=mag?g.ammo:null,rc=reloadCost();
     return `<div class="cbwrow"><div class="cbwhd"><b>${esc(g.name||(gearRef(g)!=null?ARS[gearRef(g)].name:""))}</b><span class="note">${skLbl(p)} ${p.total}${p.dmg?` · ${esc(p.dmg)}`:""}${mag?` · патроны <b style="color:${a?"inherit":"var(--warn)"}">${a}</b>/${p.mag}`:""}</span></div>
     <div class="cbwbtns"><label class="note inline" style="gap:4px" title="Сколько действий стоит атака этим оружием">действий <input class="inp" type="number" min="1" max="6" data-gear="${g.id}|cact" value="${n}" style="width:48px"></label>
@@ -16474,7 +16503,7 @@ const UFX={
  dusk:{11:[["willburn","dark","light"]],13:[["ifkarma","dark","light",5]],25:[["dmgper","light"]],33:[["ksplit",15]],35:[["choice","Перебросить тесты: 1 за каждые 10 Воли","light"]],41:[["choice","Противник перебрасывает тесты: 1 за каждые 10 Воли","dark"]],43:[["ksplit",15]],51:[["dmgper","dark"]],63:[["ifkarma","light","dark",5]],65:[["willburn","light","dark"]]}
 };
 function karmaNow(){const R=compute(C);return {light:(R.extra.light||0)+(C.adj.light||0),dark:(R.extra.dark||0)+(C.adj.dark||0),R};}
-function takeDamage(d,R){const w=W();if(Number(w.crit)>0&&Number(w.cur)<=0&&w.cur!=null){w.crit=Math.min(10,Number(w.crit)+d);return ` Персонаж уже в критическом состоянии: критическое ранение ${w.crit}.`;}const cur=(w.cur==null?R.hp:Number(w.cur))-d;if(cur<0){const ex=-cur;w.crit=Math.min(10,Math.max(Number(w.crit)||0,ex));w.cur=0;return ` Урон превысил ОЗ на ${ex}: критическое ранение ${w.crit} (см. «Состояние и ранения»).`;}w.cur=cur;return ` Текущие ОЗ: ${cur}.`;}
+function takeDamage(d,R){const w=W();if(Number(w.crit)>0&&Number(w.cur)<=0&&w.cur!=null){w.crit=Math.min(10,Number(w.crit)+d);return ` Персонаж уже в критическом состоянии: критическое ранение ${w.crit}.`;}const cur=(w.cur==null?R.hp:Number(w.cur))-d;if(cur<0){const ex=-cur;w.crit=Math.min(10,Math.max(Number(w.crit)||0,ex));w.cur=0;return ` Урон превысил ОЗ на ${ex}: критическое ранение ${w.crit} — карточка ниже.`;}w.cur=cur;return ` Текущие ОЗ: ${cur}.`;}
 function dice(expr){const m=String(expr).match(/^(\d*)d(\d+)(?:\+(\d+))?$/);let r=0;for(let i=0;i<Number(m[1]||1);i++)r+=rnd(Number(m[2]));return r+Number(m[3]||0);}
 function ufActions(tbl,lo){
   const fx=(UFX[tbl]||{})[lo]; if(!fx) return `<p class="note">Эффект действует в бою или на окружающих: в лист ничего не записывается.</p>`;
@@ -16569,7 +16598,7 @@ function critApply(lvl,how){
   w.critDone=lvl; w.critMsg=head+(parts.length?"Применено: "+parts.join("; ")+". ":"")+(res.note?res.note[0].toUpperCase()+res.note.slice(1)+".":"")+(res.permIfAid?` <button class="btn small" data-critaid="${res.permIfAid}">Медпомощь оказана: постоянный ${res.permIfAid}</button>`:"");
 }
 function woundUI(R){
-  if(C.stats.hp==null) return "";
+  if(C.stats.hp==null) return `<h3>Состояние и ранения</h3><p class="note x108none">ОЗ ещё не брошены, поэтому урон и ранения считать не из чего.</p><button type="button" class="btn small" data-step="1">Бросить ОЗ в Создании</button>`;
   const w=W(), cur=w.cur==null?R.hp:Number(w.cur), heavy=cur<R.hp/2, pen=woundPen(R), ce=w.crit?(BOOK.tables.crit||[]).find(e=>e.lo===Number(w.crit)):null;
   return `<h3>Состояние и ранения</h3>
   <div class="trk">
@@ -16581,12 +16610,12 @@ function woundUI(R){
   <p style="margin:8px 0 4px">${heavy?`<b style="color:var(--warn)">Тяжелораненый</b> (меньше половины ОЗ): временный штраф −2. `:""}Штраф за ранение ко всем тестам: <b>${pen||0}</b> <span class="note">(штрафы не складываются, действует самый сильный)</span></p>
   <label class="note inline noprint" style="gap:6px"><input type="checkbox" data-wound="apply" ${w.apply!==false?"checked":""}> учитывать штраф в бросках тестов</label>
   <div class="card noprint" style="margin:10px 0;padding:10px 12px">
-    <div class="inline"><label class="note inline" style="gap:6px">Урон <input class="inp" type="number" min="0" id="wDmg" style="width:70px"></label>
-<label class="note inline" style="gap:6px">ББ <input class="inp" type="number" min="0" id="wAP" style="width:60px" title="Бронебойность атаки: уменьшает показатель брони"></label>
+    <div class="inline"><label class="note inline" style="gap:6px">Урон <input class="inp" type="number" min="0" id="wDmg" placeholder="0" inputmode="numeric" style="width:70px"></label>
+<label class="note inline" style="gap:6px">ББ <input class="inp" type="number" min="0" id="wAP" placeholder="0" inputmode="numeric" style="width:60px" title="Бронебойность атаки: уменьшает показатель брони"></label>
       <label class="note inline" style="gap:4px"><input type="checkbox" id="wIgnA"> игнорирует броню</label>
       <label class="note inline" style="gap:4px"><input type="checkbox" id="wIgnT"> игнорирует Стойкость</label>
       <button class="btn small primary" id="wTake">Получить урон</button></div>
-    <div class="inline" style="margin-top:8px"><label class="note inline" style="gap:6px">Лечение <input class="inp" type="number" min="0" id="wHealN" style="width:70px"></label><button class="btn small" id="wDoHeal">Вылечить</button></div>
+    <div class="inline" style="margin-top:8px"><label class="note inline" style="gap:6px">Лечение <input class="inp" type="number" min="0" id="wHealN" placeholder="0" inputmode="numeric" style="width:70px"></label><button class="btn small" id="wDoHeal">Вылечить</button></div>
     ${armorInfo(R).total?`<p class="note" style="margin:8px 0 0">Броня: показатель ${armorInfo(R).armor}, прочность ${W().dur==null?armorInfo(R).total:W().dur} из ${armorInfo(R).total}. <button class="jump ph" id="wRepair">восстановить прочность</button></p>`:`<p class="note" style="margin:8px 0 0">Брони нет: урон снижается Устойчивостью (${Math.max(0,Math.floor((R.tot.tou-1)/3))+(R.extra.res||0)}).</p>`}
     ${WMSG?`<div class="okbox">${WMSG}</div>`:""}
   </div>
@@ -16765,7 +16794,7 @@ function missionItems(){
   if(ch==="Верующий") it.end.push({key:"believer",label:"Верующий (если характер раскрыт): d6+1 кармы, не срезается Благословением",def:false,karma:true});
   if(fl==="Клептомания") it.end.push({key:"klepto",label:"Клептомания: d10 Безумия + 1 за каждый не украденный предмет",def:false,num:"Не украдено предметов"});
   const ins=Math.max(0,(R.extra.ins||0)+(C.adj.ins||0));
-  Object.entries(DIS).forEach(([k,d])=>{if(ins>=d.get) it.end.push({key:"dis_"+k,label:`Безумие ${ins}: бросок по таблице «${d.n} расстройство»`,def:true});});
+  Object.entries(DIS).forEach(([k,d])=>{if(ins>=d.get) it.end.push({key:"dis_"+k,label:`Безумие ${ins}: бросок по таблице «${d.n} расстройство» — кнопка броска появится после завершения`,def:true});});
   return it;
 }
 function missionMid(){const R=compute(C),f=fateInfo(),bf=birthFate(R);const rt=ritualUI(R);
@@ -16782,20 +16811,24 @@ function misLeft(){const R=compute(C),w=W(),cur=w.cur==null?R.hp:Number(w.cur),b
 function openMissionDlg(){MISSION={res:[],ph:misOn()?"end":"start",n:misOn()||(C.missionCount||0)+1};renderMission();$("#missionDlg").showModal();}
 function renderMission(){
   const it=missionItems(); MISSION.sel=MISSION.sel||{}; const ph=MISSION.ph||(misOn()?"end":"start"), n=MISSION.n||misOn()||(C.missionCount||0)+1;
-  const row=(x)=>{if(MISSION.sel[x.key]==null)MISSION.sel[x.key]=x.def;return `<label class="inline note" style="gap:8px;margin:6px 0;align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" data-mis="${x.key}" ${MISSION.sel[x.key]?"checked":""}> <span>${esc(x.label)}${x.num?` <input class="inp" type="number" min="0" value="${MISSION[x.key+"N"]||0}" data-misn="${x.key}" style="width:60px">`:""}${x.karma?` <select class="sel" data-misk="${x.key}"><option value="light">светлая</option><option value="dark" ${MISSION.kk==="dark"?"selected":""}>тёмная</option></select>`:""}${x.stat?` <select class="sel" data-miss="${x.key}">${STATS.map(([k,n])=>`<option value="${k}" ${MISSION.ks===k?"selected":""}>${n}</option>`).join("")}</select>`:""}</span></label>`;};
-  $("#missionTitle").textContent=(ph==="start"?"Начало миссии №":"Конец миссии №")+n;
+  const row=(x)=>{if(MISSION.sel[x.key]==null)MISSION.sel[x.key]=x.def;const i=x.label.indexOf(": "),h=i>0?x.label.slice(0,i):"",d=i>0?x.label.slice(i+2):x.label;
+    const ctl=(x.num?`<label class="m107c"><span>Сколько</span><input class="inp" type="number" min="0" inputmode="numeric" value="${MISSION[x.key+"N"]||0}" data-misn="${x.key}"></label>`:"")
+      +(x.karma?`<label class="m107c"><span>Карма</span><select class="sel" data-misk="${x.key}"><option value="light">светлая</option><option value="dark" ${MISSION.kk==="dark"?"selected":""}>тёмная</option></select></label>`:"")
+      +(x.stat?`<label class="m107c"><span>Характеристика</span><select class="sel" data-miss="${x.key}">${STATS.map(([k,n])=>`<option value="${k}" ${MISSION.ks===k?"selected":""}>${n}</option>`).join("")}</select></label>`:"");
+    return `<div class="m107i"><label class="m107l"><input type="checkbox" data-mis="${x.key}" ${MISSION.sel[x.key]?"checked":""}><span class="m107t">${h?`<b>${esc(h)}</b>`:""}<span>${esc(d)}</span></span></label>${ctl?`<div class="m107cs">${ctl}</div>`:""}</div>`;};
+  $("#missionTitle").textContent=(ph==="start"?"Начало миссии №":"Конец миссии №")+n;$("#missionDlg").classList.toggle("m107end",ph==="end");
   const L=ph==="start"?it.start:it.end;
   const done=MISSION.res.length||MISSION.done;
   $("#missionBody").innerHTML=done
-    ?`<div class="okbox" style="margin-top:12px">${MISSION.res.length?MISSION.res.map(x=>`<div>${x}</div>`).join(""):`<div>${ph==="start"?"Миссия начата.":"Миссия завершена."}</div>`}</div>
-      <p class="note">${ph==="start"?"Когда задание закончится, вернитесь на вкладку «Миссия» и нажмите «Завершить миссию».":"Следующую миссию начните на вкладке «Миссия»."}</p>
-      <div class="inline" style="margin-top:12px"><button class="btn primary" id="missionClose">Готово</button></div>`
-    :`<p class="note" style="margin:10px 0 4px">${ph==="start"
+    ?`<div class="okbox m107res">${MISSION.res.length?MISSION.res.map(x=>`<div>${x}</div>`).join(""):`<div>${ph==="start"?"Миссия начата.":"Миссия завершена."}</div>`}</div>
+      <p class="m107lead">${ph==="start"?"Когда задание закончится, вернитесь на вкладку «Миссия» и нажмите «Завершить миссию».":"Следующую миссию начните на вкладке «Миссия»."}</p>
+      <div class="m107go"><button class="btn primary" id="missionClose">Готово</button></div>`
+    :`<p class="m107lead">${ph==="start"
         ?(L.length?"Персонаж получает это в начале задания. Снимите галочку, если Мастер решил иначе.":"У персонажа нет эффектов на начало миссии — начните её, чтобы в конце приложение вернуло Очки судьбы и сняло правки «на миссию».")
-        :"Это вернётся или снимется, когда задание закончено. Снимите галочку, если Мастер решил иначе."}</p>${ph==="end"?misLeft():""}
-    ${L.map(row).join("")}
-    <div class="inline" style="gap:8px;margin-top:12px"><button class="btn primary" id="${ph==="start"?"misStart":"misEnd"}">${ph==="start"?"Начать миссию":"Завершить миссию"}</button></div>
-    <p class="note">Правила взяты из текстов характеров, недостатков, мест рождения и разделов о ранениях и расстройствах.</p>`;
+        :"Это вернётся или снимется, когда задание закончено. Снимите галочку, если Мастер решил иначе."}</p>${ph==="end"&&CB().round>0?`<div class="warnbox m109fight" style="margin:0 0 12px"><b>Бой ещё идёт</b> (раунд ${CB().round}). Сначала закончите бой: раунды сбросятся, бонусы «до конца боя» снимутся.<div style="margin-top:8px"><button class="btn small" data-cbend="1">Закончить бой</button></div></div>`:""}${ph==="end"?misLeft():""}
+    ${L.length?`<div class="m107list">${L.map(row).join("")}</div>`:""}
+    <div class="m107go"><button class="btn primary" id="${ph==="start"?"misStart":"misEnd"}">${ph==="start"?"Начать миссию":"Завершить миссию"}</button></div>
+    <p class="note m107src">Правила взяты из текстов характеров, недостатков, мест рождения и разделов о ранениях и расстройствах.</p>`;
 }
 function missionRun(phase){
   const R=compute(C), res=[];
@@ -16826,7 +16859,7 @@ function missionRun(phase){
     if(MISSION.sel.career){const r=rnd(6);if(r===6)C.adj.infl=(C.adj.infl||0)+1;res.push(`Карьерист: d6 = ${r}${r===6?", +1 Влияние":""}.`);}
     if(MISSION.sel.believer){const v=rnd(6)+1,k=MISSION.kk||"light";C.adj[k]=(C.adj[k]||0)+v;res.push(`Верующий: +${v} ${k==="light"?"светлой":"тёмной"} кармы.`);}
     if(MISSION.sel.klepto){const n=Number(MISSION.kleptoN)||0,r=rnd(10);C.adj.ins=(C.adj.ins||0)+r+n;res.push(`Клептомания: +${r+n} Безумия (d10 = ${r}, не украдено ${n}).`);}
-    Object.keys(DIS).forEach(k=>{if(MISSION.sel["dis_"+k]){DISMSG="";disRoll(k);res.push(DISMSG.replace(/<[^>]+>/g,"")||`${DIS[k].n} расстройство: бросок сделан.`);}});
+    Object.keys(DIS).forEach(k=>{if(MISSION.sel["dis_"+k])res.push(`<span data-x109dis="${k}">${DIS[k].n} расстройство: бросьте d66 по таблице. <button class="btn small primary" data-disroll="${k}">Бросить (d66)</button></span>`);}); /* игрок бросает сам */
   }
   if(phase==="start"){C.misOn=(C.missionCount||0)+1;pushLog(`Миссия №${C.misOn} начата`);}else{pushLog(`Миссия №${C.missionCount} завершена`);C.misOn=0;}
   res.forEach(x=>pushLog("Миссия: "+x)); MISSION.res=res; MISSION.done=true; save();
@@ -18089,7 +18122,7 @@ function renderRoomInner(body){ROOM.dirty=false;
   else if(!st) h=`<p class="lead">Игроки заходят в комнату по коду. Мастер видит их листы и может добавлять модификаторы на миссию.</p>
     <div class="card"><h3 style="margin-top:0">Я игрок</h3><div class="note">Войдёт текущий персонаж: <b>${esc(C.name||"Без имени")}</b></div><div class="inline" style="gap:6px;margin-top:8px"><input class="inp" id="rmCode" aria-label="Код комнаты" placeholder="код" maxlength="8" style="width:150px;text-transform:uppercase;font-size:18px;letter-spacing:2px" autocomplete="off"><button class="btn primary" data-room="join" ${ROOM.busy?"disabled":""}>Войти</button></div></div>
     <div class="card"><h3 style="margin-top:0">Я мастер</h3><button class="btn" data-room="create" ${ROOM.busy?"disabled":""}>Создать комнату</button>${gmRoomsHTML()}</div>
-    <button class="jump ph" data-room="cfgedit" style="margin-top:8px">настройки сервера</button>`;
+    <p class="note x108srv">Сервер комнаты задан в приложении. <button class="jump ph" data-room="cfgedit">Изменить сервер</button></p>`;
   else if(st.role==="player"){const c=roomChar();const mods=(c&&c.gmMods)||[];
     h=`<div class="card"><div>Комната <b style="font-size:24px;letter-spacing:2px">${esc(st.code)}</b> <span class="note">· ${live}</span></div><div class="note">Персонаж: <b>${esc(c?c.name||"Без имени":"удалён")}</b></div>
     <p class="note">Лист отправляется мастеру автоматически при каждом изменении${ROOM.lastPush?`, последний раз ${agoTxt(ROOM.lastPush)}`:""}.${c&&C.id!==c.id?" Сейчас открыт другой персонаж: в комнате остаётся тот, с которым вы вошли.":""}</p>
@@ -18428,7 +18461,7 @@ if(typeof pushLog==="function"){const pl0=pushLog;pushLog=function(x){const out=
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cbturn]");if(b&&/Начать бой/.test(b.textContent)){C.cbLog=[];X3.undo=[];}},true);
 document.addEventListener("click",e=>{const p=e.target.closest("[data-pip]");if(!p)return;const c=CB(),i=Number(p.dataset.pip);const before=c.act;c.act=i<c.act?i:i+1;if(c.round<1)c.round=1;
   if(c.act<before)X3.log(`Потрачено действий: ${before-c.act} (осталось ${c.act})`);save();render();});
-document.addEventListener("click",e=>{if(e.target.closest("#x3undo"))X3.doUndo();if(e.target.closest("#x3logclr")){C.cbLog=[];save();render();}});
+document.addEventListener("click",e=>{if(e.target.closest("#x3undo"))X3.doUndo();if(e.target.closest("#x3logclr"))askConfirm("Очистить журнал боя? Записи удалятся насовсем, «Отменить» их не вернёт.",()=>{C.cbLog=[];save();render();});});
 
 X3.combatEnhance=function(R){const card=document.querySelector("#main .combat");if(!card||card.dataset.x3)return;card.dataset.x3="1";const c=CB(),on=c.round>0;
   const head=card.querySelector(".cbhead");const ttl=head&&head.querySelector(":scope > b");
@@ -18445,8 +18478,8 @@ X3.combatEnhance=function(R){const card=document.querySelector("#main .combat");
     if(p.props&&p.props.length)extra+=`<div class="wprops">${p.props.map(x=>`<span class="wprop">${X3.esc(x)}</span>`).join("")}</div>`;
     if(extra&&hd)hd.insertAdjacentHTML("afterend",extra);});
   const log=(C.cbLog||[]);const can=X3.undo.length&&X3.undo[X3.undo.length-1].id===C.id;
-  if(on||log.length||can){const rows=log.slice(0,12).map(x=>`<li><span class="lr">${x.r?"р"+x.r:"—"}</span><span>${X3.esc(x.t)}</span></li>`).join("");
-    const hint=card.querySelector("details.hint");const html=`<div class="cblog"><div class="cblogh"><b>Журнал боя</b>${can?`<button class="btn small" id="x3undo">Отменить: ${X3.esc(X3.undo[X3.undo.length-1].label)}</button>`:""}${log.length?`<button class="jump ph" id="x3logclr">очистить</button>`:""}</div>${rows?`<ol>${rows}</ol>`:`<p class="note" style="margin:4px 0 0">Здесь появятся броски и действия этого боя.</p>`}</div>`;
+  if(on||log.length||can){const rows=log.slice(0,12).map(x=>`<li><span class="lr">${x.r?"Раунд "+x.r:"—"}</span><span>${X3.esc(x.t)}</span></li>`).join("");
+    const hint=card.querySelector("details.hint");const html=`<div class="cblog"><div class="cblogh"><b>Журнал боя</b>${can?`<button class="btn small" id="x3undo">Отменить: ${X3.esc(X3.undo[X3.undo.length-1].label)}</button>`:""}</div>${rows?`<ol>${rows}</ol>`:`<p class="note" style="margin:4px 0 0">Здесь появятся броски и действия этого боя.</p>`}${log.length?`<div class="x108clr"><button class="btn small" id="x3logclr">Очистить журнал</button></div>`:""}</div>`;
     if(hint)hint.insertAdjacentHTML("beforebegin",html);else card.insertAdjacentHTML("beforeend",html);}
 };
 (function(){const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{if(STEP===10)X3.combatEnhance(compute(C));}catch(e){console.error(e);}};})();
@@ -18462,7 +18495,7 @@ X3.gmPanel=function(s){/* вызывается при C = лист игрока 
   const rx=k=>{const r=cb[k]||{n:0};const pen=(r.n||0)*(Number(r.step)||0)+(r.x||0);return `${r.n||0}${pen?` (след. −${pen})`:""}${r.blk?" · заблок.":""}`;};
   const fight=on?`<div class="gmrow"><span><b>Бой</b> <span class="note">раунд ${cb.round}</span></span><span class="gmv">действия ${cb.act}/${cb.max}${cb.debt?` · долг ${cb.debt}`:""}${cb.free?" · свободное потрачено":""}</span></div>
     <div class="gmrow"><span class="note">Реакции</span><span class="gmv">уклонение ${rx("dodge")} · парирование ${rx("parry")}</span></div>`:"";
-  const log=(s.cbLog||[]).slice(0,6).map(x=>`<li><span class="lr">${x.r?"р"+x.r:"—"}</span><span>${X3.esc(x.t)}</span></li>`).join("");
+  const log=(s.cbLog||[]).slice(0,6).map(x=>`<li><span class="lr">${x.r?"Раунд "+x.r:"—"}</span><span>${X3.esc(x.t)}</span></li>`).join("");
   const asc=(s.ascetic||[]).filter(a=>a.left>0).map(a=>`${X3.esc(a.name)} (−2, ещё ${a.left})`).join(", ");
   const rem=FLAW_REMIND[fl]?`<div class="remind"><b>${X3.esc(fl)}.</b> ${X3.esc(FLAW_REMIND[fl])}</div>`:"";
   const chLine=ch?`<div class="gmrow"><span><b>Характер:</b> ${X3.esc(ch)}</span><span class="gmv ${s.charRevealed?"ok":""}">${s.charRevealed?"раскрыт":"потенциальный"}</span></div>`:"";
@@ -19806,7 +19839,7 @@ X3.talCard=function(){const R=compute(C),own=n=>X3.ownT(C,n),cf=X3.cf(),f=X3.fig
   const real=parts.filter(p=>!/Состояния/.test(p)||cf.burn);if(!real.length&&!fight)return "";
   return `<div class="card x3tal noprint" id="x3tal"><h3 style="margin-top:0">Таланты и снаряжение в бою</h3>${parts.join("")}</div>`;};
 X3.talInject=function(){if(STEP!==10)return;const old=document.getElementById("x3tal");if(old)old.remove();const h=X3.talCard();if(!h)return;const a=document.getElementById("x3cls")||document.querySelector("#main .card.combat")||document.querySelector("#main .misbar");if(a)a.insertAdjacentHTML("afterend",h);};
-document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#x3tal"))return;const cf=X3.cf(),f=X3.cbx();
+document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#x3tal,#x108st"))return;const cf=X3.cf(),f=X3.cbx();
   if(t.dataset.x3tt){const k=t.dataset.x3tt;if(k==="agile")cf.agile=t.checked;else f[k]=t.checked;}
   else if(t.dataset.x3ts){cf[t.dataset.x3ts]=t.value||null;}
   else if(t.dataset.x3grip){const g=C.gear.find(x=>x.id===t.dataset.x3grip);if(g)g.x3grip=t.value;}
@@ -20426,7 +20459,7 @@ X3.volley=function(title,shots,cost,opt){const ps=X3.pistols();if(!ps.length){to
   if(!h)return `<div class="card x3tal noprint" id="x3tal"><h3 style="margin-top:0">Таланты и снаряжение в бою</h3>${html}</div>`;return h.replace(/<\/div>$/,html+"</div>");}catch(e){console.error(e);}return h;};})();
 X3.swapCost=function(g){const cf=X3.cf(),cl=X3.cls();let n=X3.own("Быстрая смена оружия")?(g&&X3.cat(g)==="Пистолеты"?0:1):X3.SWAP_BASE;if(cl==="Коммандос")n=Math.max(0,n-1);return n;};
 
-document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#x3tal"))return;const cf=X3.cf(),f=X3.cbx();
+document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#x3tal,#x108st"))return;const cf=X3.cf(),f=X3.cbx();
   if(t.dataset.x3vp){cf[t.dataset.x3vp]=t.checked;}
   else if(t.dataset.x3vs){const k=t.dataset.x3vs;if(k==="inHandSel")cf.swapTo=t.value;else if(k==="dbl")f.dbl=t.value||null;else cf[k]=Number(t.value)||1;}else return;save();render();});
 
@@ -21470,7 +21503,7 @@ X3.rxWhy41=function(k){try{const c=CB(),r=c[k]||{};
 /* disabled → aria-disabled: касание объясняет, а не молчит */
 X3.rxOff41=function(b,k,why,bar){b.disabled=false;b.removeAttribute("disabled");b.setAttribute("aria-disabled","true");b.classList.add("x41off");b.title=why;
   const nm=X3.RXN41[k];b.setAttribute("aria-label",`${nm}: недоступно. ${why}`);if(bar)return;
-  const box=b.closest(".rxbox");if(!box)return;box.classList.add("x41off");let p=box.querySelector(".x41why");if(!p){p=document.createElement("p");p.className="x41why";b.after(p);}p.innerHTML=X3.LOCK41+`<span>${X3.esc(why)}</span>`;};
+  const box=b.closest(".rxbox");if(!box)return;box.classList.add("x41off");let p=box.querySelector(".x41why");if(!p){p=document.createElement("p");p.className="x41why";b.after(p);}p.innerHTML=X3.LOCK41+`<span>${X3.esc(/^Нужен навык Уклонение,/.test(why)?"Нужен навык Уклонение. Нажмите — подробнее":why)}</span>`;};
 X3.rx41=function(root){(root||document).querySelectorAll("[data-react]").forEach(b=>{const k=b.dataset.react;if(!X3.RXN41[k])return;const why=X3.rxWhy41(k);if(!why)return;X3.rxOff41(b,k,why,!!b.closest("#x3cbbar"));});};
 addEventListener("click",e=>{const b=e.target.closest('[data-react][aria-disabled="true"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();toast(X3.rxWhy41(b.dataset.react)||"Реакция сейчас недоступна");},true);
 
@@ -22884,8 +22917,8 @@ const ICO={hod:"M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2",
   more:"M5 12h.01M12 12h.01M19 12h.01"};
 
 /* ---------- 5. метки вкладок боя (общие для верхнего ряда и нижнего меню) ---------- */
-X3.marks88=function(){const c=CB(),a=Number(c.act)||0,b=X3.badge86?X3.badge86():{};return {hod:`<span class="x86b ${a?"":"spent"}" aria-label="действий: ${a}">${a}</span>`,dmg:b.dmg||"",log:b.log||""};};
-const bd0=X3.badge86;if(bd0)X3.badge86=function(){const b=bd0.apply(this,arguments),a=Number(CB().act)||0;b.hod=`<span class="x86b ${a?"":"spent"}" aria-label="действий: ${a}">${a}</span>`;return b;};
+X3.marks88=function(){const c=CB(),a=Number(c.act)||0,b=X3.badge86?X3.badge86():{};return {hod:`<span class="x86b ${a?"":"spent"}" aria-label="действий: ${a}">${a} д.</span>`,dmg:b.dmg||"",log:b.log||""};};
+const bd0=X3.badge86;if(bd0)X3.badge86=function(){const b=bd0.apply(this,arguments),a=Number(CB().act)||0;b.hod=`<span class="x86b ${a?"":"spent"}" aria-label="действий: ${a}">${a} д.</span>`;return b;};
 
 /* ---------- 1. нижнее меню в бою ---------- */
 const nav0=X3.bottomNav;
@@ -22932,7 +22965,7 @@ X3.stats88=function(){if(STEP!==10)return;const c=document.querySelector("#main 
   const tiles=[...document.querySelectorAll('#main .stile [data-roll]')].filter(b=>AB[b.dataset.roll]);if(!tiles.length)return;
   const chips=tiles.map(b=>{const k=b.dataset.roll,v=(b.querySelector(".sval")||{}).textContent||"",n=LABEL[k]||k;
     return `<button type="button" class="x88s${parseBase(C).keys.includes(k)?" isbase":""}" data-x88roll="${k}" aria-label="Тест: ${E(n)} ${E(v)}"><span>${AB[k]}</span><b>${E(v)}</b></button>`;}).join("");
-  const at=c.querySelector(":scope > .cbactrow")||c.querySelector(":scope > .cbhead");
+  const at=(c.classList.contains("x49pre")&&c.querySelector(":scope > details.cbwdet"))||c.querySelector(":scope > .cbactrow")||c.querySelector(":scope > .cbhead");
   at.insertAdjacentHTML("afterend",`<div class="x88stats"><div class="x88sh">Тест характеристики</div><div class="x88sg">${chips}</div></div>`);};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x88roll]");if(!b)return;const t=document.querySelector(`#main .stile [data-roll="${b.dataset.x88roll}"]`);if(t)t.click();});
 
@@ -23248,7 +23281,7 @@ X3.terms93=function(){const ap=document.getElementById("wAP");if(ap){const l=ap.
     const L=[...s.querySelectorAll(".x88s")].map(b=>{const k=(b.querySelector("span")||{}).textContent,a=(b.getAttribute("aria-label")||"").replace(/^Тест:\s*/,"").replace(/\s*\d+$/,"");return k&&a&&k!==a?`<span><b>${E(k)}</b> ${E(a.toLowerCase())}</span>`:"";}).filter(Boolean);
     if(L.length)s.insertAdjacentHTML("beforeend",`<details class="x93abbr"><summary>Что значат сокращения</summary><p>${L.join("")}</p></details>`);});};
 /* кнопка «Подтвердить» называет действие */
-const NAME93=[[/^Закончить бой\?/,"Закончить бой"],[/^Удалить/,"Удалить"],[/^Перебросить/,"Перебросить"],[/^Сбросить/,"Сбросить"]];
+const NAME93=[[/^Очистить журнал/,"Очистить"],[/^Закончить бой\?/,"Закончить бой"],[/^Удалить/,"Удалить"],[/^Перебросить/,"Перебросить"],[/^Сбросить/,"Сбросить"]];
 const ac0=askConfirm;askConfirm=function(text){const out=ac0.apply(this,arguments);const y=document.getElementById("confirmYes"),d=document.getElementById("confirmDlg");
   const m=NAME93.find(([rx])=>rx.test(String(text||"")));if(y&&d&&m&&y.textContent.trim()==="Подтвердить"){y.textContent=m[1];const back=()=>{y.textContent="Подтвердить";d.removeEventListener("close",back);};d.addEventListener("close",back);}
   X3.top93("confirm");return out;};
@@ -23291,7 +23324,7 @@ render=function(){const out=r0.apply(this,arguments);const f=fight();if(was93&&!
 X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
 })();
 /* ux99: зелёная точка на «Миссии», пока миссия идёт — видно с любого экрана */
-(function(){const r0=render;render=function(){const out=r0.apply(this,arguments);try{const on=!!(C&&misOn());document.body.classList.toggle("mis99off",STEP===10&&!on);{const n=document.querySelector("#main > .x101off"),tb=document.querySelector("#main > .x86tabs");if(n&&tb&&tb.nextElementSibling!==n)tb.after(n);}const u=document.getElementById("x100undo");if(u&&!u.hidden&&u._step!==STEP)u.hidden=true;document.body.classList.toggle("x101pre",STEP===10&&on&&!((CB().round||0)>0));document.querySelectorAll('[data-go="10"]').forEach(b=>{if(b.closest("#main"))return;b.classList.toggle("mis99nav",on);if(on)b.setAttribute("aria-description","идёт миссия №"+misOn());else b.removeAttribute("aria-description");});}catch(e){console.error(e);}return out;};})();
+(function(){const r0=render;render=function(){const out=r0.apply(this,arguments);try{const on=!!(C&&misOn());document.body.classList.toggle("mis99off",STEP===10&&!on);{const n=document.querySelector("#main > .x101off"),tb=document.querySelector("#main > .mis99")||document.querySelector("#main > .x86tabs");if(n&&tb&&tb.nextElementSibling!==n)tb.after(n);}const u=document.getElementById("x100undo");if(u&&!u.hidden&&u._step!==STEP)u.hidden=true;document.body.classList.toggle("x101pre",STEP===10&&on&&!((CB().round||0)>0));document.querySelectorAll('[data-go="10"]').forEach(b=>{if(b.closest("#main"))return;b.classList.toggle("mis99nav",on);if(on)b.setAttribute("aria-description","идёт миссия №"+misOn());else b.removeAttribute("aria-description");});}catch(e){console.error(e);}return out;};})();
 
 /* ux101: у каждого окна — имя из его заголовка, чтобы TalkBack называл окно, а не «диалог» */
 X3.name101=d=>{if(!d||d.hasAttribute("aria-label")||d.hasAttribute("aria-labelledby"))return;const h=d.querySelector("h1,h2,h3,h4");if(!h)return;if(!h.id)h.id="dlgT"+Math.random().toString(36).slice(2,8);d.setAttribute("aria-labelledby",h.id);};
@@ -23340,7 +23373,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-x100uf]"))retu
   document.addEventListener("click",e=>{if(e.target.closest&&!e.target.closest("#x100undo,#sheetEdit,#sheetEditDone"))bar().hidden=true;});
   document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("[data-x100undo]"))return;const el=bar();if(!el._snap||el._id!==C.id){el.hidden=true;return;}
     const o=JSON.parse(el._snap);Object.keys(C).forEach(k=>delete C[k]);Object.assign(C,o);el._snap=null;el.hidden=true;try{pushLog("Правка листа отменена");}catch(_){}save();render();toast("Правка отменена — лист как был");});
-  const r0=render;render=function(){const out=r0.apply(this,arguments);try{if(STEP===7){const t=document.querySelector('#main .stile [data-roll]'),g=t&&t.closest(".stile")&&t.closest(".stile").parentElement;if(g&&!g.previousElementSibling?.classList?.contains("x100tip"))g.insertAdjacentHTML("beforebegin",`<p class="note x100tip" style="margin:4px 0 8px">Нажмите на характеристику — бросок d20 против неё. Ошиблись — «Отменить» в панели броска.</p>`);}}catch(e){console.error(e);}return out;};
+  const r0=render;render=function(){const out=r0.apply(this,arguments);try{if(STEP===7){const t=document.querySelector('#main .stile [data-roll]'),g=t&&t.closest(".stile")&&t.closest(".stile").parentElement;if(g&&!g.previousElementSibling?.classList?.contains("x100tip")&&!(X3.tipSeen108&&X3.tipSeen108()))g.insertAdjacentHTML("beforebegin",`<p class="note x100tip" style="margin:4px 0 8px">Нажмите на характеристику — бросок d20 против неё. Ошиблись — «Отменить» в панели броска.</p>`);}}catch(e){console.error(e);}return out;};
 })();
 
 /* ===== ux100: оплата переброса кармой — окно без «Сжечь», «Вернуть» и прочего ===== */
@@ -23533,6 +23566,164 @@ const run=()=>{raf=0;const fs=[...due.values()];due.clear();for(const f of fs)tr
 X3.flush107=()=>{if(raf){cancelAnimationFrame(raf);run();}}; /* кому значение нужно сейчас (прокрутка к разделу) */
 for(const k of ["hdrSync","stack61","sc67"]){const f=X3[k];if(typeof f!=="function")continue;
   X3[k]=function(){due.set(k,()=>f.apply(this,arguments));if(!raf)raf=requestAnimationFrame(run);};}
+})();
+</script>
+<style id="ux108">
+/* ===== ux108: разбор боя и экранов (06.12) ===== */
+/* «Состояние» в миссии: ОЗ уже в верхней полосе и на значке вкладки */
+#main > .x83state .hpbar{display:none}
+.x108none{margin:4px 0 10px}
+.x108srv{margin:28px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.x108clr{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.cblog .lr{min-width:auto!important;white-space:nowrap;font-size:12.5px}
+#x3cbbar .cbb.x41off{border:1px dashed color-mix(in srgb,var(--muted) 65%,transparent)!important;background:transparent!important;color:var(--muted)!important}
+#x108st{margin-top:12px}
+.x88stats .x38seg{margin:0 0 8px}
+/* ux109: полоса миссии на узком экране — лишние плашки (Ранение, Отсчёт крит.) переносятся строкой ниже, а не сжимают ОЗ и «К тестам» */
+@media (max-width:560px){
+  #main .mstrip.mstrip{flex-wrap:wrap!important}
+  #main .mstrip > .msi.mshp.mshp{min-width:118px!important}
+  #main .mstrip > .msi.x40mod.x40mod{min-width:116px!important}
+  #main .mstrip > .msi.msi:not(.mshp):not(.x40mod){min-width:52px!important}
+}
+</style>
+<script>
+/* ===== ux108 ===== */
+(function(){
+/* подсказка «Нажмите на характеристику…» — пока по ней не нажали ни разу */
+X3.tipSeen108=()=>{try{return localStorage.getItem("x108tip")==="1";}catch(e){return false;}};
+document.addEventListener("click",e=>{if(STEP===7&&e.target.closest&&e.target.closest("#main .stile [data-roll]")){try{localStorage.setItem("x108tip","1");}catch(_){}}},true);
+
+/* «Открыть снаряжение» из пустого списка оружия */
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("[data-x108gear]"))return;X3.tab87="gear";try{localStorage.setItem("x87tab","gear");}catch(_){}STEP=7;render();scrollTo(0,0);});
+
+/* предпросмотр урона на кнопке «Получить урон»
+   shortcut: считает броню, прочность, Устойчивость и Неестественные раны; особые таланты с бросками (мастерская броня и т.п.) не учтены — точный итог пишется под кнопкой */
+/* сколько урона дойдёт до ОЗ: та же арифметика, что в applyDamage */
+X3.dmgCalc108=function(d0,ignA,ignT,ap){const R=compute(C),w=W(),A=armorInfo(R),res=Math.min(9,Math.max(0,Math.floor((R.tot.tou-1)/3)))+(R.extra.res||0);ap=Math.max(0,Number(ap)||0);
+  let d=Number(d0)||0;const dur=w.dur==null?A.total:Number(w.dur);
+  if(!ignA&&A.total>0&&dur>0){d=Math.max(0,d-Math.max(0,A.armor-ap));if(d>0)d-=Math.min(d,dur);}
+  if(d>0&&!ignT&&res>0)d-=Math.min(d,res);
+  const u=Number(w.unn)||0;if(d>0&&u>0)d-=Math.min(d,u);
+  return {d,cur:w.cur==null?R.hp:Number(w.cur)};};
+X3.form108=()=>({ap:(document.getElementById("wAP")||{}).value,ignA:!!(document.getElementById("wIgnA")||{}).checked,ignT:!!(document.getElementById("wIgnT")||{}).checked});
+X3.dmgPrev108=function(){const b=document.getElementById("wTake"),i=document.getElementById("wDmg");if(!b||!i)return;const d0=Number(i.value)||0;
+  if(!(d0>0)){b.textContent="Получить урон";return;}
+  const f=X3.form108(),{d,cur}=X3.dmgCalc108(d0,f.ignA,f.ignT,f.ap),left=cur-d;
+  b.textContent=d<=0?"Получить урон: ОЗ не изменятся":cur<=0?"Получить урон: критическое ранение":`Получить урон: ОЗ ${cur} → ${Math.max(0,left)}${left<0?", критическое ранение":""}`;};
+["input","change"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&/^(wDmg|wAP|wIgnA|wIgnT)$/.test(e.target.id))X3.dmgPrev108();}));
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".x83state button"))setTimeout(X3.dmgPrev108,0);});
+
+/* предупреждение перед уроном — по тому, что дойдёт до ОЗ после брони и Устойчивости, а не по сырому числу.
+   Откуда урон (поле «Урон» или верхняя полоса ОЗ), запоминаем по нажатию: у них разные флажки брони */
+X3.src108="";
+["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,e=>{X3.src108=e.target.closest&&e.target.closest("#wTake")?"form":"strip";},true));
+X3.risk83=function(v){if(!(v>0))return "";const s=X3.hp39,o=X3.src108!=="form"&&s&&s.mode==="dmg"?{ignA:s.ignA,ignT:s.ignT,ap:s.ap}:X3.form108();
+  const {d,cur}=X3.dmgCalc108(v,o.ignA,o.ignT,o.ap);
+  if(cur<=0)return d>0?`ОЗ уже 0: после брони и Устойчивости пройдёт ${d} — это критическое ранение, может убить персонажа.`:"";
+  if(d<cur)return "";
+  return d>cur?`Урон ${v}: после брони и Устойчивости пройдёт ${d}. ОЗ ${cur} → 0, излишек ${d-cur} — критическое ранение, возможно смертельное. Отменить можно сразу после.`
+    :`Урон ${v}: после брони и Устойчивости пройдёт ${d}. ОЗ ${cur} → 0 — следующий урон даст критическое ранение. Отменить можно сразу после.`;};
+
+/* «Состояния» (Загорелся, Ослеплён…) — во вкладку «Состояние», рядом с ранениями */
+X3.states108=function(){if(STEP!==10)return;const old=document.getElementById("x108st");if(old)old.remove();
+  const tal=document.getElementById("x3tal"),st=document.querySelector("#main > .x83state");if(!tal||!st)return;
+  const sec=[...tal.querySelectorAll(":scope > .x3tsec")].find(x=>((x.querySelector(".x3sub")||{}).textContent||"").trim()==="Состояния");if(!sec)return;
+  const card=document.createElement("div");card.className="card x3tal noprint";card.id="x108st";card.dataset.x86="dmg";card.appendChild(sec);st.after(card);
+  if(!tal.querySelector(":scope > .x3tsec"))tal.remove();};
+
+/* «Действия»: точки и так показывают остаток — число «4/4» рядом убрать */
+X3.acts108=function(){document.querySelectorAll("#main .cbacts").forEach(a=>{const p=a.querySelector(".actpips"),b=a.querySelector(":scope > b");if(!p||!b)return;const n=b.nextSibling;
+  if(n&&n.nodeType===3&&/^\/\d+$/.test(n.nodeValue.trim())&&p.querySelectorAll(".apip").length===Number(n.nodeValue.trim().slice(1))){n.remove();b.remove();}});};
+
+/* «Миссия»: тот же выбор типа теста, что в «Кубах» (без Встречного и Убывающего — им нужны свои поля) */
+X3.ty108="normal";
+X3.seg108=function(){const s=document.querySelector("#main .x88stats");if(!s||s.querySelector(".x38seg"))return;
+  const T=[["normal","Обычный"],["hard","Сложный"],["impossible","Невозможный"]];
+  s.querySelector(".x88sh").insertAdjacentHTML("afterend",`<div class="x38seg" role="radiogroup" aria-label="Тип теста">${T.map(([k,n])=>`<button type="button" class="pill" role="radio" aria-checked="${X3.ty108===k}" aria-pressed="${X3.ty108===k}" data-x108ty="${k}">${n}</button>`).join("")}</div>`);};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-x108ty]");if(!t)return;X3.ty108=t.dataset.x108ty;
+  document.querySelectorAll("[data-x108ty]").forEach(x=>{const on=x===t;x.setAttribute("aria-checked",on);x.setAttribute("aria-pressed",on);});});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x88roll]");if(!b||X3.ty108==="normal")return;e.stopImmediatePropagation();e.preventDefault();
+  const saved={...TEST};Object.assign(TEST,{stat:b.dataset.x88roll,type:X3.ty108,mod:Number(ROLLMOD)||0});try{runTest(compute(C));}finally{Object.assign(TEST,saved);}X3.ty108="normal";save();render();},true); /* Сложный/Невозможный — на один бросок, чтобы следующий не ушёл со штрафом по забывчивости */
+
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#missionDlg [data-disroll]");if(!b)return;const k=b.dataset.disroll;
+  setTimeout(()=>{const i=MISSION.res.findIndex(x=>String(x).includes(`data-x109dis="${k}"`));if(i>=0){MISSION.res[i]=`${DIS[k].n} расстройство: ${DISMSG||"бросок сделан."}`;renderMission();}},0);});
+X3.misDlg109=function(){const d=document.getElementById("missionDlg");if(d&&d.open&&d.querySelector(".m109fight")&&!(CB().round>0))renderMission();};
+const r0=render;render=function(){const out=r0.apply(this,arguments);for(const f of [X3.states108,X3.acts108,X3.seg108,X3.dmgPrev108,X3.misDlg109])try{f();}catch(e){console.error(e);}return out;};
+try{render();}catch(e){}
+})();
+</script>
+<style id="ux110">
+/* ux110: флоу боя — напоминание о крит-тесте, гибель, пустой магазин, штраф на плитках, две колонки на планшете */
+#main .combat .x110crit{margin:0 0 12px}
+#main .combat .x110row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#main .combat .x110deadc{border:1px solid var(--bad,#c44);border-radius:10px;padding:12px 14px;margin:0 0 12px;background:color-mix(in srgb,var(--bad,#c44) 10%,transparent)}
+#main .combat .x110deadc > b{font-size:1.15em}
+#main .combat .x110deadc .note{margin:6px 0 0}
+#main .combat.x110dead > :not(.x110deadc):not(.x86end):not(.cblog){display:none!important}
+#main .x88s b s{opacity:.55;font-weight:400;margin-right:3px}
+#main .x88stats .x110wp{margin:-4px 0 8px}
+.x110cols,.x110l,.x110r{display:contents}
+@media (min-width:760px){
+  #main .combat .x110cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}
+  #main .combat .x110l,#main .combat .x110r{display:block;min-width:0}
+}
+</style>
+<script>
+(function(){
+const ko=()=>{try{return !!(X3.ko77&&X3.ko77());}catch(e){return false;}};
+const dead=()=>{try{return !!(X3.dead50&&X3.dead50());}catch(e){return false;}};
+const neg=v=>String(v).replace("-","−");
+const card=()=>STEP===10?document.querySelector("#main .combat"):null;
+
+/* 5: окно «Получен урон» легко закрыть мимо — тогда тест за крит напоминает о себе на «Ходе» */
+X3.crit110=function(){const c=card();if(!c||!(CB().round>0)||dead()||c.querySelector(".x110crit"))return;
+  const w=W(),n=Number(w.crit),f=typeof CRITFX!=="undefined"&&CRITFX[n];if(!f||w.critDone===n)return;
+  let what,btn;
+  if(w.critPend&&w.critPend.lvl===n){what=w.critPend.ok?"тест пройден, осталось применить последствия":"тест провален, осталось применить последствия";btn=`<button type="button" class="btn small primary" data-x71apply="${n}">Применить</button>`;}
+  else if(f.auto){what="сначала примените последствия";btn=`<button type="button" class="btn small primary" data-crit="${n}|auto">Применить последствия</button>`;}
+  else{const tn={normal:"Тест",hard:"Сложный тест",impossible:"Невозможный тест"}[f.test];what=`сначала ${tn.toLowerCase()} на Стойкость`;btn=`<button type="button" class="btn small primary" data-x71crit="${n}">${tn} на Стойкость${f.mod?` (${neg(f.mod)})`:""}</button>`;}
+  c.insertAdjacentHTML("afterbegin",`<div class="warnbox x110crit" role="alert"><b>Критическое ранение ${n}:</b> ${what}.<div class="x110row">${btn}<button type="button" class="btn small" data-x86tab="dmg">Подробнее</button></div></div>`);};
+
+/* 6: после гибели «Ход» сворачивается до одной карточки */
+X3.dead110=function(){const c=card();if(!c)return;const on=dead();c.classList.toggle("x110dead",on);if(!on||c.querySelector(".x110deadc"))return;
+  let fate="";try{const f=fateInfo();if(C.stats&&C.stats.fate!=null&&f.tot>0)fate=`<p class="note">По правилам можно сжечь Очко судьбы, чтобы избежать смерти (осталось ${f.tot}). Решает Мастер.</p>`;}catch(e){}
+  c.insertAdjacentHTML("afterbegin",`<div class="x110deadc" role="alert"><b>Персонаж погиб</b><p class="note">Критическое ранение ${Number(W().crit)}: действия в бою недоступны.</p><div class="x110row">${X3.undo50&&X3.undo50()?`<button type="button" class="btn small primary" data-x38="undo">Отменить урон</button>`:""}<button type="button" class="btn small" data-x86tab="dmg">Ранения</button>${fate?`<button type="button" class="btn small" data-misfate="1">Очки судьбы</button>`:""}</div>${fate}</div>`);};
+
+/* 7: пустой магазин — «Перезарядить» первой и главной */
+X3.ammo110=function(){const c=card();if(!c)return;c.querySelectorAll(".cbwrow").forEach(r=>{const a=r.querySelector(".ammo.empty"),b=r.querySelector("[data-reload]");if(!a||!b||b.dataset.x110)return;b.dataset.x110="1";b.classList.add("primary");b.parentElement.prepend(b);});};
+
+/* 8: плитки тестов показывают число, против которого пойдёт бросок с учётом ранения */
+X3.wp110=function(){const s=document.querySelector("#main .x88stats");if(!s)return;let wp=0;try{wp=woundPen()||0;}catch(e){}if(!wp)return;
+  s.querySelectorAll(".x88s").forEach(b=>{const v=b.querySelector("b");if(!v||b.dataset.x110)return;b.dataset.x110="1";const n=Number(v.textContent);if(!isFinite(n))return;
+    v.innerHTML=`<s>${n}</s>${n+wp}`;b.setAttribute("aria-label",`${b.getAttribute("aria-label")}, с ранением ${n+wp}`);});
+  if(!s.querySelector(".x110wp"))(s.querySelector(".x38seg")||s.querySelector(".x88sh")).insertAdjacentHTML("afterend",`<p class="note x110wp">${neg(wp)} за ранение уже учтено в числах</p>`);};
+
+/* 9: откуда штраф ранения */
+X3.pen110=function(){const p=[...document.querySelectorAll("#main .x83state p")].find(x=>/Штраф за ранение ко всем тестам/.test(x.textContent));if(!p||p.dataset.x110)return;p.dataset.x110="1";
+  const w=W(),R=compute(C),pen=woundPen(R)||0,cur=w.cur==null?R.hp:Number(w.cur),heavy=cur<R.hp/2;
+  const src=!pen?"":pen===Number(w.perm)?"постоянный штраф":pen===Number(w.temp)?(Number(w.crit)?`после критического ранения ${Number(w.crit)}`:"временный штраф"):"тяжелораненый";
+  p.innerHTML=`${heavy?`<b style="color:var(--warn)">Тяжелораненый</b> (меньше половины ОЗ): штраф −2. `:""}Штраф за ранение ко всем тестам: <b>${pen?neg(pen):"нет"}</b>${src?` (${src})`:""} <span class="note">— штрафы не складываются, действует самый сильный</span>`;};
+
+/* 10: карточка крита сразу под отчётом об уроне, а не под лечением и бронёй */
+X3.critPos110=function(){const res=document.querySelector("#main .x83state .x93res");if(!res)return;const e=[...document.querySelectorAll("#main .x83state .entry")].find(x=>/^Критическое ранение/.test((x.querySelector("h5")||{}).textContent||""));if(e&&res.nextElementSibling!==e)res.after(e);};
+
+/* 12: действия кончились — «Новый ход» главная кнопка и на планшете */
+X3.turn110=function(){const c=card();if(!c)return;const b=c.querySelector(".cbhead [data-cbturn]");if(b)b.classList.toggle("primary",CB().round>0&&CB().act===0);};
+
+/* 13: подсказка «Как сыграть ход» — один раз на устройство и не над «Без сознания»/«Погиб» */
+X3.help110=function(){const c=card();if(!c)return;let seen=false;try{seen=localStorage.getItem("x110help")==="1";}catch(e){}
+  const h=c.querySelector(".x100help");if(h&&(seen||ko()||dead()))h.remove();const k=c.querySelector(".x77kob");if(k&&c.firstElementChild!==k)c.prepend(k);};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-x100help]"))try{localStorage.setItem("x110help","1");}catch(_){}} ,true);
+
+/* 14: планшет — слева действия и тесты, справа оружие и реакции */
+X3.cols110=function(){const c=card();if(!c||!(CB().round>0)||c.querySelector(":scope > .x110cols"))return;
+  const a=c.querySelector(":scope > .cbactrow"),s=c.querySelector(":scope > .x88stats"),w=c.querySelector(":scope > details.cbwdet"),r=c.querySelector(":scope > .cbreact");if(!a||!w)return;
+  const box=document.createElement("div");box.className="x110cols";box.innerHTML='<div class="x110l"></div><div class="x110r"></div>';a.before(box);
+  box.firstChild.append(...[a,s].filter(Boolean));box.lastChild.append(...[w,r].filter(Boolean));};
+
+const r0=render;render=function(){const out=r0.apply(this,arguments);for(const f of [X3.ammo110,X3.wp110,X3.pen110,X3.critPos110,X3.turn110,X3.cols110,X3.crit110,X3.help110,X3.dead110])try{f();}catch(e){console.error(e);}return out;};
+try{render();}catch(e){}
 })();
 </script>
 </body>

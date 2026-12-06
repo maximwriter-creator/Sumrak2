@@ -23726,5 +23726,120 @@ const r0=render;render=function(){const out=r0.apply(this,arguments);for(const f
 try{render();}catch(e){}
 })();
 </script>
+<style id="ux111">
+/* ux111: меньше прокрутки и один вид для одинаковых вещей — Лист, Миссия, Кубы, Комната */
+
+/* 1. «Миссия не начата» во время боя — одна строка */
+body.x40fight #main .mis99.off.mis99{grid-template-columns:auto minmax(0,1fr) auto!important;padding:6px 8px 6px 10px;gap:10px}
+body.x40fight #main .mis99.off .mis99t .note{display:none}
+body.x40fight #main .mis99.off .mis99i{width:30px;height:30px}
+body.x40fight #main .mis99.off .mis99i .ico{width:17px;height:17px}
+body.x40fight #main .mis99.off .btn{grid-column:auto!important;min-height:40px;padding:6px 14px}
+
+/* 2. Лист: ✎ и ⋯ в одной строке с вкладками, заголовок только для чтения с экрана */
+#main .x111lh{position:sticky;top:max(var(--sat,0px),var(--x3hdrh,0px));z-index:14;display:flex;gap:4px;align-items:stretch;margin:0 0 12px;padding:4px;background:var(--bg);border-bottom:1px solid var(--line)}
+#main .x111lh > .x87tabs{position:static!important;flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#main .x111lh > .sheetacts{display:flex;gap:4px;flex:0 0 auto}
+#main .x111lh > .sheetacts > .btn,#main .x111lh > .sheetacts > details > summary{min-height:44px;height:100%}
+#main .x111lh > .sheetacts > .btn .x3ibl,#main .x111lh > .sheetacts > details > summary .x3ibl{display:none}
+@media (max-width:480px){#main .x111lh > .sheetacts{flex-direction:column}#main .x111lh > .sheetacts > .btn,#main .x111lh > .sheetacts > details > summary{width:44px;height:auto;flex:1 1 0;padding:0;justify-content:center}}
+#main .x3shhead.x111e{display:none}
+
+/* 3. «Ход»: шапка раунда в две строки, особенность класса рядом с действиями, Уклонение без навыка — одной строкой */
+@media (max-width:560px){
+  #main .combat .cbhead.cbhead{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+  #main .combat .cbhead > .cbttl{grid-column:1;grid-row:1}
+  #main .combat .cbhead > .cbbtns{grid-column:2;grid-row:1;margin:0}
+  #main .combat .cbhead > .cbbtns .btn{min-height:44px;width:auto;padding:6px 16px}
+  #main .combat .cbhead > .cbini{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #main .combat .cbhead > .cbini > .note{display:none}
+  #main .combat .cbhead > .cbini .x51re{margin-left:auto;min-height:40px}
+}
+#main .combat .x3cls.x111in{margin:12px 0;padding:10px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+#main .combat .x3cls.x111in h3{font-size:15px;margin:0 0 2px}
+#main .combat .cbreact .rxbox.x41off.x41off{grid-column:1 / -1;order:2;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 10px;min-height:0!important;height:auto!important}
+#main .combat .cbreact:has(> .x41off) > .rxbox:not(.x41off){grid-column:1 / -1;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:0!important;height:auto!important}
+#main .combat .cbreact:has(> .x41off) > .rxbox:not(.x41off) > .btn{flex:1 1 140px;width:auto}
+#main .combat .cbreact:has(> .x41off) > .rxbox:not(.x41off) > .note{display:flex;gap:6px;flex-wrap:wrap}
+#main .combat .cbreact .rxbox.x41off > .note,#main .combat .cbreact .rxbox.x41off > .x36step{display:none}
+#main .combat .cbreact .rxbox.x41off > .btn{min-height:36px;flex:0 0 auto;width:auto}
+#main .combat .cbreact .rxbox.x41off > .x41why{margin:0;flex:1 1 140px}
+
+/* 4. броски расстройств — один ряд */
+#main .x111dis{display:grid!important;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+#main .x111dis > .note{white-space:nowrap}
+#main .x111dis > .btn{margin:0!important;min-height:44px;padding:6px 4px;hyphens:none}
+@media (max-width:420px){#main .x111dis{grid-template-columns:repeat(3,minmax(0,1fr))}#main .x111dis > .note{grid-column:1 / -1}}
+
+/* 5. «Трекеры»: полосы над счётчиками повторяли их значения */
+#main details.sec[data-sec="Трекеры"] > [data-x3bar]{display:none}
+
+/* 6. счётчик особенности класса: «− N +», как остальные счётчики */
+#main .x3cls .x3cfrow{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center}
+#main .x3cls .x3cfrow > .btn{flex:1 1 auto!important;width:auto;white-space:normal;line-height:1.2;min-width:0}
+#main .x3cls .x3cfrow > .btn.x111minus{flex:0 0 44px!important;padding:0;font-size:20px}
+#main .x3cls .x3cfrow > .x3cfctr{min-height:40px;align-items:center}
+
+/* 7. кнопки оружия — ровная сетка, цена второй строкой, без переносов по слогам */
+#main .combat .cbwbtns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#main .combat .cbwbtns > .btn{width:auto;margin:0!important;min-height:48px;hyphens:none;white-space:normal;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#main .combat .cbwbtns > .btn .cbcost{display:block;font-size:12px;opacity:.8}
+
+/* 8. тип теста: одна сетка на три колонки и в Миссии, и в Кубах */
+#main .x38seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#main .x38seg > .pill{width:auto;margin:0}
+
+/* 9. «К тестам» с миссии виден в Кубах */
+#main .x111rm{margin:4px 0 0}
+
+/* 10. «Снаряжение»: категория — заголовок, а не рамка вокруг рамок */
+#main .ggrp{border:0!important;background:none!important;padding:0!important;margin:0 0 10px!important}
+#main .ggrp > .ggh{width:100%;padding:8px 2px;border-bottom:1px solid var(--line)}
+
+/* 11. «Таланты» в Миссии: инструменты одной ширины */
+#main .misbar.x40 > .misjump{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+#main .misbar.x40 > .misjump > *{width:auto;margin:0!important;min-height:56px;hyphens:manual}
+
+/* 12. «Создание не закончено» — одна строка */
+#main .x41pend.x41pend{display:flex!important;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 10px}
+#main .x41pend .x41ph{margin:0;flex:1 1 160px;font-size:14px;line-height:1.3}
+#main .x41pend .x41go{min-height:40px;margin:0}
+#main .x41pend .x41rs{display:none}
+</style>
+<script>
+(function(){
+const on=()=>typeof STEP!=="undefined";
+/* 2 */
+X3.head111=function(){
+  if(STEP===7){const tabs=document.querySelector("#main .x87tabs:not(.x91sub):not(.x90dt)"),sa=document.querySelector("#main .x3shhead .sheetacts");
+    if(tabs&&sa&&!tabs.parentElement.classList.contains("x111lh")){const w=document.createElement("div");w.className="x111lh noprint";tabs.before(w);w.append(tabs,sa);const h=document.querySelector("#main .x3shhead");if(h){h.classList.add("x111e");}}
+    const h2=document.querySelector("#main .x3shhead h2");if(h2){h2.classList.add("x85sr");const lh=document.querySelector("#main .x111lh");if(lh&&lh.previousElementSibling!==h2)lh.before(h2);}}
+  if(STEP===9||STEP===11){const h=document.querySelector("#main > h2");if(h)h.classList.add("x85sr");}
+  if(STEP===9){const q=document.querySelector("#main .x3quick");if(q){const l=[...q.childNodes].find(n=>/Быстрый бросок/.test(n.textContent||""));if(l&&l.nodeType===1)l.classList.add("x85sr");}}};
+/* 3 */
+X3.hod111=function(){if(STEP!==10)return;const c=document.querySelector("#main .combat");if(!c)return;
+  const ini=c.querySelector(".cbhead > .cbini"),nt=ini&&ini.querySelector(":scope > .note");if(nt&&!ini.title.includes("d20"))ini.title=nt.textContent.replace(/^—\s*/,"");
+  const cls=document.querySelector("#main > .x3cls");const a=c.querySelector(".cbactrow");if(cls&&a&&CB().round>0){cls.classList.add("x111in");a.after(cls);}};
+/* 4 */
+X3.dis111=function(){const b=document.querySelector('#main [data-disroll="weak"]');if(!b)return;const row=b.parentElement;if(row.classList.contains("x111dis")||row.closest("#missionDlg"))return;
+  const lab={weak:"Слабое",sig:"Значительное",terr:"Ужасающее"};const bs=[...row.querySelectorAll("[data-disroll]")];if(bs.length!==3)return;
+  row.classList.add("x111dis");bs.forEach(x=>{const k=x.dataset.disroll;x.setAttribute("aria-label",`Бросить ${x.textContent.replace(/^Бросить\s*/,"").replace(/\u00ad/g,"")}`);x.textContent=lab[k];});
+  row.insertAdjacentHTML("afterbegin",`<span class="note">Бросок d66:</span>`);};
+/* 6 */
+X3.cls111=function(){document.querySelectorAll("#main .x3cls .x3cfrow").forEach(r=>{const ctr=r.querySelector(":scope > .x3cfctr");if(!ctr)return;
+  r.querySelectorAll(":scope > .btn").forEach(b=>{if(b.textContent.trim()==="−1"&&!b.classList.contains("x111minus")){b.classList.add("x111minus");b.textContent="−";ctr.before(b);}});});};
+/* 7 */
+X3.wpn111=function(){document.querySelectorAll("#main .combat .cbwbtns > .btn").forEach(b=>{if(b.dataset.x111||b.querySelector(".cbcost"))return;const m=b.textContent.match(/^(.*?)\s*\((\d+)\s*д\.\)\s*$/);if(!m)return;b.dataset.x111="1";b.innerHTML=`${m[1].replace(/\u00ad/g,"")} <span class="cbcost">· ${m[2]} д.</span>`;});};
+/* 9 */
+X3.rm111=function(){if(STEP!==9)return;const l=document.getElementById("tMod");const lab=l&&l.closest("label");if(!lab)return;const n=Number(ROLLMOD)||0;let e=lab.parentElement.querySelector(".x111rm");
+  if(!n){if(e)e.remove();return;}if(!e){lab.insertAdjacentHTML("afterend",`<p class="note x111rm"></p>`);e=lab.parentElement.querySelector(".x111rm");}e.textContent=`И ещё «К тестам» с миссии: ${sgn(n)} — прибавляется к броску.`;};
+(function(){const t0=runTest;runTest=function(){if(STEP!==9||!Number(ROLLMOD))return t0.apply(this,arguments);const m0=TEST.mod;TEST.mod=(Number(m0)||0)+Number(ROLLMOD);try{return t0.apply(this,arguments);}finally{TEST.mod=m0;}};})();
+/* 11 */
+X3.tal111=function(){if(STEP!==10)return;const f=[...document.querySelectorAll('#main > details.x40fold[data-x86="tal"]')][0];if(!f||f.dataset.x111)return;f.dataset.x111="1";if(X3.fold111!==false)f.open=true;f.addEventListener("toggle",()=>{X3.fold111=f.open;});};
+const r0=render;render=function(){const out=r0.apply(this,arguments);if(on())for(const f of [X3.head111,X3.hod111,X3.dis111,X3.cls111,X3.wpn111,X3.rm111,X3.tal111])try{f();}catch(e){console.error(e);}return out;};
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="misMod")setTimeout(()=>{try{X3.rm111();}catch(_){}} ,0);});
+try{render();}catch(e){}
+})();
+</script>
 </body>
 </html>

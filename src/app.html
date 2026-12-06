@@ -23845,5 +23845,49 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="misMod")setTim
 try{render();}catch(e){}
 })();
 </script>
+<style id="ux112">
+/* ux112: «Досье» в общем виде Листа — подвкладки плашками, сведения строками, переход в «Детали» по строке */
+#main .x91sub{gap:4px!important;border:0!important;background:none!important;border-radius:0!important;margin:0 0 12px}
+#main .x91sub > .x86t{border:1px solid var(--line)!important;border-radius:6px!important;background:var(--panel);min-height:44px}
+#main .x91sub > .x86t[aria-selected="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:#16151d}
+#main .dossier::before{display:none}
+#main .dossier{margin-bottom:12px}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) auto;align-items:center;gap:2px 10px;min-height:48px;padding:6px 2px}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi > .kvk{grid-column:1}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi > .kvv{grid-column:2;min-width:0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi > .kvv .note{font-size:13px}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi.x112go{cursor:pointer;border-radius:4px}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi.x112go .jump{color:inherit;text-decoration:none;min-height:0;font-weight:600;text-align:left}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi.x112go:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi.x112go:has(.jump:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+#sheet > details.sec[data-sec="Общие сведения"] .kvi.x112go .jump:focus-visible{outline:0;text-decoration:none}
+#sheet .x112chev{grid-column:3;width:18px;height:18px;color:var(--accent);flex:none}
+@media (max-width:400px){#sheet > details.sec[data-sec="Общие сведения"] .kvi{grid-template-columns:minmax(0,36%) minmax(0,1fr) auto;gap:2px 8px}}
+#sheet details.entry[id^="det-"]{scroll-margin-top:calc(var(--x3hdrh,0px) + 140px)}
+#sheet > details.sec[data-sec="История изменений"] > .entry{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:8px 2px;box-shadow:none}
+#sheet > details.sec[data-sec="История изменений"] > .entry:last-child{border-bottom:0}
+#sheet > details.sec[data-sec="История изменений"] > .entry > .note{font-size:12px;margin:0 0 2px}
+#sheet > details.sec[data-sec="Прошедшие игры"] > [data-addle="missions"]{width:100%;min-height:44px}
+#sheet > details.sec[data-sec="Прошедшие игры"] .x112empty{margin:0 0 10px}
+@media (min-width:760px){#sheet > details.sec[data-sec="Общие сведения"] > .kv{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:28px}}
+@media print{#sheet .x112chev{display:none}}
+</style>
+<script>
+(function(){
+const CHEV='<svg class="x112chev noprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+X3.bio112=function(){if(STEP!==7)return;const g=document.querySelector('#sheet > details.sec[data-sec="Общие сведения"]');
+  if(g)g.querySelectorAll(".kvi").forEach(r=>{const j=r.querySelector(".jump[data-jump]");if(!j||r.classList.contains("x112go"))return;r.classList.add("x112go");r.insertAdjacentHTML("beforeend",CHEV);
+    j.setAttribute("aria-label",`${(r.querySelector(".kvk")||{}).textContent||""}: ${j.textContent} — подробнее в «Деталях»`);});
+  const m=document.querySelector('#sheet > details.sec[data-sec="Прошедшие игры"]');
+  if(m&&!m.querySelector(":scope > .entry, :scope > .x112empty")){const b=m.querySelector(':scope > [data-addle="missions"]');if(b)b.insertAdjacentHTML("beforebegin",'<p class="note x112empty">Сыгранных миссий пока нет.</p>');}};
+/* строка целиком ведёт туда же, куда её кнопка; «Детали» открываются подвкладкой */
+document.addEventListener("click",e=>{if(STEP!==7||!e.target.closest)return;
+  const row=e.target.closest("#sheet .kvi.x112go");if(row&&!e.target.closest("button,a,input,[data-txtcell]")){e.preventDefault();row.querySelector(".jump[data-jump]").click();return;}
+  const j=e.target.closest("#sheet .jump[data-jump]");if(!j)return;const t=document.getElementById("det-"+j.dataset.jump);
+  const sec=t&&t.closest('details.sec[data-x91]');if(sec&&!sec.classList.contains("x91on")){const tab=document.querySelector(`[data-x91="bio:${sec.dataset.x91}"]`);if(tab)tab.click();}},true);
+const r0=render;render=function(){const out=r0.apply(this,arguments);try{X3.bio112();}catch(e){console.error(e);}return out;};
+try{render();}catch(e){}
+})();
+</script>
 </body>
 </html>

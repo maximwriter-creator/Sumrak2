@@ -2943,6 +2943,126 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 #main .geartbl tr.x118c .x118acts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important;align-items:stretch}
 #main .geartbl tr.x118c .x118acts > .btn{min-height:44px;margin:0!important;width:100%;justify-content:center}
 #main .geartbl tr.x118c .x118acts > :not(.btn):not(.x35tag){grid-column:1 / -1}
+
+/* ux122: Взывание к Силам — плитки Сил (касание = бросок 2d6), результат строкой характеристик со штампом, как карточка оружия */
+.x122lead{margin:0 0 10px}
+.x122f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.x122t{--fc:var(--accent);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;min-height:88px;margin:0;padding:10px 12px;text-align:left}
+.x122t[data-x122f="light"]{--fc:var(--light)}
+.x122t[data-x122f="dark"]{--fc:var(--dark)}
+.x122t .ico{width:24px;height:24px;color:var(--fc)}
+.x122t span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.x122t b{font-family:var(--narrow);font-size:19px;line-height:1.1}
+.x122t small{font-family:var(--narrow);font-size:13px;line-height:1.25;color:var(--muted);font-variant-numeric:tabular-nums}
+.x122t[aria-pressed="true"]{border-color:var(--fc);box-shadow:inset 0 0 0 1px var(--fc);background:color-mix(in srgb,var(--fc) 9%,var(--panel,transparent))}
+.x122t:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.x122tl{margin:0 0 4px;font-size:13px}
+.x122seg{margin-bottom:4px}
+.x122seg .pill{flex:1 1 0}
+.x122box{margin-top:14px}
+.x122spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0 0 4px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--line)}
+.x122spec.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.x122sc{display:flex;flex-direction:column;gap:3px;padding:7px 9px;background:var(--bg);min-width:0}
+.x122sc small{font-family:var(--narrow);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x122sc b{display:flex;align-items:center;gap:5px;min-height:24px;font-family:var(--narrow);font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.x122sc .x122die{width:22px;height:22px;flex:none;color:var(--ink)}
+.x122sc.dbl .x122die{color:var(--fc,var(--accent))}
+.x122sc.f-light{--fc:var(--light)} .x122sc.f-dusk{--fc:var(--accent)} .x122sc.f-dark{--fc:var(--dark)}
+.x122sc[class*="f-"] b{color:var(--fc)}
+.x122sc.ok b{color:var(--ok)}
+.x122note{margin:6px 0 0;font-size:14px;line-height:1.4}
+.x122e{padding:12px 0 2px;border-top:1px solid var(--soft);margin-top:10px}
+.x122eh{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.x122eh .stamp{min-width:52px;height:40px;font-size:23px;padding:0 8px}
+.x122eh .note{font-family:var(--narrow);font-size:13px;font-variant-numeric:tabular-nums}
+.x122e .rules{font-size:15px;line-height:1.45}
+.x122e .rules p{margin:0 0 6px}
+.x122e.off{opacity:.5}
+.x122e.off .rules{display:none}
+.x122pick{margin-top:12px}
+.x122pick .x38seg{margin:4px 0 0;flex-wrap:nowrap}
+.x122pick .pill{flex:1 1 0;font-family:var(--narrow);font-size:18px;font-variant-numeric:tabular-nums}
+.x122acts{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:8px}
+.x122acts > .btn,.x122acts .x122two > .btn{min-height:44px;margin:0;width:100%;justify-content:center;text-align:center}
+.x122acts > .note,.x122acts > span.note{font-size:13.5px;line-height:1.4}
+.x122two{display:flex;flex-direction:column;gap:6px}
+.x122two > .btn{border-color:var(--accent);color:var(--ink);hyphens:none}
+.x122acts .inline{flex-wrap:wrap}
+@media (max-width:360px){.x122t{padding:9px 8px}.x122t b{font-size:17px}}
+
+/* ux123: «Запрос на Влияние» — как тесты и Силы: строка значений, сложность сегментами, результат штампом с вердиктом */
+#inflBody .x122spec{margin:12px 0 6px}
+#inflBody .x122sc.hl b{color:var(--accent)}
+.x123rule{margin:0 0 12px;font-size:14px;line-height:1.4}
+.x123lbl{margin:0 0 4px;font-size:13px}
+#inflBody .x38seg{margin:0 0 12px}
+.x123bon{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.x123bon .x123row{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14.5px;line-height:1.35;cursor:pointer}
+.x123bon .x123row input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.x123bon .x123row.used{opacity:.5;cursor:default}
+.x123bon .x123row + .x123row{margin-top:4px}
+.x123mod{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.x123go{display:grid;grid-template-columns:1fr;gap:6px;margin:4px 0 0}
+.x123go .btn{width:100%;justify-content:center;min-height:48px}
+.x123res{margin-top:14px;padding-top:12px;border-top:1px solid var(--soft)}
+.x123res .x122spec{margin:10px 0 0}
+.x123v{display:flex;flex-direction:column;gap:2px;min-width:0}
+.x123v b{font-family:var(--narrow);font-size:22px;line-height:1.1}
+.x123v small{font-family:var(--narrow);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.x123v.ok b{color:var(--ok)}
+.x123v.bad b{color:var(--warn)}
+.x123res .stamp.bad{--stamp:var(--warn)}
+.x123res .x122note{margin-top:8px}
+/* ux124: психические расстройства — броски ровным рядом, результат штампом с вердиктом */
+.x124lbl{margin:12px 0 4px;font-size:13px}
+.x124seg{margin:0}
+.x124seg .pill{flex:1 1 0;hyphens:none}
+.x124res .x123v.bad b{color:var(--warn)}
+/* ux125: тест на Страх — как запрос Влияния: строка значений, уровень сегментами, кнопка во всю ширину */
+.x3fear .x122spec{margin:4px 0 6px}
+.x3fear .x122sc.hl b{color:var(--accent)}
+.x3fear .x38seg{margin:0 0 12px}
+.x3fear .x38seg .pill{flex:1 1 0;hyphens:none}
+.x125trait{margin:0 0 12px;font-size:14px;line-height:1.4}
+.x125stat{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.x125stat .sel{width:100%}
+/* ux126: Очки судьбы — результат активации крупно в самом окне, следующий шаг — плитки Сил */
+#fateRes:empty{display:none}
+#fateRes,#fateUfRes{scroll-margin-top:76px}
+#fateRes .x126r{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#fateRes .x126r.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+#fateRes .x126r.bad{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--bg))}
+#fateRes .x126r .x122eh{margin:0}
+#fateRes .x126r .x123v b{font-size:24px}
+#fateRes .x126r.ok .x123v b{color:var(--ok)}
+#fateRes .x126r.bad .x123v b{color:var(--warn)}
+#fateRes .x126r.bad .stamp{--stamp:var(--warn)}
+#fateRes .x126r.ok .stamp{--stamp:var(--ok)}
+#fateRes .x126r .x123v small{color:var(--ink);opacity:.8;font-size:15px}
+#fateRes .x126r p{margin:0;font-size:14.5px;line-height:1.45}
+#fateUf.x126uf{margin:10px 0 12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.x126h{margin:0 0 4px;font-family:var(--narrow);font-size:19px;font-weight:700}
+#fateUf .x122lead{margin:0 0 10px}
+#fateUf .x122f{margin:0}
+#fateUf .x122t[data-x126f="light"]{--fc:var(--light)}
+#fateUf .x122t[data-x126f="dark"]{--fc:var(--dark)}
+#fateUf .x122t:disabled{opacity:.55}
+#fateUf .x122t:disabled[aria-pressed="true"]{opacity:1}
+#fateUfRes:not(:empty){margin-top:4px}
+/* ux127: кнопка-подсказка внизу при Безудержных Силах — ведёт к выбору или к описанию */
+.x127go{z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fc,var(--accent)) 70%,transparent);background:color-mix(in srgb,var(--fc,var(--accent)) 22%,var(--panel));color:var(--ink);font:inherit;font-size:15px;box-shadow:0 6px 22px rgb(0 0 0 / .35);cursor:pointer;max-width:calc(100vw - 32px)}
+.x127go[hidden]{display:none}
+.x127go span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.x127go small{opacity:.85;font-size:12px;white-space:nowrap}
+.x127go b{font-weight:700;white-space:nowrap}
+.x127go svg{flex:none}
+.x127go.f-light{--fc:var(--light)}.x127go.f-dark{--fc:var(--dark)}
+.x127go.main{position:fixed;left:50%;transform:translateX(-50%)}
+.x127go.dlg{position:sticky;bottom:10px;margin:10px auto 0;width:max-content}
+@keyframes x127fl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.x127flash{animation:x127fl .9s ease-out 2;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.x127flash{animation:none;outline:2px solid var(--accent);outline-offset:4px}}
+.x3fear .x123go,.x3fear .x123go .btn,.x3fear .x125stat,.x3fear .x125stat .sel,.x3fear .x122spec{box-sizing:border-box;max-width:100%}
 #main .geartbl tr.x118c .x118acts > .x35tag{align-self:center;justify-self:start}
 #main .geartbl tr.x118c .x118mods{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 #main .geartbl tr.x118c .x118mh{font-family:var(--narrow);font-size:13px;color:var(--muted);margin-right:auto}
@@ -3078,9 +3198,12 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
   <details class="hsec" data-hint="fate-act"><summary><h4 style="font-family:var(--narrow);margin:10px 0 4px">Активировать</h4><span class="hsec-i" aria-hidden="true"></span></summary><div class="hintbody"><p>Нужно пройти тест на Волю или потратить 5 любой кармы.</p><p>Затем бросьте 2d6 на Безудержные Силы, как при обычном Взывании.</p><p>Активированное очко возвращается в конце миссии.</p></div></details>
   <div class="bigbtns"><button class="btn big primary" id="fateTest" data-ico="wil"><span class="lbl">Тест на Волю</span></button><button class="btn big" id="fateLight" data-ico="light"><span class="lbl">За 5 светлой кармы</span></button><button class="btn big" id="fateDark" data-ico="dark"><span class="lbl">За 5 тёмной кармы</span></button><button class="btn big" id="fateDusk" data-ico="dusk"><span class="lbl">За 5 сумрачной кармы</span></button></div>
   <p id="fateRes" style="font-size:15px"></p>
-  <div id="fateUf" hidden style="border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0 10px">
-    <div class="inline"><b>Бросок на Безудержные Силы</b><label class="note inline" style="gap:6px">Сила <select class="sel" id="fateUfForce"><option value="light">Свет</option><option value="dusk">Сумрак</option><option value="dark">Тьма</option></select></label><button class="btn big primary" id="fateUfRoll" data-ico="dice"><span class="lbl">Бросить 2d6</span></button></div>
-    <div id="fateUfRes" style="margin-top:6px"></div>
+  <div id="fateUf" hidden class="x126uf">
+    <p class="x126h">Теперь — бросок на Безудержные Силы</p>
+    <p class="note x122lead">Касание Силы, к которой взывали, — сразу бросок 2d6.</p>
+    <div class="x122f" role="group" aria-label="Бросок на Безудержные Силы: выберите Силу"><button type="button" class="btn x122t" data-x126f="light" data-ico="light" aria-label="Взывали к Свету: бросить 2d6"><span><b>Свет</b><small>дубли 1–1, 2–2</small></span></button><button type="button" class="btn x122t" data-x126f="dusk" data-ico="dusk" aria-label="Взывали к Сумраку: бросить 2d6"><span><b>Сумрак</b><small>дубли 3–3, 4–4</small></span></button><button type="button" class="btn x122t" data-x126f="dark" data-ico="dark" aria-label="Взывали к Тьме: бросить 2d6"><span><b>Тьма</b><small>дубли 5–5, 6–6</small></span></button></div>
+    <div hidden><select class="sel" id="fateUfForce" aria-hidden="true" tabindex="-1"><option value="light">Свет</option><option value="dusk">Сумрак</option><option value="dark">Тьма</option></select><button class="btn" id="fateUfRoll" tabindex="-1">Бросить 2d6</button></div>
+    <div id="fateUfRes"></div>
   </div>
   <details class="hsec" data-hint="fate-gives"><summary><h4 style="font-family:var(--narrow);margin:12px 0 4px">Что даёт активация</h4><span class="hsec-i" aria-hidden="true"></span></summary><ul class="rules" style="margin:4px 0;padding-left:20px"><li>Перебросить почти любой куб, кроме бросков на Безудержные Силы.</li><li>Добавить +1 к любому броску, даже уже совершённому.</li><li>Добавить +1 к любой характеристике на 10 минут.</li><li>Добавить 1 очко урона к своему броску.</li><li>Добавить 5 к своей инициативе.</li><li>Получить 3 очка любой кармы, не чаще раза в два часа.</li><li>Получить на 1 очко урона меньше, не чаще раза в два часа.</li></ul></details>
   <div id="fateUses"></div>
@@ -16301,12 +16424,44 @@ const FORCE_NAME={light:"Свет",dark:"Тьма",dusk:"Сумрак"};
 function fateInfo(){const R=compute(C);const tot=R.fate-(C.fateBurned||0);const used=Math.min(C.fateUsed||0,tot);return {R,tot,used,left:tot-used};}
 function renderFate(msg){bigIcons();const f=fateInfo();const fu=meritFlags("fateuses");const el=$("#fateUses");if(el)el.innerHTML=birthFateUI(f)+markFateUI(f)+(fu.length?`<h4 style="font-family:var(--narrow);margin:12px 0 4px">Особые способы от заслуг</h4>${fu.map(({m})=>`<details class="iblk"><summary>${esc(m.title)}</summary><div class="rules">${paras(m.text)}</div></details>`).join("")}`:"");["light","dark","dusk"].forEach(k=>{const fc=fateCost(k);const b=$(k==="light"?"#fateLight":k==="dark"?"#fateDark":"#fateDusk");if(b){const l=b.querySelector(".lbl");(l||b).textContent=`За ${fc.c}${fc.baikal?"−d5":""} ${k==="light"?"светлой":k==="dark"?"тёмной":"сумрачной"} кармы`;}});$("#fateState").textContent=`Доступно ${f.left} из ${f.tot}${f.used?", активировано "+f.used:""}${C.fateBurned?", сожжено "+C.fateBurned:""}.`;if(msg!=null)$("#fateRes").innerHTML=msg;
   ["fateTest","fateLight","fateDark","fateDusk","fateBurn"].forEach(id=>{const b=$("#"+id);if(b)b.disabled=f.left<=0;});$("#fateUnburn").disabled=!C.fateBurned;$("#fateReset").disabled=!f.used;}
-function fateActivate(how){const f=fateInfo();if(f.left<=0)return;
-  if(how==="test"){const v=f.R.tot.wil+woundPen(f.R),r=rnd(20);const ok=r!==20&&(r===1||r<=v);showRoll("Воля (Очко судьбы)",v,r);if(!ok){renderFate(`Тест на Волю ${v}: выпало ${r}, провал. Очко не активировано.`);return;} var tmsg=`Тест на Волю ${v}: выпало ${r}, успех. `;}
-  else if(how==="dusk"){const pr=payDusk();if(!pr.ok){renderFate(pr.msg);return;}var kmsg=pr.msg+" ";}
-  else{const k=how;const fc=fateCost(k);let cost=fc.c;let bk="";if(fc.baikal){const b=baikalCut();cost=Math.max(0,cost-b.r);bk=b.txt;}const have=(f.R.extra[k]||0)+(C.adj[k]||0);if(have<cost){renderFate(`Не хватает ${k==="light"?"светлой":"тёмной"} кармы: есть ${have}, нужно ${cost}.`);return;}C.adj[k]=(C.adj[k]||0)-cost;var kmsg=`Потрачено ${cost} ${k==="light"?"светлой":"тёмной"} кармы${bk}${fc.why.length?" ["+fc.why.join(", ")+"]":""}. `;}
-  C.fateUsed=(C.fateUsed||0)+1;const trb=fateAfterSpend();render();renderFate((typeof tmsg!=="undefined"?tmsg:"")+(typeof kmsg!=="undefined"?kmsg:"")+(trb?trb+" ":"")+`Очко судьбы активировано. Теперь бросьте 2d6 на Безудержные Силы${how==="test"?": выберите Силу, к которой взывали":""}.`);
-  $("#fateUf").hidden=false;$("#fateUfRes").innerHTML="";$("#fateUfRoll").disabled=false;$("#fateUfForce").value=how==="test"?UF.force:how;}
+function fateResHtml(ok,st,verdict,line,more){return `<div class="x126r ${ok?"ok":"bad"}" role="status"><div class="x122eh">${st!=null?stamp(st,"fate"):""}<span class="x123v"><b>${verdict}</b>${line?`<small>${line}</small>`:""}</span></div>${more?`<p>${more}</p>`:""}</div>`;}
+function fateShow(sel){requestAnimationFrame(()=>{const el=$(sel);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});});}
+function x126sync(){const s=$("#fateUfForce"),r=$("#fateUfRoll");if(!s||!r)return;document.querySelectorAll("#fateUf [data-x126f]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.x126f===s.value&&r.disabled));b.disabled=r.disabled;});}
+function fateActivate(how){const f=fateInfo();if(f.left<=0)return;let st=null,line="";
+  if(how==="test"){const v=f.R.tot.wil+woundPen(f.R),r=rnd(20);const ok=r!==20&&(r===1||r<=v);showRoll("Воля (Очко судьбы)",v,r);LASTSTAMP="fate";
+    if(!ok){renderFate(fateResHtml(false,r,"Очко не активировано",`Тест на Волю ${v}: выпало ${r} — провал`+(r===20?" (20 — всегда провал)":""),""));fateShow("#fateRes");return;}
+    st=r;line=`Тест на Волю ${v}: выпало ${r} — успех`;}
+  else if(how==="dusk"){const pr=payDusk();if(!pr.ok){renderFate(fateResHtml(false,null,"Очко не активировано","",pr.msg));fateShow("#fateRes");return;}line=pr.msg;}
+  else{const k=how;const fc=fateCost(k);let cost=fc.c;let bk="";if(fc.baikal){const b=baikalCut();cost=Math.max(0,cost-b.r);bk=b.txt;}const have=(f.R.extra[k]||0)+(C.adj[k]||0);const kn=k==="light"?"светлой":"тёмной";
+    if(have<cost){renderFate(fateResHtml(false,null,"Не хватает кармы",`Есть ${have} ${kn}, нужно ${cost}`,""));fateShow("#fateRes");return;}
+    C.adj[k]=(C.adj[k]||0)-cost;LASTSTAMP="fate";st="−"+cost;line=`Потрачено ${cost} ${kn} кармы${bk}${fc.why.length?" ["+fc.why.join(", ")+"]":""}`;}
+  C.fateUsed=(C.fateUsed||0)+1;const trb=fateAfterSpend();render();
+  renderFate(fateResHtml(true,st,"Очко судьбы активировано",line,trb||""));
+  $("#fateUf").hidden=false;$("#fateUfRes").innerHTML="";$("#fateUfRoll").disabled=false;$("#fateUfForce").value=how==="test"?UF.force:how;x126sync();bigIcons();fateShow("#fateRes");}
+/* ux127: подсказка внизу при Безудержных Силах */
+{const ARROW=`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ let btn=null,io=null,tgt=null,mg="",raf=0,last="";
+ const pick=box=>{if(box&&box.id==="mkUf2"){const e=box.querySelector(".x122e");if(!e)return null;const sc=e.closest(".iblk").querySelector(".x122sc[class*=' f-']");const m=sc&&/f-(light|dusk|dark)/.exec(sc.className);return [e.closest(".iblk"),"к описанию",m?m[1]:UF.res.tbl];}
+   const r=UF.res;if(!box||!r||r.kind!=="double"||!box.querySelector(".x122e"))return null;
+   const p=box.querySelector(".x122pick");if(p)return [p,"к выбору худшего"];
+   const a=box.querySelector(".x122e:not(.off) .x122acts");if(a&&a.querySelector("button"))return [a,"к выбору"];
+   const e=box.querySelector(".x122e:not(.off)");return e?[e,"к описанию"]:null;};
+ const hide=()=>{if(btn)btn.hidden=true;if(io)io.disconnect();tgt=null;};
+ const upd=()=>{raf=0;const dlg=$("#fateDlg"),inDlg=dlg&&dlg.open;const fu=$("#fateUfRes"),mu=$("#mkUf")||$("#mkUf2"),fuOk=fu&&fu.innerHTML&&!$("#fateUf").hidden;const box=inDlg?(mu&&(last==="mk"||!fuOk)?mu:fuOk?fu:null):$("#ufBox");
+   const t=pick(box);if(!t){hide();return;}
+   const host=inDlg?dlg:document.body;if(!btn){btn=document.createElement("button");btn.type="button";btn.addEventListener("click",()=>{if(!tgt)return;const rp=$("#rollPanel"),rc=$("#rollClose");if(rp&&!rp.hidden&&rc&&!($("#fateDlg")||{}).open)rc.click();tgt.scrollIntoView({block:"center",behavior:"smooth"});tgt.classList.remove("x127flash");void tgt.offsetWidth;tgt.classList.add("x127flash");const f=tgt.querySelector("button,.pill");if(f)setTimeout(()=>f.focus({preventScroll:true}),400);});}
+   if(btn.parentNode!==host)host.appendChild(btn);
+   const tb=t[2]||UF.res.tbl;btn.className="x127go "+(inDlg?"dlg":"main")+" f-"+tb;
+   const html=`<span><small>${esc(TBLNAME[tb])}</small><b>${t[1][0].toUpperCase()+t[1].slice(1)}</b></span>${ARROW}`;if(btn.innerHTML!==html)btn.innerHTML=html;
+   btn.setAttribute("aria-label",`${TBLNAME[tb]}: перейти ${t[1]}`);
+   let nt=innerHeight;if(!inDlg){nt=Math.min(innerHeight,...[...document.querySelectorAll('nav[aria-label="Разделы"],#rollPanel')].map(x=>x.getBoundingClientRect()).filter(r=>r.height>0&&r.top>0).map(r=>r.top));btn.style.bottom=Math.max(12,innerHeight-nt+12)+"px";}else btn.style.bottom="";
+   const rm=`0px 0px -${Math.round(innerHeight-nt)}px 0px`;
+   if(t[0]!==tgt||rm!==mg){if(io)io.disconnect();tgt=t[0];mg=rm;btn.hidden=true;io=new IntersectionObserver(es=>{btn.hidden=es.some(x=>x.isIntersecting);},{threshold:.25,rootMargin:rm});io.observe(tgt);}};
+ new MutationObserver(ms=>{if(ms.every(m=>btn&&(m.target===btn||btn.contains(m.target))))return;let f=0,k=0;ms.forEach(m=>{const t=m.target;if(!t.closest)return;if(t.closest("#fateUfRes"))f=1;if(t.closest("#mkRes"))k=1;});if(f!==k)last=f?"fate":"mk";if(!raf)raf=requestAnimationFrame(upd);}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener("close",e=>{if(e.target&&e.target.id==="fateDlg"&&!raf)raf=requestAnimationFrame(upd);},true);
+ ["transitionend","resize"].forEach(ev=>addEventListener(ev,()=>{if(btn&&!btn.hidden&&!raf)raf=requestAnimationFrame(upd);},true));}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x126f]");if(!b)return;const r=$("#fateUfRoll");if(!r||r.disabled)return;$("#fateUfForce").value=b.dataset.x126f;r.click();x126sync();fateShow("#fateUfRes");});
+setTimeout(()=>{const r=document.getElementById("fateUfRoll");if(r)new MutationObserver(x126sync).observe(r,{attributes:true,attributeFilter:["disabled"]});},0);
 /* ---------- Академия ---------- */
 function stAcademy(R){
   const A=C.academy||(C.academy={mods:{}}); A.mods=A.mods||{};
@@ -16598,10 +16753,11 @@ function stDice(R){
     <button class="btn primary" id="tRoll">Бросить тест</button>
   </div>
   <div class="card"><h3>Взывание к Силам: Безудержные Силы</h3>
-    <p class="note">Глава 4.1. При каждом Взывании бросается 2d6. Если выпал дубль: 1–1 и 2–2 — таблица Безудержного Света, 3–3 и 4–4 — Сумрака, 5–5 и 6–6 — Тьмы. Если таблица совпадает с Силой, к которой вы взывали, по ней бросают дважды и выбирают худший результат.</p>
-    <div class="inline"><label class="note inline" style="gap:6px">Взывали к <select class="sel" id="ufForce">${[["light","Свету"],["dusk","Сумраку"],["dark","Тьме"]].map(([k,n])=>`<option value="${k}" ${UF.force===k?"selected":""}>${n}</option>`).join("")}</select></label><button class="btn primary" id="ufRoll">Бросить 2d6</button></div>
-    <div class="inline" style="margin-top:8px"><span class="note">Сразу по таблице (d66):</span><button class="btn small" data-uft="light">Свет</button><button class="btn small" data-uft="dusk">Сумрак</button><button class="btn small" data-uft="dark">Тьма</button></div>
-    ${UF.res?`<div style="margin-top:10px" id="ufBox">${ufHtml()}</div>`:""}
+    <p class="note x122lead">Касание Силы — сразу бросок 2d6. На дубле бросается d66 по таблице выпавшей Силы; если это Сила, к которой вы взывали, бросков два и берётся худший.</p>
+    <div class="x122f" id="ufRoll" role="group" aria-label="Взывание: бросить 2d6">${[["light","Свет","1–1, 2–2","Свету"],["dusk","Сумрак","3–3, 4–4","Сумраку"],["dark","Тьма","5–5, 6–6","Тьме"]].map(([k,n,dd,to])=>`<button type="button" class="btn x122t" data-x122f="${k}" aria-pressed="${UF.force===k}" aria-label="Взывать к ${to}: бросить 2d6">${bigIco(k)}<span><b>${n}</b><small>дубли ${dd}</small></span></button>`).join("")}</div>
+    <p class="note x122tl">Сразу по таблице, d66</p>
+    <div class="x38seg x122seg" role="group" aria-label="Бросить d66 по таблице">${[["light","Свет"],["dusk","Сумрак"],["dark","Тьма"]].map(([k,n])=>`<button type="button" class="pill" data-uft="${k}">${n}</button>`).join("")}</div>
+    ${UF.res?`<div class="x122box" id="ufBox">${ufHtml()}</div>`:""}
   </div>
   <div class="card"><h3>Повреждение техники</h3>
     <p class="note">Глава 5.1. Если урон превышает прочность корпуса, бросьте d66 по таблице. За каждое повторное пробитие той же цели к результату добавляется 5.</p>
@@ -16649,7 +16805,7 @@ function ufActions(tbl,lo){
       case "ins": return btn(`Получить ${f[1]} Безумия`,"apply")+(tbl==="dark"&&lo===11?` <span class="note">Затем тест на Волю по таблице из текста: за каждую степень провала ещё d5 Безумия.</span>`:"");
       case "ifkarma":{const has=K[f[1]]>=1;return has?btn(`Получить ${f[3]} ${f[2]==="light"?"светлой":"тёмной"} кармы`,"apply"):`<span class="note">У вас нет ${f[1]==="light"?"светлой":"тёмной"} кармы: эффект вас не касается.</span>`;}
       case "ksplit": return `<div class="inline"><label class="note inline" style="gap:6px">Из 15 кармы в светлую <input class="inp" type="number" min="0" max="15" value="${UF.split??8}" id="ufSplit" style="width:64px"></label><span class="note">остальное в тёмную</span>${btn("Распределить","apply")}</div>`;
-      case "choice":{const v=wil<10?Math.floor(wil/2):(f[2]==="light"?15:8);return `<div class="inline">${btn(f[1],"pick","|a")}<button class="btn small" data-ufx="${key}|pick|b">Получить ${v} ${f[2]==="light"?"светлой":"тёмной"} кармы</button></div>`;}
+      case "choice":{const v=wil<10?Math.floor(wil/2):(f[2]==="light"?15:8);return `<div class="x122two" role="group" aria-label="Выберите одно"><button class="btn small" data-ufx="${key}|pick|a">${f[1]}</button><button class="btn small" data-ufx="${key}|pick|b">Получить ${v} ${f[2]==="light"?"светлой":"тёмной"} кармы</button></div>`;}
       case "willburn":{const mod=-Math.floor(K[f[1]]/5);return btn(`Пройти тест на Волю (${wil}${mod?", модификатор "+mod:""})`,"apply")+` <span class="note">за каждую степень провала сжигается 2 ${f[1]==="light"?"светлой":"тёмной"} кармы</span>`;}
     }}).join(" ");
 }
@@ -16674,15 +16830,22 @@ function ufApply(key,act,arg){
   }
   r.applied[key]=msg; pushLog("Безудержные Силы: "+msg.replace(/<[^>]+>/g,""));
 }
+function ufDie(n){const P={1:[[12,12]],2:[[8,8],[16,16]],3:[[7,7],[12,12],[17,17]],4:[[8,8],[16,8],[8,16],[16,16]],5:[[7,7],[17,7],[12,12],[7,17],[17,17]],6:[[8,7],[16,7],[8,12],[16,12],[8,17],[16,17]]}[n]||[];
+  return `<svg class="x122die" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/>${P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.9" fill="currentColor" stroke="none"/>`).join("")}</svg>`;}
 function ufHtml(){
   const r=UF.res; if(!r) return "";
-  if(r.kind==="none") return `<p><b>2d6: ${r.a} и ${r.b}</b>. Дубля нет: Безудержных Сил нет.</p>`;
-  let h=r.kind==="double"?`<p><b>2d6: дубль ${r.a} и ${r.b}</b>. Таблица: ${TBLNAME[r.tbl]}.${r.twice?" Вы взывали к этой Силе: два броска, выберите худший результат.":""}</p>`:"";
-  r.rolls.forEach((v,i)=>{const e=tblFind(r.tbl,v);const show=r.picked==null||r.picked===i;
-    h+=`<div class="entry" style="${r.picked!=null&&r.picked!==i?"opacity:.45":""}"><h5 style="margin:0">${TBLNAME[r.tbl]}: ${v} <span class="note">(${e?e.lo+"–"+e.hi:""})</span></h5>${e?`<div class="rules">${paras(e.text)}</div>`:""}
-    ${r.picked==null?`<button class="btn small primary" data-ufpick="${i}">Это худший результат: применить</button>`:(r.picked===i&&e?`<div style="margin-top:6px">${ufActions(r.tbl,e.lo)}</div>`:"")}</div>`;});
+  const dice=`<span class="x122sc${r.kind==="double"?" dbl f-"+r.tbl:""}"><small>2d6</small><b aria-label="${r.a} и ${r.b}">${ufDie(r.a)}${ufDie(r.b)}</b></span>`;
+  if(r.kind==="none") return `<div class="x122spec two">${dice}<span class="x122sc ok"><small>Итог</small><b>Дубля нет</b></span></div><p class="note x122note">Безудержные Силы не проявились.</p>`;
+  const many=r.rolls.length>1;
+  let h=`<div class="x122spec${r.kind==="double"?"":" two"}">${r.kind==="double"?dice:""}<span class="x122sc f-${r.tbl}"><small>Таблица</small><b>${esc(TBLNAME[r.tbl].replace(/^Безудерж\S+\s/,""))}</b></span><span class="x122sc"><small>d66</small><b>${r.rolls.join(" / ")}</b></span></div>`;
+  if(r.kind==="double")h+=`<p class="note x122note">Дубль ${r.a} — ${esc(TBLNAME[r.tbl])}.${r.twice?` Вы взывали к этой Силе: ${many?r.rolls.length+" броска":"бросок"}, выберите худший результат.`:""}</p>`;
+  r.rolls.forEach((v,i)=>{const e=tblFind(r.tbl,v),off=r.picked!=null&&r.picked!==i;
+    h+=`<div class="x122e${off?" off":""}"><div class="x122eh"><span class="stamp">${v}</span><span class="note">${e?(e.lo!==e.hi?"строка "+e.lo+"–"+e.hi:"строка "+e.lo):"нет записи"}${off?" · не выбран":""}</span></div>${e?`<div class="rules">${paras(e.text)}</div>`:""}
+    ${r.picked===i&&e?`<div class="x122acts">${ufActions(r.tbl,e.lo)}</div>`:""}</div>`;});
+  if(r.picked==null)h+=`<div class="x122pick"><p class="note x122tl">Какой результат хуже? Его эффект и применится.</p><div class="x38seg" role="group" aria-label="Выбрать худший результат">${r.rolls.map((v,i)=>`<button type="button" class="pill" data-ufpick="${i}">${v}</button>`).join("")}</div></div>`;
   return h;
 }
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x122f]");if(!b)return;const f=b.dataset.x122f;UF.force=f;ufRoll(f);render();});
 function ufRefresh(){render();const fr=$("#fateUfRes");if(fr&&$("#fateDlg").open)fr.innerHTML=ufHtml();const mu=$("#mkUf");if(mu&&$("#fateDlg").open)mu.innerHTML=ufHtml();}
 function tdRoll(){const n=Math.max(0,Number(TD.n)||0),r=d66(),v=r+5*n;const keys=(BOOK.tables.tech||[]).map(e=>e.lo);const k=Math.max(...keys.filter(x=>x<=v),keys[0]);const e=(BOOK.tables.tech||[]).find(x=>x.lo===k);
   TD.html=`<p><b>d66: ${r}</b>${n?` + ${5*n} за повторные пробития = <b>${v}</b>`:""}${k!==v?`. В таблице берётся ближайшее значение не выше: ${k}`:""}</p>${e?`<div class="rules">${paras(e.text)}</div>`:""}`;
@@ -16776,14 +16939,21 @@ function disorderUI(R,tr){
   return `<h3>Психические расстройства</h3>
   ${hints.length?`<div class="warnbox">${hints.map(esc).join("<br>")}</div>`:`<p class="note">Безумие ${ins}. Броски расстройств: слабое при 10+, значительное при 35+, ужасающее при 70+ очков Безумия.</p>`}
   ${L.map(x=>{const d=DIS[x.cat];const active=ins>=d.act;return `<div class="entry"><div class="inline" style="justify-content:space-between"><h5 style="margin:0">${talToggle("ds"+x.id,`${d.n}: ${x.lo}${x.hi!==x.lo?"–"+x.hi:""}`)} <span class="note" style="color:${active?"var(--warn)":"var(--muted)"}">${active?"действует":"не действует (Безумие ниже "+d.act+")"}</span></h5><button class="del noprint delico" data-deldis="${x.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>${talBody("ds"+x.id,`<div class="rules">${paras(x.text)}</div>`)}</div>`;}).join("")}
-  <div class="inline noprint" style="margin-top:6px">${Object.entries(DIS).map(([k,d])=>`<button class="btn small" data-disroll="${k}">Бросить ${d.gen} (d66)</button>`).join("")}</div>
-  ${DISMSG?`<div class="okbox noprint">${DISMSG}</div>`:""}`;
+  <p class="note x124lbl noprint">Бросить расстройство по таблице, d66</p>
+  <div class="x38seg x124seg noprint" role="group" aria-label="Бросить расстройство по таблице">${Object.entries(DIS).map(([k,d])=>`<button type="button" class="pill" data-disroll="${k}" aria-label="Бросить ${d.gen} расстройство">${d.n}</button>`).join("")}</div>
+  ${DISR?disResHtml():DISMSG?`<div class="okbox noprint">${DISMSG}</div>`:""}`;
 }
-let DISMSG="";
+let DISMSG="",DISR=null;
+function disResHtml(){const r=DISR,d=DIS[r.cat];
+  const head=(v,cls,b,sm)=>`<div class="x122eh">${stamp(v,"dis")}<span class="x123v ${cls}"><b>${b}</b><small>${sm}</small></span></div>`;
+  if(r.kind==="ins")return `<div class="x123res x124res noprint">${head(r.v,"bad",`+${r.v} Безумия`,`вместо повторного расстройства, ${esc(d.dup)}`)}</div>`;
+  const row=`строка ${r.lo}${r.hi!==r.lo?"–"+r.hi:""}`;
+  if(r.kind==="dup")return `<div class="x123res x124res noprint">${head(r.v,"",`Уже есть`,`${d.n.toLowerCase()}, ${row}`)}<p class="note x122note">По правилам вместо повторного расстройства вы получаете ${esc(d.dup)} очков Безумия.</p><div class="x123go"><button type="button" class="btn primary" data-disdup="${r.cat}">Бросить ${esc(d.dup)} и добавить к Безумию</button></div></div>`;
+  return `<div class="x123res x124res noprint">${head(r.v,"bad",`${d.n} расстройство`,`${row} · добавлено в список выше`)}</div>`;}
 function disRoll(cat){const v=d66();const e=(BOOK.tables[cat]||[]).find(x=>v>=x.lo&&v<=x.hi);if(!e)return;
   const L=C.disorders||(C.disorders=[]);
-  if(L.some(x=>x.cat===cat&&x.lo===e.lo)){DISMSG=`Выпало ${v}: это расстройство уже есть. По правилам вместо него получите ${DIS[cat].dup} очков Безумия. <button class="btn small" data-disdup="${cat}">Бросить ${DIS[cat].dup} и добавить</button>`;return;}
-  L.push({id:uid(),cat,lo:e.lo,hi:e.hi,text:e.text});OPENT.add("ds"+L[L.length-1].id);DISMSG=`Выпало ${v}: добавлено ${DIS[cat].n.toLowerCase()} расстройство.`;pushLog(`${DIS[cat].n} расстройство: ${v}`);}
+  LASTSTAMP="dis";if(L.some(x=>x.cat===cat&&x.lo===e.lo)){DISR={kind:"dup",cat,v,lo:e.lo,hi:e.hi};DISMSG=`Выпало ${v}: это расстройство уже есть. По правилам вместо него получите ${DIS[cat].dup} очков Безумия. <button class="btn small" data-disdup="${cat}">Бросить ${DIS[cat].dup} и добавить</button>`;return;}
+  L.push({id:uid(),cat,lo:e.lo,hi:e.hi,text:e.text});OPENT.add("ds"+L[L.length-1].id);DISR={kind:"new",cat,v,lo:e.lo,hi:e.hi};DISMSG=`Выпало ${v}: добавлено ${DIS[cat].n.toLowerCase()} расстройство.`;pushLog(`${DIS[cat].n} расстройство: ${v}`);}
 function pushLog(x){rollRec(x);ROLLS.length=Math.min(ROLLS.length,20);}
 function panel(title,big,verdict,cls){
   LASTSTAMP="roll";
@@ -16862,16 +17032,23 @@ function renderInfl(){
   const R=compute(C), v=inflValue(R), bs=inflBonuses(R), honest=C.char.i!=null&&/Честность/i.test(BOOK.chars[C.char.i].name);
   bs.forEach(b=>{if(INFL.checks[b.key]==null)INFL.checks[b.key]=b.def;});
   const sum=bs.filter(b=>INFL.checks[b.key]&&!b.used).reduce((a,b)=>a+b.v,0)+(Number(INFL.mod)||0);
-  $("#inflBody").innerHTML=`<p style="margin:6px 0">Влияние: <b>${v}</b>${sum?`, с бонусами <b>${v+sum}</b>`:""}. Бросок d20: успех, если выпало не больше значения.</p>
-  <label class="note" style="display:flex;flex-direction:column;gap:4px;margin:8px 0">Сложность запроса <select class="sel" id="inflType">${[["normal","Обычный запрос"],["hard","Сложный запрос (2d20)"],["impossible","Невозможный запрос (3d20)"]].map(([k,n])=>`<option value="${k}" ${INFL.type===k?"selected":""}>${n}</option>`).join("")}</select></label>
-  ${bs.length?`<div style="margin:8px 0"><div class="note">Бонусы:</div>${bs.map(b=>`<label class="inline note" style="gap:8px;margin:6px 0;align-items:flex-start;flex-wrap:nowrap;${b.used?"opacity:.5":""}"><input type="checkbox" data-inflchk="${b.key}" ${INFL.checks[b.key]&&!b.used?"checked":""} ${b.used?"disabled":""}> <span>${esc(b.label)}${b.used?" — уже использован":""}</span></label>`).join("")}</div>`:`<p class="note">Бонусов от талантов и одолжений к запросам нет.</p>`}
-  ${(()=>{const rq=meritFlags("requests").filter(x=>!x.m.used);if(!rq.length)return "";const m=rq[0].m;if(m.reqLeft==null)m.reqLeft=rq[0].f[1];return `<label class="inline note" style="gap:8px;margin:8px 0;align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" id="inflExtra" ${INFL.extra?"checked":""}> <span>Дополнительный запрос от «${esc(m.title)}» (осталось ${m.reqLeft}). Обычный запрос по нему проходит автоматически.</span></label>`;})()}
-  <label class="note inline" style="gap:6px;margin:6px 0">Другой модификатор <input class="inp" type="number" id="inflMod" value="${INFL.mod}" style="width:70px"></label>
+  const rule={normal:"Бросок d20: успех, если выпало не больше итога.",hard:"Бросаются 2d20 и складываются; степени считаются как обычно.",impossible:"Бросаются 3d20 и складываются; степени считаются как обычно."}[INFL.type];
+  const L=INFL.last;
+  $("#inflBody").innerHTML=`<div class="x122spec"><span class="x122sc"><small>Влияние</small><b>${v}</b></span><span class="x122sc"><small>Бонусы</small><b>${sum?sgn(sum):"0"}</b></span><span class="x122sc hl"><small>Итог</small><b>${v+sum}</b></span></div>
+  <p class="note x123rule">${rule}</p>
+  <p class="note x123lbl">Сложность запроса</p>
+  <div class="x38seg" role="radiogroup" aria-label="Сложность запроса">${[["normal","Обычный"],["hard","Сложный"],["impossible","Невозможный"]].map(([k,n])=>`<button type="button" class="pill" role="radio" aria-checked="${INFL.type===k}" aria-pressed="${INFL.type===k}" data-x123ty="${k}">${n}</button>`).join("")}</div>
+  ${bs.length?`<p class="note x123lbl">Бонусы</p><div class="x123bon">${bs.map(b=>`<label class="x123row${b.used?" used":""}"><input type="checkbox" data-inflchk="${b.key}" ${INFL.checks[b.key]&&!b.used?"checked":""} ${b.used?"disabled":""}><span>${esc(b.label)}${b.used?" — уже использован":""}</span></label>`).join("")}</div>`:`<p class="note x123rule">Бонусов от талантов и одолжений к запросам нет.</p>`}
+  ${(()=>{const rq=meritFlags("requests").filter(x=>!x.m.used);if(!rq.length)return "";const m=rq[0].m;if(m.reqLeft==null)m.reqLeft=rq[0].f[1];return `<div class="x123bon"><label class="x123row"><input type="checkbox" id="inflExtra" ${INFL.extra?"checked":""}><span>Дополнительный запрос от «${esc(m.title)}» (осталось ${m.reqLeft}). Обычный запрос по нему проходит автоматически.</span></label></div>`;})()}
+  <label class="note x123mod">Другой модификатор <input class="inp" type="number" id="inflMod" value="${INFL.mod}" style="width:70px"></label>
   ${hintBtn("infl",inflSpecial()?"<p>Место рождения Индия: у обычного запроса 19 не автоматический провал, а 20 тратит один запрос вместо двух.</p><p>У сложного и невозможного 19 на кубе не даёт лишних степеней провала, а 20 даёт 3 вместо 7.</p>":"<p>Обычный запрос: 19 — автоматический провал, 20 — провал и тратит два запроса.</p><p>Сложный и невозможный: кубы складываются; на каждом кубе 1 даёт +7 степеней успеха, 2 — +3, 19 — 3 степени провала, 20 — 7.</p>")}
-  <div class="inline"><button class="btn big primary" id="inflRoll">${icon("infl")}<span>Бросить запрос</span></button>${honest&&INFL.revealed&&INFL.last&&!INFL.last.ok&&!INFL.rerolled?`<button class="btn" id="inflReroll">Перебросить (Честность)</button>`:""}</div>
-  ${INFL.last?`<div class="inflres ${INFL.last.ok?"ok":"bad"}">${stamp(INFL.last.r,"infl")}<div>${INFL.last.html}</div></div>`:""}
-  ${honest?`<label class="note inline" style="gap:8px;margin-top:8px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="inflRevealed" ${INFL.revealed?"checked":""}> <span>Характер «Честность» раскрыт Мастером: можно перебросить один проваленный бросок на Влияние перед каждой миссией</span></label>`:""}`;
+  <div class="x123go"><button class="btn big primary" id="inflRoll">${icon("infl")}<span>Бросить запрос</span></button>${honest&&INFL.revealed&&L&&!L.ok&&!INFL.rerolled?`<button class="btn" id="inflReroll">Перебросить (Честность)</button>`:""}</div>
+  ${L?`<div class="x123res" aria-live="polite"><div class="x122eh">${stamp(L.r,"infl").replace('class="stamp','class="stamp'+(L.ok?"":" bad"))}<span class="x123v ${L.ok?"ok":"bad"}"><b>${L.ok?"Успех":"Провал"}</b>${L.deg?`<small>${esc(L.deg)}</small>`:""}</span></div>
+    ${L.v!=null?`<div class="x122spec"><span class="x122sc"><small>Запрос</small><b>${esc(L.typeN)}</b></span><span class="x122sc"><small>Выпало</small><b>${esc(L.rs)}</b></span><span class="x122sc"><small>Влияние</small><b>${L.v}</b></span></div>`:""}
+    ${L.v!=null?(L.note||L.rr?`<p class="note x122note">${esc(L.note||"")}${L.rr?" Переброс по «Честности».":""}</p>`:""):`<p class="note x122note">${L.html}</p>`}</div>`:""}
+  ${honest?`<div class="x123bon" style="margin-top:12px"><label class="x123row"><input type="checkbox" id="inflRevealed" ${INFL.revealed?"checked":""}><span>Характер «Честность» раскрыт Мастером: можно перебросить один проваленный бросок на Влияние перед каждой миссией</span></label></div>`:""}`;
 }
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x123ty]");if(!b)return;INFL.type=b.dataset.x123ty;renderInfl();});
 function inflRoll(){
   const R=compute(C), v0=inflValue(R), bs=inflBonuses(R);
   const rq=INFL.extra?meritFlags("requests").filter(x=>!x.m.used)[0]:null;
@@ -16893,7 +17070,7 @@ function inflRoll(){
   }
   used.filter(b=>b.once).forEach(b=>{const m=C.merits.find(x=>x.id===b.mid);if(m)m.used=true;});
   const typeN={normal:"Обычный",hard:"Сложный",impossible:"Невозможный"}[INFL.type];
-  LASTSTAMP="infl"; INFL.last={ok,r:shown,html:`<b>${typeN} запрос, Влияние ${v}${v!==v0?` (${v0} ${sgn(v-v0)})`:""}: выпало ${rs.join(", ")}</b>. ${ok?"Успех":"Провал"}, ${deg}. ${note}${used.some(b=>b.once)?" Одноразовый бонус израсходован.":""}`};
+  LASTSTAMP="infl"; INFL.last={ok,r:shown,v,typeN,rs:rs.join(", "),deg:deg.replace(/^степеней/,"Степеней"),note:(note+(used.some(b=>b.once)?" Одноразовый бонус израсходован.":"")).trim(),html:`<b>${typeN} запрос, Влияние ${v}${v!==v0?` (${v0} ${sgn(v-v0)})`:""}: выпало ${rs.join(", ")}</b>. ${ok?"Успех":"Провал"}, ${deg}. ${note}${used.some(b=>b.once)?" Одноразовый бонус израсходован.":""}`};
   pushLog(`Запрос на Влияние ${v}: ${rs.join(", ")} — ${ok?"успех":"провал"}, ${deg}`);fateOffer(INFL.type==="normal"?shown:INFL.crit);
   save();
 }
@@ -17125,8 +17302,8 @@ document.addEventListener("click",e=>{
   if(d.aca){const [key,dv]=d.aca.split("|");const A=C.academy;A.mods=A.mods||{};if(key.startsWith("m:")){const k=key.slice(2);A.mods[k]=(Number(A.mods[k])||0)+Number(dv);}else A[key]=(Number(A[key])||0)+Number(dv);render();return;}
   if(d.ck){calcKey(d.ck);render();if($("#mcDlg").open)renderMc();return;}
   if(d.disroll){disRoll(d.disroll);render();return;}
-  if(d.deldis){C.disorders=(C.disorders||[]).filter(x=>x.id!==d.deldis);DISMSG="";render();return;}
-  if(d.disdup){const n={weak:1,sig:2,terr:3}[d.disdup];let r=0;for(let i=0;i<n;i++)r+=rnd(10);C.adj.ins=(C.adj.ins||0)+r;DISMSG=`Добавлено ${r} очков Безумия.`;render();return;}
+  if(d.deldis){C.disorders=(C.disorders||[]).filter(x=>x.id!==d.deldis);DISMSG="";DISR=null;render();return;}
+  if(d.disdup){const n={weak:1,sig:2,terr:3}[d.disdup];let r=0;for(let i=0;i<n;i++)r+=rnd(10);C.adj.ins=(C.adj.ins||0)+r;LASTSTAMP="dis";DISR={kind:"ins",cat:d.disdup,v:r};DISMSG=`Добавлено ${r} очков Безумия.`;render();return;}
   if(d.uft){ufTable(d.uft);ufRefresh();return;}
   if(d.usedtog){const m=C.merits.find(x=>x.id===d.usedtog);if(m)m.used=!m.used;render();return;}
   if(d.delufm){C.ufMods=(C.ufMods||[]).filter(m=>m.id!==d.delufm);render();return;}
@@ -17240,7 +17417,7 @@ document.addEventListener("click",e=>{
     else if(a.startsWith("fear|")){markUse();res=a.slice(5)+".";pushLog("Стойкий разум: "+res);}
     else if(a==="double"){const v=P.dmg;markUse();res=`Урон удвоен: <b>${v*2}</b> (было ${v}).`;pushLog(`Каратель: урон ${v} → ${v*2}`);}
     else if(a==="flip"){const r=P.fr,v=P.fv;markUse();const nr=21-r;const ok=nr===1||(v&&nr<=v);res=`Бросок ${r} перевёрнут в <b>${nr}</b>${v?`: ${ok?`успех, степеней успеха ${Math.max(0,v-nr)}`:`провал, степеней провала ${nr-v}`}`:""}.`;pushLog(`Перевертыш: ${r} → ${nr}`);}
-    else if(a==="uf2"){markUse();const strip=h=>h.replace(/<button[\s\S]*?<\/button>/g,"");ufRoll(force);const h1=strip(ufHtml());ufRoll(force);const h2=strip(ufHtml());res=`<div class="iblk"><div class="iblk-t">Первый бросок</div>${h1}</div><div class="iblk"><div class="iblk-t">Второй бросок</div>${h2}</div><p class="note">Выберите один эффект, второй не применяется.</p>`;}
+    else if(a==="uf2"){markUse();const strip=h=>h.replace(/<button[\s\S]*?<\/button>/g,"");ufRoll(force);const h1=strip(ufHtml());ufRoll(force);const h2=strip(ufHtml());res=`<div id="mkUf2"><div class="iblk"><div class="iblk-t">Первый бросок</div>${h1}</div><div class="iblk"><div class="iblk-t">Второй бросок</div>${h2}</div><p class="note">Выберите один эффект, второй не применяется.</p></div>`;}
     let ufh="";if(a!=="uf2"){ufRoll(force);ufh=`<div class="iblk" style="margin-top:8px"><div class="iblk-t">Безудержные Силы: ${FORCE_NAME[force]}</div><div id="mkUf">${ufHtml()}</div></div>`;}
     if(C.markOn)C.markOnFor=R.mark.name;save();render();renderFate("");out(`<div class="note">${esc(pay.msg)}</div>`+res+(TRIBEMSG?`<div style="margin-top:4px">${TRIBEMSG}</div>`:"")+ufh);TRIBEMSG="";return;}
   if(d.resd){const [k,v]=d.resd.split("|");if(Number(v)<0&&resVal(k)<=0)return;resAdd(k,Number(v));render();return;}
@@ -17312,7 +17489,7 @@ document.addEventListener("click",e=>{
     case "openInfl": INFL.last=null;INFL.rerolled=false;renderInfl();$("#inflDlg").showModal();break;
     case "inflClose": $("#inflDlg").close();break;
     case "inflRoll": inflRoll();renderInfl();render();break;
-    case "inflReroll": INFL.rerolled=true;inflRoll();INFL.last.html+=" <i>(переброс по «Честности»)</i>";renderInfl();render();break;
+    case "inflReroll": INFL.rerolled=true;inflRoll();INFL.last.html+=" <i>(переброс по «Честности»)</i>";INFL.last.rr=true;renderInfl();render();break;
     case "gainGo": gainApply();render();break;
     case "clearHist": askConfirm("Очистить всю историю изменений этого персонажа?",()=>{C.history=[];render();});break;
     case "favRep": {const r=rnd(6);const el=document.getElementById("favRepRes");if(el)el.innerHTML=` выпало <b>${r}</b> (${r%2?"нечет":"чёт"})`;break;}
@@ -17500,6 +17677,9 @@ function sndCfg(){return DB.sounds||(DB.sounds={vol:0.7});}
 function sndPlay(kind){const c=sndCfg();if(!c[kind]||c.mute)return;try{let a=SNDA[kind];if(!a||a.src!==c[kind]){a=SNDA[kind]=new Audio(c[kind]);}a.volume=Math.max(0,Math.min(1,c.vol??0.7));a.currentTime=0;a.play().catch(()=>{});}catch(e){}}
 /* ux117: свои звуки, когда на d20 выпала 1 или 20 — ловим в самом броске, так работает для всех тестов; один звук на нажатие */
 SNDK.nat1="Выпала 1 на d20";SNDK.nat20="Выпала 20 на d20";
+/* ux122: свой звук на дубль в Безудержных Силах (вместо звука броска); один звук на нажатие, даже если сила бросается дважды */
+SNDK.ufDouble="Дубль в Безудержных Силах";
+{let pend=null;const u0=ufRoll;ufRoll=function(){const out=u0.apply(this,arguments);try{const c=sndCfg();if(UF.res&&UF.res.kind==="double"&&c.ufDouble&&!c.mute&&!pend)pend=setTimeout(()=>{pend=null;if(SNDA.dice)SNDA.dice.pause();sndPlay("ufDouble");},250);}catch(e){}return out;};}
 {const rnd0=rnd;let pend=null;rnd=function(n){const v=rnd0(n);if(n===20&&(v===1||v===20)&&!pend){const k=v===1?"nat1":"nat20";const c=sndCfg();if(c[k]&&!c.mute)pend=setTimeout(()=>{pend=null;if(SNDA.dice)SNDA.dice.pause();sndPlay(k);},250);}return v;};}
 const DICE_SEL='[data-roll],[data-rollres],[data-rollini],[data-shoot],[data-dmg],[data-xdmg],[data-tpdice],[data-tpre],[data-atk],#tRoll,[data-ck="="],#ufRoll,[data-uft],#tdRoll,#inflRoll,#inflReroll,#fateTest,#fateUfRoll,#rollPool,#rollHp,#rollFate,[data-table],#rollBirth,[data-sub],[data-rand],[data-dice],#favRollBtn,[data-crit],[data-aristo],[data-disroll],[data-disdup],#rerollFives,#favRep';
 /* щелчок терминала: синтез из шума, как в Oldvibes (без аудиофайла) */
@@ -17520,11 +17700,11 @@ document.addEventListener("click",e=>{const c=sndCfg();if(c.mute)return;const el
   const det=el.tagName==="SUMMARY"?el.parentElement:null;
   const kind=det?(det.open?"close":"open"):(/Close$/.test(el.id)||/^(Закрыть|Отмена|×)$/.test((el.textContent||"").trim())||el.matches("#confirmNo,#delCancel,[data-room=leave]"))?"close":el.matches(OPEN_SEL)?"open":"tap";
   synthClick(kind);},true);
-function renderSoundBtn(){const b=$("#soundBtn");if(!b)return;const c=sndCfg();const any=(c.click||c.dice||c.nat1||c.nat20||c.synth!==false)&&!c.mute;b.setAttribute("aria-pressed",!!any);b.title="Звуки: свои файлы для щелчка, броска кубиков и выпавших 1 и 20";
+function renderSoundBtn(){const b=$("#soundBtn");if(!b)return;const c=sndCfg();const any=(c.click||c.dice||c.nat1||c.nat20||c.ufDouble||c.synth!==false)&&!c.mute;b.setAttribute("aria-pressed",!!any);b.title="Звуки: свои файлы для щелчка, броска кубиков, выпавших 1 и 20 и дубля в Безудержных Силах";
   b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${any?'<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="m16 9.5 5 5m0-5-5 5"/>'}</svg><span class="iblab">Звук</span>`;}
 function renderSoundDlg(msg){const c=sndCfg();
   $("#soundBody").innerHTML=`<label class="note inline" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}> Щелчок терминала при нажатиях (как в Oldvibes): двойной при открытии вкладок и разделов, глухой при закрытии</label>
-  <p class="note">Можно загрузить и свои короткие звуки (mp3, ogg, wav, до 700 КБ каждый): свой щелчок заменит щелчок терминала, звук броска играет на кнопках бросков, звуки на 1 и 20 — когда на d20 выпало 1 или 20 (вместо звука броска).</p>
+  <p class="note">Можно загрузить и свои короткие звуки (mp3, ogg, wav, до 700 КБ каждый): свой щелчок заменит щелчок терминала, звук броска играет на кнопках бросков, звуки на 1 и 20 — когда на d20 выпало 1 или 20, звук на дубль — когда в Безудержных Силах выпал дубль (оба вместо звука броска).</p>
   ${Object.entries(SNDK).map(([k,n])=>`<div class="iblk"><div class="iblk-t">${n}</div><div class="inline">${c[k]?`<span class="note">загружен</span><button class="btn small" data-sndplay="${k}">Прослушать</button><button class="del delico" data-snddel="${k}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`:`<span class="note">нет звука</span>`}<label class="btn small primary">${c[k]?"Заменить":"Загрузить файл"}<input type="file" accept="audio/*" data-sndfile="${k}" hidden></label></div></div>`).join("")}
   <label class="note inline" style="gap:8px;margin:10px 0">Громкость <input type="range" min="0" max="1" step="0.05" value="${c.vol??0.7}" id="sndVol" style="flex:1"></label>
   <label class="note inline" style="gap:8px"><input type="checkbox" id="sndMute" ${c.mute?"checked":""}> Временно выключить звуки</label>
@@ -17571,7 +17751,7 @@ window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("
 renderSoundDlg=function(msg){const c=sndCfg(),nm=c.names||{};
   const del=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
   $("#soundBody").innerHTML=`<label class="note inline" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}> Щелчок терминала при нажатиях (как в Oldvibes): двойной при открытии вкладок и разделов, глухой при закрытии</label>
-  <p class="note">Загружайте сколько угодно своих звуков (mp3, ogg, wav, до 3 МБ каждый) — каждый раз играет случайный из списка. Свой щелчок заменит щелчок терминала. Звук броска играет на любом броске кубиков: тесты, урон, калькулятор, кнопки d10 и d20. Звуки на 1 и 20 — когда на d20 выпало 1 или 20 (вместо звука броска).</p>
+  <p class="note">Загружайте сколько угодно своих звуков (mp3, ogg, wav, до 3 МБ каждый) — каждый раз играет случайный из списка. Свой щелчок заменит щелчок терминала. Звук броска играет на любом броске кубиков: тесты, урон, калькулятор, кнопки d10 и d20. Звуки на 1 и 20 — когда на d20 выпало 1 или 20, звук на дубль — когда в Безудержных Силах выпал дубль (вместо звука броска).</p>
   ${Object.entries(SNDK).map(([k,n])=>{const ids=sndFiles(k);return `<div class="iblk snd119"><div class="iblk-t">${n}${ids.length?` <span class="note">· ${ids.length} ${plRu(ids.length,"звук","звука","звуков")}${ids.length>1?", играет случайный":""}</span>`:""}</div>
     ${ids.length?`<ul class="snd119l">${ids.map((id,i)=>`<li><span class="snd119n">${esc(nm[id]||"звук "+(i+1))}</span><button type="button" class="btn small" data-snd119play="${id}" aria-label="Прослушать ${esc(nm[id]||"звук")}">Прослушать</button><button type="button" class="del delico" data-snd119del="${k}|${id}" title="Удалить" aria-label="Удалить ${esc(nm[id]||"звук")}">${del}</button></li>`).join("")}</ul>`:`<div class="note">нет звуков</div>`}
     <div class="inline" style="margin-top:6px">${ids.length?`<button type="button" class="btn small" data-snd119try="${k}">Случайный</button>`:""}<label class="btn small primary">${ids.length?"Добавить ещё":"Добавить звуки"}<input type="file" accept="audio/*" multiple data-snd119add="${k}" hidden></label></div></div>`;}).join("")}
@@ -18544,13 +18724,22 @@ if(typeof ufRoll==="function"){const uf0=ufRoll;ufRoll=function(){uf0.apply(this
 const FEAR={lvl:"normal",stat:"wil",mod:0};
 X3.fearCard=function(R){const fl=X3.fl(),mk=R.mark?R.mark.name:"";
   const op=SEC["Тест на Страх"]!=null?SEC["Тест на Страх"]:true;
+  const LV=[["normal","Обычный","Обычный тест"],["hard","Парализующий","Сложный тест (2d20)"],["impossible","Инфернальный","Невозможный тест (3d20)"]];
+  const order=LV.map(x=>x[0]);let i=order.indexOf(FEAR.lvl);if(i<0)i=0;const cow=fl==="Трус",ci=Math.min(2,i+(cow?1:0));
+  const sv=R.tot[FEAR.stat],sn=(STATS.find(x=>x[0]===FEAR.stat)||[,""])[1],md=Number(FEAR.mod)||0;
+  const rule=cow&&i===2?"Трус: Инфернальный Страх — автоматический критический провал.":`${LV[ci][2]} по ${sn.toLowerCase()==="воля"?"Воле":"характеристике «"+sn+"»"}${cow?" (Трус: уровень повышен на ступень)":""}.`;
+  const traits=[cow?"<b>Трус:</b> уровень Страха повышается на ступень автоматически.":"",mk==="Стойкий разум"?"<b>Стойкий разум:</b> Безумие от тестов Страха втрое меньше.":""].filter(Boolean);
   return `<div class="card x3fear dcard"><details class="sec" data-sec="Тест на Страх" ${op?"open":""}><summary><h3><svg class="secico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 0 7 3 7 7v8l-2-1.5-2 1.5-1.5-1.5L12 18l-1.5-1.5L9 18l-2-1.5L5 18v-8c0-4 3-7 7-7z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/></svg>Тест на Страх</h3></summary>
-  <p class="note">Обычный Страх проходится обычным тестом, Парализующий — Сложным, Инфернальный — Невозможным.${fl==="Трус"?" <b>Трус:</b> уровень Страха повышается на ступень автоматически.":""}${mk==="Стойкий разум"?" <b>Стойкий разум:</b> Безумие от тестов Страха втрое меньше.":""}</p>
-  <div class="grid2"><label class="note" style="display:flex;flex-direction:column;gap:4px">Уровень Страха <select class="sel" id="fearLvl">${[["normal","Обычный"],["hard","Парализующий"],["impossible","Инфернальный"]].map(([k,n])=>`<option value="${k}" ${FEAR.lvl===k?"selected":""}>${n}</option>`).join("")}</select></label>
-  <label class="note" style="display:flex;flex-direction:column;gap:4px">Характеристика <select class="sel" id="fearStat">${STATS.map(([k,n])=>`<option value="${k}" ${FEAR.stat===k?"selected":""}>${n} (${R.tot[k]})</option>`).join("")}</select></label>
-  <label class="note" style="display:flex;flex-direction:column;gap:4px">Модификатор <input class="inp" type="number" id="fearMod" value="${FEAR.mod}"></label></div>
-  <button class="btn primary" id="fearRoll" style="margin-top:8px">Бросить тест на Страх</button></details></div>`;};
-document.addEventListener("change",e=>{const t=e.target;if(t.id==="fearLvl")FEAR.lvl=t.value;if(t.id==="fearStat")FEAR.stat=t.value;if(t.id==="fearMod")FEAR.mod=Number(t.value)||0;});
+  <div class="x122spec"><span class="x122sc"><small>${X3.esc(sn)}</small><b>${sv}</b></span><span class="x122sc"><small>Модификатор</small><b>${md?sgn(md):"0"}</b></span><span class="x122sc hl"><small>Тест</small><b>${X3.esc(LV[ci][2].split(" ")[0])}</b></span></div>
+  <p class="note x123rule">${X3.esc(rule)}</p>
+  <p class="note x123lbl">Уровень Страха</p>
+  <div class="x38seg" role="radiogroup" aria-label="Уровень Страха">${LV.map(([k,n])=>`<button type="button" class="pill" role="radio" aria-checked="${FEAR.lvl===k}" aria-pressed="${FEAR.lvl===k}" data-x125lv="${k}">${n}</button>`).join("")}</div>
+  ${traits.length?`<p class="note x125trait">${traits.join(" ")}</p>`:""}
+  <label class="note x125stat">Характеристика <select class="sel" id="fearStat">${STATS.map(([k,n])=>`<option value="${k}" ${FEAR.stat===k?"selected":""}>${n} (${R.tot[k]})</option>`).join("")}</select></label>
+  <label class="note x123mod">Модификатор <input class="inp" type="number" id="fearMod" value="${FEAR.mod}"></label>
+  <div class="x123go"><button class="btn big primary" id="fearRoll">Бросить тест на Страх</button></div></details></div>`;};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x125lv]");if(!b)return;FEAR.lvl=b.dataset.x125lv;render();});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="fearStat"){FEAR.stat=t.value;render();}if(t.id==="fearMod"){FEAR.mod=Number(t.value)||0;render();}});
 document.addEventListener("click",e=>{if(!e.target.closest("#fearRoll"))return;const order=["normal","hard","impossible"];let i=order.indexOf(FEAR.lvl);const cow=X3.fl()==="Трус";
   if(cow&&i===2){panel("Тест на Инфернальный Страх (Трус)","20","Автоматический критический провал","bad");pushLog("Страх: Инфернальный, Трус — автоматический критический провал");return;}
   if(cow)i++;const saved={...TEST};Object.assign(TEST,{stat:FEAR.stat,type:order[i],mod:FEAR.mod});
@@ -24273,7 +24462,7 @@ X3.hod111=function(){if(STEP!==10)return;const c=document.querySelector("#main .
   const ini=c.querySelector(".cbhead > .cbini"),nt=ini&&ini.querySelector(":scope > .note");if(nt&&!ini.title.includes("d20"))ini.title=nt.textContent.replace(/^—\s*/,"");
   const cls=document.querySelector("#main > .x3cls");const a=c.querySelector(".cbactrow");if(cls&&a&&CB().round>0){cls.classList.add("x111in");a.after(cls);}};
 /* 4 */
-X3.dis111=function(){const b=document.querySelector('#main [data-disroll="weak"]');if(!b)return;const row=b.parentElement;if(row.classList.contains("x111dis")||row.closest("#missionDlg"))return;
+X3.dis111=function(){const b=document.querySelector('#main [data-disroll="weak"]');if(!b)return;const row=b.parentElement;if(row.classList.contains("x111dis")||row.classList.contains("x124seg")||row.closest("#missionDlg"))return;
   const lab={weak:"Слабое",sig:"Значительное",terr:"Ужасающее"};const bs=[...row.querySelectorAll("[data-disroll]")];if(bs.length!==3)return;
   row.classList.add("x111dis");bs.forEach(x=>{const k=x.dataset.disroll;x.setAttribute("aria-label",`Бросить ${x.textContent.replace(/^Бросить\s*/,"").replace(/\u00ad/g,"")}`);x.textContent=lab[k];});
   row.insertAdjacentHTML("afterbegin",`<span class="note">Бросок d66:</span>`);};

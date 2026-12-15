@@ -2976,6 +2976,18 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 #soundBody .snd119l li{display:flex;align-items:center;gap:8px;padding:6px 8px}
 #soundBody .snd119l li + li{border-top:1px solid var(--line)}
 #soundBody .snd119n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+
+/* ux120: штамп урона в ячейке характеристик; кнопки предметов сеткой */
+#main .geartbl tr.x118c .x118sc.x120c{padding:5px 6px}
+#main .geartbl tr.x118c .x118sc .x120roll{margin:2px 0 0;align-self:flex-start;max-width:100%;font-family:var(--narrow);font-size:17px;line-height:1.15;padding:3px 8px;min-height:32px;overflow-wrap:anywhere;text-align:left}
+#main .geartbl tr.x118c .x120acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 0;max-width:560px}
+#main .geartbl tr.x118c .x120acts > .btn{min-height:44px;margin:0!important;width:100%;justify-content:center;white-space:normal}
+#main .geartbl tr.x118c .x120acts > .x35tag{align-self:center;justify-self:start}
+#main .geartbl tr.x118c .x120acts > [data-plant]{grid-column:1 / -1}
+#main .geartbl tr.x118c > td:first-child > .x118line{color:var(--muted);font-size:14px;line-height:1.4;margin:0 0 4px!important}
+#main .geartbl tr.x118c > td:first-child > .x118line.x120body{color:inherit;font-size:14.5px;margin:6px 0 4px!important}
+#main .geartbl tr.x118c .x120dose{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0!important;max-width:560px}
+#main .geartbl tr.x118c .x120dose .pill{min-height:44px;margin:0;justify-content:center;text-align:center;border-radius:6px;white-space:normal;line-height:1.2}
 </style>
 </head>
 <body>
@@ -17550,6 +17562,12 @@ window.addEventListener("click",()=>{SND119.tok++;SND119.tokAt=Date.now();},true
   for(const id of all){const b=await snd119tx("readonly",st=>st.get(id));if(b)SND119.url[id]=URL.createObjectURL(b);}
   Object.keys(c.files||{}).forEach(k=>{c.files[k]=c.files[k].filter(id=>SND119.url[id]);});
   snd119sync();if(moved)save();renderSoundBtn();}catch(e){console.error(e);}})();
+/* ux121: остановить звук, который сейчас играет — повторным нажатием «Прослушать»/«Случайный» или кнопкой «Звук» в шапке */
+function sndBusy(a){return !!(a&&!a.paused&&!a.ended);}
+function sndStop(){let was=false;[...Object.values(SNDA),SND119.pv].forEach(a=>{if(sndBusy(a)){a.pause();a.currentTime=0;was=true;}});return was;}
+function snd121mark(){document.querySelectorAll("#soundBody [data-snd119play]").forEach(b=>{const on=SND119.pvId===b.dataset.snd119play&&sndBusy(SND119.pv);b.textContent=on?"Стоп":"Прослушать";b.setAttribute("aria-pressed",on);});
+  document.querySelectorAll("#soundBody [data-snd119try]").forEach(b=>{const a=SNDA[b.dataset.snd119try],on=sndBusy(a);b.textContent=on?"Стоп":"Случайный";b.setAttribute("aria-pressed",on);});}
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#soundBtn");if(!b)return;if(sndStop()){e.stopImmediatePropagation();e.preventDefault();toast("Звук остановлен");}},true);
 renderSoundDlg=function(msg){const c=sndCfg(),nm=c.names||{};
   const del=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
   $("#soundBody").innerHTML=`<label class="note inline" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}> Щелчок терминала при нажатиях (как в Oldvibes): двойной при открытии вкладок и разделов, глухой при закрытии</label>
@@ -17568,8 +17586,8 @@ document.addEventListener("change",async e=>{const t=e.target;if(!t.dataset||!t.
   renderSoundDlg([ok?`Добавлено: ${ok}.`:"",big.length?`Больше 3 МБ, не добавлены: ${esc(big.join(", "))}.`:"",bad.length?`Не сохранились (нет места в памяти устройства): ${esc(bad.join(", "))}.`:""].filter(Boolean).join(" "));
   if(ok)sndPlay(k);});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-snd119play],[data-snd119del],[data-snd119try]");if(!b)return;const c=sndCfg(),m=c.mute;
-  if(b.dataset.snd119play){const id=b.dataset.snd119play;if(SND119.url[id]){try{const a=new Audio(SND119.url[id]);a.volume=Math.max(0,Math.min(1,c.vol??0.7));a.play().catch(()=>{});}catch(_){}}}
-  if(b.dataset.snd119try){c.mute=false;sndPlay(b.dataset.snd119try);c.mute=m;}
+  if(b.dataset.snd119play){const id=b.dataset.snd119play,was=SND119.pv&&SND119.pvId===id&&sndBusy(SND119.pv);sndStop();if(!was&&SND119.url[id]){try{const a=new Audio(SND119.url[id]);a.volume=Math.max(0,Math.min(1,c.vol??0.7));SND119.pv=a;SND119.pvId=id;a.addEventListener("ended",snd121mark);a.play().catch(()=>{});}catch(_){}}snd121mark();}
+  if(b.dataset.snd119try){if(sndStop()){snd121mark();return;}c.mute=false;sndPlay(b.dataset.snd119try);c.mute=m;const a=SNDA[b.dataset.snd119try];if(a)a.addEventListener("ended",snd121mark);snd121mark();}
   if(b.dataset.snd119del){const [k,id]=b.dataset.snd119del.split("|");const L=sndFiles(k),i=L.indexOf(id);if(i>=0)L.splice(i,1);if(c.names)delete c.names[id];if(SND119.url[id]){URL.revokeObjectURL(SND119.url[id]);delete SND119.url[id];}
     snd119tx("readwrite",st=>st.delete(id)).catch(()=>{});snd119sync();save();renderSoundDlg("Звук удалён.");renderSoundBtn();}});
 renderSoundBtn();
@@ -21099,6 +21117,45 @@ X3.gcard118=function(){const rows=document.querySelectorAll("#main .geartbl tr.g
         const ul=document.createElement("ul");ul.className="x118ml";ul.innerHTML=ms.map(m=>{const f=fx(m),own=ov[m.i]&&Object.keys(ov[m.i]).length;return `<li class="x118mi"><div class="x118mt"><span class="x118mnm"><b>${esc(m.name)}</b>${own?`<span class="gown">свои значения</span>`:""}</span>${f.length?`<span class="x118mf">${f.map(x=>`<span>${esc(x)}</span>`).join("")}</span>`:""}${m.note?`<span class="x118mn">${esc(m.note)}</span>`:""}</div><button type="button" class="btn small x118off noprint" data-modoff="${g.id}|${m.i}" aria-label="Снять ${esc(m.name)}">Снять</button></li>`;}).join("");w.appendChild(ul);const nt=ms.filter(m=>m.note).map(m=>m.note).join("; ");if(nt)td.querySelectorAll(".x118d > div.note").forEach(n=>{if(n.textContent.trim()===nt)n.remove();});}else w.appendChild(mods);}if(mb){mb.textContent=mods?"Изменить":"Добавить";mb.setAttribute("aria-label","Улучшения: "+mb.textContent.toLowerCase());w.appendChild(mb);}td.appendChild(w);}
     if(q){q.classList.add("x118foot");td.querySelectorAll("label:has(> [data-gearon])").forEach(l=>{const t=l.textContent.trim();if(/взято с собой/.test(t)){l.title=t;l.lastChild.textContent=" С собой в бой";}l.classList.add("x118on");q.prepend(l);});}});};
 (function(){const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{X3.gcard118();}catch(e){console.error(e);}};})();
+/* ux120: урон в строке характеристик — сам штамп броска (как кнопка урона), без второй копии;
+   взрывчатка и прочие предметы — та же строка характеристик и кнопки сеткой */
+X3.gcard120=function(){document.querySelectorAll("#main .geartbl tr.x118c:not([data-x120])").forEach(tr=>{tr.dataset.x120="1";
+  const g=(C.gear||[]).find(z=>z.id===tr.dataset.gid),td=tr.querySelector(":scope > td:first-child");if(!g||!td)return;
+  const cell=(k,v)=>`<span class="x118sc"><small>${X3.esc(k)}</small><b>${X3.esc(String(v))}</b></span>`;
+  const putStamp=(sc,b)=>{if(!sc||!b)return;const old=sc.querySelector("b");b.classList.add("x120roll");b.setAttribute("aria-label",`Бросить урон ${b.textContent.trim()}`);if(old)old.replaceWith(b);else sc.appendChild(b);sc.classList.add("x120c");};
+  let spec=td.querySelector(":scope > .x118spec");
+  /* оружие: ячейка «Урон» = штамп data-dmg */
+  if(spec){const sc=[...spec.querySelectorAll(".x118sc")].find(x=>/^Урон/.test(x.querySelector("small").textContent));
+    if(sc){let b=td.querySelector(".dmgbtn[data-dmg]");if(!b){b=document.createElement("button");b.type="button";b.className="dmgbtn";b.dataset.dmg=g.id;b.title="Бросить урон";b.textContent=sc.querySelector("b").textContent;}
+      putStamp(sc,b);}}
+  /* взрывчатка: «Урон [штамп], пробитие N, радиус M» → строка характеристик */
+  const xs=[...td.querySelectorAll(":scope > div > .dmgbtn[data-xdmg]")];
+  if(!spec&&xs.length){const desc=td.querySelector(":scope > div.note[style*='pre-wrap']"),dt=desc?desc.textContent:"";
+    const act=(dt.match(/(\d+)\s+действи/i)||[])[1];const box=document.createElement("div");box.className="x118spec";
+    let h=act?cell("Действия",act):"";const rows=xs.map(b=>b.parentElement);
+    xs.forEach((b,i)=>{h+=`<span class="x118sc" data-x120u="${i}"><small>Урон${xs.length>1?" "+(i+1):""}</small></span>`;});
+    const t=rows[0].textContent;const pen=(t.match(/пробити[ея]\s*(\d+)/i)||[])[1],rad=(t.match(/радиус\s*([\d.,]+\s*м)/i)||[])[1];
+    if(pen!=null&&xs.length<3)h+=cell("Пробитие",pen);if(rad&&xs.length<3)h+=cell("Радиус",rad);
+    box.innerHTML=h;(td.querySelector(":scope > .gname")||td.firstChild).after(box);
+    xs.forEach((b,i)=>putStamp(box.querySelector(`[data-x120u="${i}"]`),b));
+    rows.forEach(r=>{if(!r.querySelector("button"))r.remove();});
+    if(desc){const dup=/\d+\s+действи\S*(\s+на\s+\S+)?|\d*d\d+(\s*[+−-]\s*\d+)?\s+урона|\d+\s+пробити\S*|радиус\S*\s+(взрыва\s+)?[\d.,]+\s*(метр\S*|м\b)/gi;
+      const keep=dt.split(/(?<=\.)\s+/).filter(x=>x.replace(dup,"").replace(/[\s.,;:()]+/g,"")!=="");if(keep.length)desc.textContent=keep.join(" ");else desc.remove();}
+    spec=box;}
+  /* кнопки предмета (бросить, использовать, установить) — одной сеткой, как у оружия */
+  if(!td.querySelector(".ammo")){const bs=[...td.querySelectorAll("[data-throw],[data-xuse],[data-plant],[data-shoot],[data-burst]")].filter(b=>!b.closest(".x118spec,.x118mods"));
+    if(bs.length){const panel=document.createElement("div");panel.className="x118acts x120acts";const first=bs[0].parentElement;
+      const anchor=td.querySelector(":scope > .x118mods");anchor?anchor.before(panel):td.appendChild(panel);
+      bs.forEach(b=>{const par=b.parentElement;panel.appendChild(b);const x=par.querySelector(`[data-x35]`);if(x&&par!==panel)[...par.querySelectorAll(".x35tag,[data-x35]")].forEach(z=>panel.appendChild(z));if(par!==td&&!par.querySelector("button,input,select")&&!par.textContent.trim())par.remove();});
+      td.querySelectorAll(".x118acts:not(.x120acts)").forEach(o=>{if(!o.querySelector("button"))o.remove();});}}
+  /* взрывчатка без урона (светошумовые и т.п.): действия и радиус из описания */
+  if(!spec&&td.querySelector("[data-throw],[data-xuse]")){const d=td.querySelector(":scope > div.note[style*='pre-wrap']"),t=d?d.textContent:"";
+    const act=(t.match(/^\s*(\d+)\s+действи/i)||[])[1],rad=(t.match(/радиус\S*\s+(?:взрыва\s+)?(\d+)\s*(?:метр|м\b)/i)||t.match(/\((\d+)\s*метр/i)||[])[1];
+    if(act||rad){const box=document.createElement("div");box.className="x118spec";box.innerHTML=(act?cell("Действия",act):"")+(rad?cell("Радиус",rad+" м"):"");(td.querySelector(":scope > .gname")||td.firstChild).after(box);spec=box;
+      if(d&&act)d.textContent=t.replace(/^\s*\d+\s+действи\S*,?\s*/i,"").replace(/^./,c=>c.toUpperCase());}}
+  td.querySelectorAll(":scope > div.note[style*='pre-wrap']").forEach(d=>{d.classList.add("x118line",spec?"x120sub":"x120body");if(d.textContent.includes("\\"))d.textContent=d.textContent.replace(/\s*\\\s*/g,"\n");});
+  td.querySelectorAll(":scope > .pillset:has([data-dose])").forEach(d=>d.classList.add("x120dose"));});};
+(function(){const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{X3.gcard120();}catch(e){console.error(e);}};})();
 (function(){const c0=X3.talCard;X3.talCard=function(){let h=c0.apply(this,arguments);try{const c=CB(),fight=c.round>0,x=fight?(c.x3||{}):{};
   const html=`<div class="x3tsec"><h4 class="x3sub">Состояние</h4><label class="x3cfsw"><input type="checkbox" data-x35="blind" ${x.blind35?"checked":""} ${fight?"":"disabled"}> Ослеплён: атаки — невозможный тест</label></div>`;
   if(!h)return fight?`<div class="card x3tal noprint" id="x3tal"><h3 style="margin-top:0">Таланты и снаряжение в бою</h3>${html}</div>`:h;return h.replace(/<\/div>$/,html+"</div>");}catch(e){console.error(e);}return h;};})();

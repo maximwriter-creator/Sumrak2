@@ -371,6 +371,11 @@ body.mis [data-delgear],body.mis #addArs,body.mis #addGear,body.mis .upbtn,body.
 .gedmore{margin-top:8px}
 .gedmore > summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent);font-weight:600}
 .gedmore[open] > summary{margin-bottom:4px}
+.gmod{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:var(--cbR,6px);background:var(--panel)}
+.gmodh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.gmodn{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-family:var(--narrow);font-size:14px;color:var(--muted)}
+.gmodn .inp{color:var(--ink)}
+.gmod + .btn{margin-top:8px}
 .gedfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .gown{font-family:var(--narrow);font-size:12.5px;padding:1px 6px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);white-space:nowrap}
 .cfields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
@@ -15538,7 +15543,7 @@ function stSheet(R){
   ${disorderUI(R,tr)}
   <h3>Снаряжение</h3>
   ${c.gear.filter(g=>!isResItem(g)).length>1?`<div class="noprint" style="margin:-4px 0 4px"><button class="jump ph" data-gall="1">${c.gear.filter(g=>!isResItem(g)).every(g=>GOPEN.has(g.id))?"свернуть всё":"развернуть всё"}</button></div>`:""}
-  ${gearGroups(c.gear.filter(g=>!isResItem(g)),g=>`<tr data-ik="g:${g.id}" data-gid="${g.id}" class="${GOPEN.has(g.id)||EDITG.has(g.id)?"gopen":"gshut"}"><td><span class="gdrag noprint" data-gdrag="${g.id}" tabindex="0" role="button" aria-label="Перетащить «${esc(g.name||"предмет")}»: потяните или нажимайте стрелки вверх и вниз" title="Перетащить"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>${gEditBtn(g)}${g.opts?`${gName(g)}${g.picked?"":`<div class="note noprint">Выбор не сделан: по умолчанию первый вариант. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`}`:(g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<input class="inp" style="width:calc(100% - 78px);font-weight:700" data-gear="${g.id}|name" value="${esc(g.name)}" placeholder="Название предмета">`:`${gName(g)}`):`${gName(g)}`)}${(()=>{const r=gearRef(g);if(r==null)return customUI(g,R)+plantUI(g);const p=profile(g,R);if(EDITG.has(g.id))return bookEditor(g,r,p);const ms=(g.mods||[]).map(i=>MODBYI[i]).filter(Boolean);const can=modsFor_item(g).length;
+  ${gearGroups(c.gear.filter(g=>!isResItem(g)),g=>`<tr data-ik="g:${g.id}" data-gid="${g.id}" class="${GOPEN.has(g.id)||EDITG.has(g.id)?"gopen":"gshut"}"><td><span class="gdrag noprint" data-gdrag="${g.id}" tabindex="0" role="button" aria-label="Перетащить «${esc(g.name||"предмет")}»: потяните или нажимайте стрелки вверх и вниз" title="Перетащить"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>${gEditBtn(g)}${g.opts?`${gName(g)}${g.picked?"":`<div class="note noprint">Выбор не сделан: по умолчанию первый вариант. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`}`:(g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<input class="inp" style="width:calc(100% - 78px);font-weight:700" data-gear="${g.id}|name" value="${esc(g.name)}" placeholder="Название предмета">`:`${gName(g)}`):`${gName(g)}`)}${(()=>{const r=gearRef(g);if(r==null)return customUI(g,R)+plantUI(g);const p=profile(g,R);if(EDITG.has(g.id))return bookEditor(g,r,p);const ms=gMods(g);const can=modsFor_item(g).length;
    let h=p?`<div style="margin-top:4px;font-size:14.5px">${p.own?`<span class="gown">свои значения</span> `:""}${esc(p.line)}${p.kind==="ranged"||p.kind==="melee"?`. <b>${skLbl(p)} ${p.total}</b>${p.hit?` <span class="note">(${sgn(p.hit)} от улучшений)</span>`:""}${ammoUI(g,p)}`:""}${p.melee?`. Удар в ближнем бою +${p.melee} урона`:""}${p.notes.length?`<div class="note">${esc(p.notes.join("; "))}</div>`:""}</div>`:`<div class="note" style="margin-top:4px;white-space:pre-wrap">${esc(g.desc??ARS[r].text)}</div>`;
    if(!p) h+=explUI(g,r)+plantUI(g);
    if(ms.length) h+=`<div class="pillset" style="margin-top:4px">${ms.map(m=>`<span class="pill" style="cursor:default">${esc(m.name)}<button class="del noprint" data-modoff="${g.id}|${m.i}" aria-label="Снять ${esc(m.name)}" style="margin-left:4px">×</button></span>`).join("")}</div>`;
@@ -15549,7 +15554,7 @@ function stSheet(R){
    const wpn=p&&(p.kind==="ranged"||p.kind==="melee");
    if(EDITG.has(g.id)) h+=`<label class="note noprint" style="display:flex;flex-direction:column;gap:3px;margin-top:8px">Описание<textarea class="inp" style="min-height:90px" data-gear="${g.id}|desc" placeholder="Описание предмета">${esc(g.desc??ARS[r].text)}</textarea></label>${wpn?burstFields(g,p):""}${p&&(p.kind==="armor"||p.kind==="shield"||p.kind==="shieldplain")?armPropsUI(g):""}${grpSelect(g)}${plantSelect(g)}<div class="inline noprint" style="gap:8px;margin-top:6px"><button class="btn small primary" data-geardone="${g.id}">Готово</button>${g.desc!=null?`<button class="jump ph" data-geardesc0="${g.id}">вернуть текст книги</button>`:""}</div>`;
    else h+=`${p&&g.desc!=null&&g.desc!==ARS[r].text?`<div class="note" style="margin-top:4px;white-space:pre-wrap">${esc(g.desc)}</div>`:""}`;
-   return h;})()}${(()=>{const fe=favorEffects(g.id);return fe.length?`<div class="note" style="margin-top:3px">Улучшено одолжением: ${fe.map(x=>esc(x.eff.note||x.label)+(x.eff.freemod?" (установите через «Улучшения», бесплатно)":"")).join("; ")}</div>`:"";})()}${g.src==="academy"?`<div class="note" style="margin-top:2px">из Академии</div>`:""}${g.src==="step"?`<div class="note" style="margin-top:2px">от ${/\|birth\|/.test("|"+g.stepKey+"|")||/^(step|pick)\|birth/.test(g.stepKey)?"места рождения":/^(step|pick)\|parents/.test(g.stepKey)?"родителей":/^(step|pick)\|char/.test(g.stepKey)?"характера":"создания персонажа"}</div>`:""}${g.src==="favor"?(()=>{const m=C.merits.find(x=>x.id===g.mid);return m?`<div class="note" style="margin-top:2px">от одолжения «${esc(m.title)}»</div>`:"";})():""}${g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<div class="ged noprint">${customFields(g)}<h5 class="gedh">Описание и раздел</h5><textarea class="inp" style="min-height:70px;width:100%" data-gear="${g.id}|note" placeholder="Откуда предмет, как работает" aria-label="Описание">${esc(g.note||"")}</textarea>${grpSelect(g)}${plantSelect(g)}<div class="gedfoot"><button type="button" class="btn primary" data-geardone="${g.id}">Готово</button></div></div>`:(g.note?`<div class="note" style="margin-top:4px;white-space:pre-wrap;font-size:14.5px">${esc(g.note)}</div>`:"")):""}${g.todo?(g.kit?`<div class="note noprint">Выбор не сделан. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`:`<div class="note">Уточните выбор <button class="btn small noprint" data-arsrep="${g.id}">Выбрать из арсенала</button></div>`):""}</td><td><input class="inp" type="number" min="0" style="width:64px" data-gear="${g.id}|qty" value="${g.qty}"><button class="btn small misonly" data-use="${g.id}" ${g.qty>0?"":"disabled"} title="Израсходовать одну единицу">−1</button></td><td class="noprint"><button class="del delico" data-delgear="${g.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></td></tr>`)}
+   return h;})()}${(()=>{const fe=favorEffects(g.id);return fe.length?`<div class="note" style="margin-top:3px">Улучшено одолжением: ${fe.map(x=>esc(x.eff.note||x.label)+(x.eff.freemod?" (установите через «Улучшения», бесплатно)":"")).join("; ")}</div>`:"";})()}${g.src==="academy"?`<div class="note" style="margin-top:2px">из Академии</div>`:""}${g.src==="step"?`<div class="note" style="margin-top:2px">от ${/\|birth\|/.test("|"+g.stepKey+"|")||/^(step|pick)\|birth/.test(g.stepKey)?"места рождения":/^(step|pick)\|parents/.test(g.stepKey)?"родителей":/^(step|pick)\|char/.test(g.stepKey)?"характера":"создания персонажа"}</div>`:""}${g.src==="favor"?(()=>{const m=C.merits.find(x=>x.id===g.mid);return m?`<div class="note" style="margin-top:2px">от одолжения «${esc(m.title)}»</div>`:"";})():""}${g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<div class="ged noprint">${customFields(g)}${g.ctype&&g.ctype!=="item"?modEdit(g):""}<h5 class="gedh">Описание и раздел</h5><textarea class="inp" style="min-height:70px;width:100%" data-gear="${g.id}|note" placeholder="Откуда предмет, как работает" aria-label="Описание">${esc(g.note||"")}</textarea>${grpSelect(g)}${plantSelect(g)}<div class="gedfoot"><button type="button" class="btn primary" data-geardone="${g.id}">Готово</button></div></div>`:(g.note?`<div class="note" style="margin-top:4px;white-space:pre-wrap;font-size:14.5px">${esc(g.note)}</div>`:"")):""}${g.todo?(g.kit?`<div class="note noprint">Выбор не сделан. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`:`<div class="note">Уточните выбор <button class="btn small noprint" data-arsrep="${g.id}">Выбрать из арсенала</button></div>`):""}</td><td><input class="inp" type="number" min="0" style="width:64px" data-gear="${g.id}|qty" value="${g.qty}"><button class="btn small misonly" data-use="${g.id}" ${g.qty>0?"":"disabled"} title="Израсходовать одну единицу">−1</button></td><td class="noprint"><button class="del delico" data-delgear="${g.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></td></tr>`)}
   <div class="inline noprint" style="margin-top:8px"><button class="btn small" id="addArs">Добавить из арсенала</button><button class="btn small" id="addGear">Добавить свой предмет</button></div>
   <h3>Детали и особенности</h3><p class="note noprint">Нажмите на раздел, чтобы раскрыть полный текст из книги. При печати все разделы раскрываются.</p>
   ${cl?sectionH("Класс: "+esc(cl.variant)+" ("+esc(cl.group)+")",classBlocks(cl),"cls"):""}
@@ -15748,7 +15753,7 @@ const hasOv=v=>v!=null&&v!=="";
 function burstFields(g,p){const rg=p.kind==="ranged",def=rg?(p.bookBurst||""):(p.bookWhirl||"");
   return `<div class="cfields noprint" style="margin-top:6px"><label>${rg?"Длина очереди":"Вихрь ударов"}<input class="inp" type="number" min="0" data-gear="${g.id}|blen" value="${esc(String(g.blen??""))}" placeholder="${def?"по книге "+def:"нет"}"></label><label>${rg?"Степень очереди":"Степень вихря"}<input class="inp" type="number" min="1" data-gear="${g.id}|bstep" value="${esc(String(g.bstep??""))}" placeholder="${BSTEP_DEF}"></label></div><div class="note noprint">Каждое следующее попадание требует ещё «степень» очков успеха: при ${rg?"ДБ":"ББ"} 20, броске 13 и степени 4 — 13 ✓, 17 ✓, 21 ✗.</div>`;}
 function customProfile(g,R){
-  const t=g.ctype, mods=(g.mods||[]).map(i=>MODBYI[i]).filter(Boolean), notes=mods.filter(m=>m.note).map(m=>m.note);
+  const t=g.ctype, mods=gMods(g), notes=mods.filter(m=>m.note).map(m=>m.note);
   if(t==="ranged"||t==="melee"){
     const d=parseDmg(g.cdmg),skill=g.cskill||(t==="ranged"?"rng":"mel"),mag=t==="ranged"&&Number(g.cmag)>0?Number(g.cmag):null;
     let dmg=0,pen=0,hit=Number(g.chit)||0,melee=0,whirl=0,crit=String(g.ccrit||"").trim().replace("/","-")||null;
@@ -15783,7 +15788,7 @@ const FXKEYS=()=>[...SKEYS.map(k=>[k,LABEL[k]]),["hp","Очки здоровья
 function skLbl(p){return !p||!p.skill?"—":p.skill==="rng"?"ДБ":p.skill==="mel"?"ББ":(LABEL[p.skill]||p.skill);}
 const fxLabel=k=>(FXKEYS().find(x=>x[0]===k)||[k,k])[1];
 function cfxLine(g){const fx=(g.cfx||[]).filter(([k,v])=>k&&Number(v));return fx.length?`<div class="note" style="margin-top:3px">Даёт: ${fx.map(([k,v])=>`${sgn(Number(v))} ${esc(fxLabel(k))}`).join(", ")}</div>`:"";}
-function modPills(g){const ms=(g.mods||[]).map(i=>MODBYI[i]).filter(Boolean);return ms.length?`<div class="pillset" style="margin-top:4px">${ms.map(m=>`<span class="pill" style="cursor:default">${esc(m.name)}<button class="del noprint" data-modoff="${g.id}|${m.i}" aria-label="Снять ${esc(m.name)}" style="margin-left:4px">×</button></span>`).join("")}</div>`:"";}
+function modPills(g){const ms=gMods(g);return ms.length?`<div class="pillset" style="margin-top:4px">${ms.map(m=>`<span class="pill" style="cursor:default">${esc(m.name)}<button class="del noprint" data-modoff="${g.id}|${m.i}" aria-label="Снять ${esc(m.name)}" style="margin-left:4px">×</button></span>`).join("")}</div>`:"";}
 function customUI(g,R){
   if(EDITG.has(g.id))return "";
   const p=(g.ctype||g.cskill||g.cdmg)?customProfile(g,R):null, fx=cfxLine(g), hasFx=(g.cfx||[]).some(([k,v])=>k&&Number(v));
@@ -15821,7 +15826,25 @@ function customFields(g){
 }
 const GEAROV=["cdmg","cpen","cmag","ccrit","cact","chit","carmor","cdur","ccls"];
 const gedFld=(g,f,lb,book,num)=>`<label>${lb}<span class="gbk">${book==null||book===""?"в книге нет":"книга: "+esc(String(book))}</span><input class="inp" ${num?'type="number" ':""}data-gear="${g.id}|${f}" value="${esc(g[f]==null?"":String(g[f]))}" placeholder="${book==null||book===""?"нет":"как в книге"}" autocomplete="off"${hasOv(g[f])?' data-own="1"':""}></label>`;
-function bookEditor(g,r,p){const x=ARS[r],k=itemKind(r),wpn=k==="ranged"||k==="melee",own=GEAROV.some(f=>hasOv(g[f]))||hasOv(g.blen)||hasOv(g.bstep)||g.desc!=null;
+/* ux116: правки установленных улучшений — g.modov[индекс][поле], пустое поле — как в книге */
+const gOwn=g=>GEAROV.some(f=>hasOv(g[f]))||!!(g.modov&&Object.keys(g.modov).length);
+function gMods(g){return (g.mods||[]).map(i=>{const b=MODBYI[i];if(!b)return null;const o=(g.modov||{})[i];if(!o)return b;const m={...b,own:1};
+  for(const f in o)if(hasOv(o[f]))m[f]=f==="note"||f==="crit"?String(o[f]).trim().replace("/","-"):Number(o[f])||0;return m;}).filter(Boolean);}
+const MODF={dmg:"Урон +",pen:"Пробитие +",hit:"Попадание +",melee:"Удар в ближнем бою +",crit:"Крит на",armor:"Броня +",dur:"Прочность +",setArmor:"Броня щита"};
+const MODFK={ranged:["dmg","pen","hit","melee"],melee:["dmg","pen","hit","crit"],armor:["armor","dur"],shield:["setArmor"]};
+function modEdit(g){const ids=(g.mods||[]).filter(i=>MODBYI[i]),can=modsFor_item(g).length;if(!ids.length&&!can)return "";
+  const inp=(g,i,f,bk,o,num)=>`<input class="inp" ${num?'type="number" ':""}data-modov="${g.id}|${i}|${f}" value="${esc(String(o[f]??""))}" placeholder="${bk==null||bk===""?"нет":"как в книге"}" autocomplete="off"${hasOv(o[f])?' data-own="1"':""}>`;
+  let h=`<h5 class="gedh">Улучшения</h5>`;
+  ids.forEach(i=>{const m=MODBYI[i],o=(g.modov||{})[i]||{};
+    h+=`<div class="gmod"><div class="gmodh"><b>${esc(m.name)}</b><button type="button" class="btn small" data-modoff="${g.id}|${i}">Снять</button></div>`+
+      `<div class="cfields">${(MODFK[m.k]||[]).map(f=>{const bk=m[f]??(f==="crit"||f==="setArmor"?null:0);return `<label>${MODF[f]}<span class="gbk">${bk==null?"в книге нет":"книга: "+esc(String(bk))}</span>${inp(g,i,f,bk,o,f!=="crit")}</label>`;}).join("")}</div>`+
+      `<label class="gmodn">Эффект<span class="gbk">${m.note?"книга: "+esc(m.note):"в книге нет"}</span>${inp(g,i,"note",m.note,o)}</label></div>`;});
+  if(can)h+=`<button type="button" class="btn small" data-modopen="${g.id}">${ids.length?"Другие улучшения":"Добавить улучшение"}</button>`;
+  return h;}
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset&&t.dataset.modov;if(!k)return;const [id,i,f]=k.split("|"),g=C.gear.find(x=>x.id===id);if(!g)return;
+  g.modov=g.modov||{};const o=g.modov[i]=g.modov[i]||{};if(t.value==="")delete o[f];else o[f]=t.value;if(!Object.keys(o).length)delete g.modov[i];save();});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.modov)render();});
+function bookEditor(g,r,p){const x=ARS[r],k=itemKind(r),wpn=k==="ranged"||k==="melee",own=gOwn(g)||hasOv(g.blen)||hasOv(g.bstep)||g.desc!=null;
   let h=`<div class="ged noprint">`;
   if(p)h+=`<p class="gedsum"><span class="msl">Сейчас</span>${esc(p.line)}</p>`;
   if(wpn){const w=parseWeapon(x.text),bd=w.dice?w.dice+(w.flat?(w.flat>0?"+":"")+w.flat:"")+w.bs.join(""):null;
@@ -15833,17 +15856,18 @@ function bookEditor(g,r,p){const x=ARS[r],k=itemKind(r),wpn=k==="ranged"||k==="m
   else if(k==="armor"){const m=x.text.match(/^(\d+)\s*\((\d+)\)/),cls=(x.name.match(/\((Легкая|Средняя|Тяжелая|Бронекостюм)/)||[])[1]||"";
     h+=`<h5 class="gedh">Характеристики</h5><div class="cfields">${gedFld(g,"carmor","Броня",m?m[1]:0,1)}${gedFld(g,"cdur","Прочность",m?m[2]:0,1)}<label>Класс брони<span class="gbk">книга: ${esc(cls?cls.toLowerCase():"не указан")}</span><select class="sel" data-gear="${g.id}|ccls" data-keep="1"><option value="">как в книге</option>${["Легкая","Средняя","Тяжелая","Бронекостюм"].map(c=>`<option ${g.ccls===c?"selected":""}>${c}</option>`).join("")}</select></label></div>${armPropsUI(g)}`;}
   else if(k==="shield"||k==="shieldplain")h+=`<h5 class="gedh">Характеристики</h5><div class="cfields">${gedFld(g,"carmor","Добавляет к броне",(x.text.match(/Добавляет (\d+)/)||[])[1]||0,1)}</div>`;
+  h+=modEdit(g);
   h+=`<h5 class="gedh">Описание и раздел</h5><textarea class="inp" style="min-height:90px;width:100%" data-gear="${g.id}|desc" placeholder="Описание предмета" aria-label="Описание">${esc(g.desc??x.text)}</textarea>${grpSelect(g)}${plantSelect(g)}`;
   h+=`<div class="gedfoot"><button type="button" class="btn primary" data-geardone="${g.id}">Готово</button>${own?`<button type="button" class="btn" data-gearbook="${g.id}">Вернуть как в книге</button>`:""}</div></div>`;
   return h;}
 function profile(g,R){
   const r=gearRef(g), kind=itemKind(r); if(r==null) return (g.ctype||g.cskill||g.cdmg)?customProfile(g,R):null;
-  const x=ARS[r], mods=(g.mods||[]).map(i=>MODBYI[i]).filter(Boolean);
+  const x=ARS[r], mods=gMods(g);
   const notes=mods.filter(m=>m.note).map(m=>m.note);
   if(kind==="ranged"||kind==="melee"){
     const w=parseWeapon(x.text);
     /* ux115: свои значения поверх книги (пустое поле — как в книге) */
-    const od=hasOv(g.cdmg)&&parseDmg(g.cdmg),ov=GEAROV.some(f=>hasOv(g[f]));
+    const od=hasOv(g.cdmg)&&parseDmg(g.cdmg),ov=gOwn(g);
     if(od){w.dice=od.dice;w.flat=od.flat;w.bs=od.bs;w.rawdmg=false;w.own=1;}
     if(hasOv(g.cpen)&&!isNaN(Number(g.cpen)))w.pen=Number(g.cpen);
     if(Number(g.cmag)>0)w.mag=String(Number(g.cmag));
@@ -15881,7 +15905,7 @@ function profile(g,R){
     a=Math.max(0,a);
     const extra=x.text.replace(/^\d+\s*\(\d+\)\s*[,.]?\s*/,"");
     const xp=(g.xprops||[]).filter(x=>!new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(extra));
-    return {kind,armor:a,dur:d,line:`Броня ${a}, прочность ${d}${cls?", "+cls.toLowerCase()+(cls==="Бронекостюм"?"":" броня"):""}${extra?". "+extra:""}${xp.length?". "+xp.join(", "):""}`,stats:mods.filter(m=>m.stat).map(m=>({k:m.stat,src:m.name})),notes,orig:x.text,own:GEAROV.some(f=>hasOv(g[f])),changed:mods.length>0};
+    return {kind,armor:a,dur:d,line:`Броня ${a}, прочность ${d}${cls?", "+cls.toLowerCase()+(cls==="Бронекостюм"?"":" броня"):""}${extra?". "+extra:""}${xp.length?". "+xp.join(", "):""}`,stats:mods.filter(m=>m.stat).map(m=>({k:m.stat,src:m.name})),notes,orig:x.text,own:gOwn(g),changed:mods.length>0};
   }
   if(kind==="shield"||kind==="shieldplain"){
     let a=Number((x.text.match(/Добавляет (\d+)/)||[])[1]||0);if(hasOv(g.carmor))a=Number(g.carmor)||0;
@@ -17176,12 +17200,12 @@ document.addEventListener("click",e=>{
   if(d.cfxdel){const [id,i]=d.cfxdel.split("|");const g=C.gear.find(x=>x.id===id);g.cfx=(g.cfx||[]).filter((_,j)=>j!==Number(i));render();return;}
   if(d.gearedit){if(EDITG.has(d.gearedit)){EDITG.delete(d.gearedit);render();return;}EDITG.add(d.gearedit);GOPEN.add(d.gearedit);render();const el=document.querySelector(`input[data-gear="${d.gearedit}|name"]`);if(el)el.focus();return;}
   if(d.geardone){EDITG.delete(d.geardone);render();return;}
-  if(d.gearbook){const id=d.gearbook;askConfirm("Вернуть характеристики и описание как в книге? Свои значения сотрутся.",()=>{const g=C.gear.find(x=>x.id===id);if(!g)return;[...GEAROV,"blen","bstep","desc"].forEach(f=>delete g[f]);save();render();});return;}
+  if(d.gearbook){const id=d.gearbook;askConfirm("Вернуть характеристики, описание и улучшения как в книге? Свои значения сотрутся.",()=>{const g=C.gear.find(x=>x.id===id);if(!g)return;[...GEAROV,"blen","bstep","desc","modov"].forEach(f=>delete g[f]);save();render();});return;}
   if(d.cls2){if(!C.cls2)C.cls2={i:null,ans:{},bonus:false};if(d.cls2==="set"){const v=$("#cls2Pick");if(!v)return;C.cls2={i:Number(v.value),ans:{},bonus:false};toast("Второй класс: "+BOOK.classes[C.cls2.i].variant);}else{C.cls2={i:null,ans:{},bonus:false};}render();return;}
   if(d.geardesc0){const g=C.gear.find(x=>x.id===d.geardesc0);delete g.desc;render();return;}
   if(d.modopen){MDLG.id=d.modopen;renderMods();$("#modDlg").showModal();return;}
-  if(d.modtog!=null){const g=C.gear.find(x=>x.id===MDLG.id);const i=Number(d.modtog);g.mods=g.mods||[];if(g.mods.includes(i))g.mods=g.mods.filter(x=>x!==i);else{const m=MODBYI[i];if(m.armor&&m.cls)g.mods=g.mods.filter(x=>!(MODBYI[x]&&MODBYI[x].cls));g.mods.push(i);}render();renderMods();return;}
-  if(d.modoff){const [id,i]=d.modoff.split("|");const g=C.gear.find(x=>x.id===id);g.mods=(g.mods||[]).filter(x=>x!==Number(i));render();return;}
+  if(d.modtog!=null){const g=C.gear.find(x=>x.id===MDLG.id);const i=Number(d.modtog);g.mods=g.mods||[];if(g.mods.includes(i)){g.mods=g.mods.filter(x=>x!==i);if(g.modov)delete g.modov[i];}else{const m=MODBYI[i];if(m.armor&&m.cls)g.mods=g.mods.filter(x=>!(MODBYI[x]&&MODBYI[x].cls));g.mods.push(i);}render();renderMods();return;}
+  if(d.modoff){const [id,i]=d.modoff.split("|");const g=C.gear.find(x=>x.id===id);g.mods=(g.mods||[]).filter(x=>x!==Number(i));if(g.modov)delete g.modov[i];render();return;}
   if(d.arsrep){const g=C.gear.find(x=>x.id===d.arsrep);const hint=/ближнего боя/i.test(g.name)?"Ближний бой":/реактивн/i.test(g.name)?"":"";if(hint)ACAT.sec=hint;openArsenal(d.arsrep,"");return;}
   if(d.arsadd!=null){const i=Number(d.arsadd),x=ARS[i];const q=Math.max(1,Number(ACAT.qty[i])||1);ACAT.qty[i]=1;const nm=x.name.replace(/\s*\((?:(?:Легкая|Средняя|Тяжелая) броня|Щит|Бронекостюм)\)$/,"");
     if(ACAT.academy){C.gear.push({id:uid(),name:nm,qty:q,note:"",src:"academy",ref:i});ACAT.academy=false;$("#arsDlg").close();toast("Добавлено из Академии: "+nm);render();return;}
@@ -17407,6 +17431,9 @@ const SNDK={click:"Щелчок при нажатии",dice:"Бросок куб
 const SNDA={};
 function sndCfg(){return DB.sounds||(DB.sounds={vol:0.7});}
 function sndPlay(kind){const c=sndCfg();if(!c[kind]||c.mute)return;try{let a=SNDA[kind];if(!a||a.src!==c[kind]){a=SNDA[kind]=new Audio(c[kind]);}a.volume=Math.max(0,Math.min(1,c.vol??0.7));a.currentTime=0;a.play().catch(()=>{});}catch(e){}}
+/* ux117: свои звуки, когда на d20 выпала 1 или 20 — ловим в самом броске, так работает для всех тестов; один звук на нажатие */
+SNDK.nat1="Выпала 1 на d20";SNDK.nat20="Выпала 20 на d20";
+{const rnd0=rnd;let pend=null;rnd=function(n){const v=rnd0(n);if(n===20&&(v===1||v===20)&&!pend){const k=v===1?"nat1":"nat20";const c=sndCfg();if(c[k]&&!c.mute)pend=setTimeout(()=>{pend=null;if(SNDA.dice)SNDA.dice.pause();sndPlay(k);},250);}return v;};}
 const DICE_SEL='[data-roll],[data-rollres],[data-rollini],[data-shoot],[data-dmg],[data-xdmg],[data-tpdice],[data-tpre],[data-atk],#tRoll,[data-ck="="],#ufRoll,[data-uft],#tdRoll,#inflRoll,#inflReroll,#fateTest,#fateUfRoll,#rollPool,#rollHp,#rollFate,[data-table],#rollBirth,[data-sub],[data-rand],[data-dice],#favRollBtn,[data-crit],[data-aristo],[data-disroll],[data-disdup],#rerollFives,#favRep';
 /* щелчок терминала: синтез из шума, как в Oldvibes (без аудиофайла) */
 let ACTX=null,CLKBUF=null;
@@ -17426,11 +17453,11 @@ document.addEventListener("click",e=>{const c=sndCfg();if(c.mute)return;const el
   const det=el.tagName==="SUMMARY"?el.parentElement:null;
   const kind=det?(det.open?"close":"open"):(/Close$/.test(el.id)||/^(Закрыть|Отмена|×)$/.test((el.textContent||"").trim())||el.matches("#confirmNo,#delCancel,[data-room=leave]"))?"close":el.matches(OPEN_SEL)?"open":"tap";
   synthClick(kind);},true);
-function renderSoundBtn(){const b=$("#soundBtn");if(!b)return;const c=sndCfg();const any=(c.click||c.dice||c.synth!==false)&&!c.mute;b.setAttribute("aria-pressed",!!any);b.title="Звуки: свои файлы для щелчка и броска кубиков";
+function renderSoundBtn(){const b=$("#soundBtn");if(!b)return;const c=sndCfg();const any=(c.click||c.dice||c.nat1||c.nat20||c.synth!==false)&&!c.mute;b.setAttribute("aria-pressed",!!any);b.title="Звуки: свои файлы для щелчка, броска кубиков и выпавших 1 и 20";
   b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${any?'<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="m16 9.5 5 5m0-5-5 5"/>'}</svg><span class="iblab">Звук</span>`;}
 function renderSoundDlg(msg){const c=sndCfg();
   $("#soundBody").innerHTML=`<label class="note inline" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}> Щелчок терминала при нажатиях (как в Oldvibes): двойной при открытии вкладок и разделов, глухой при закрытии</label>
-  <p class="note">Можно загрузить и свои короткие звуки (mp3, ogg, wav, до 700 КБ каждый): свой щелчок заменит щелчок терминала, звук броска играет на кнопках бросков.</p>
+  <p class="note">Можно загрузить и свои короткие звуки (mp3, ogg, wav, до 700 КБ каждый): свой щелчок заменит щелчок терминала, звук броска играет на кнопках бросков, звуки на 1 и 20 — когда на d20 выпало 1 или 20 (вместо звука броска).</p>
   ${Object.entries(SNDK).map(([k,n])=>`<div class="iblk"><div class="iblk-t">${n}</div><div class="inline">${c[k]?`<span class="note">загружен</span><button class="btn small" data-sndplay="${k}">Прослушать</button><button class="del delico" data-snddel="${k}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`:`<span class="note">нет звука</span>`}<label class="btn small primary">${c[k]?"Заменить":"Загрузить файл"}<input type="file" accept="audio/*" data-sndfile="${k}" hidden></label></div></div>`).join("")}
   <label class="note inline" style="gap:8px;margin:10px 0">Громкость <input type="range" min="0" max="1" step="0.05" value="${c.vol??0.7}" id="sndVol" style="flex:1"></label>
   <label class="note inline" style="gap:8px"><input type="checkbox" id="sndMute" ${c.mute?"checked":""}> Временно выключить звуки</label>

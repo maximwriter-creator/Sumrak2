@@ -16453,7 +16453,7 @@ const GOPEN=new Set();
 function plantAuto(g){let k="misc";try{k=gearGroupOf(g);}catch(e){}if(k!=="expl")return false;const r=gearRef(g);return !(r!=null&&isThrown(r));}
 function plantUI(g){if(g.plant===false||(g.plant!==true&&!plantAuto(g)))return "";
   return `<div class="noprint" style="margin-top:6px"><button class="btn small primary" data-plant="${g.id}" ${Number(g.qty)>0?"":"disabled"}>Установить: тест Сообразительности</button></div>`;}
-function gEditable(g){return !g.opts&&(gearRef(g)!=null||(g.src!=="class"&&g.ref==null));}
+function gEditable(g){return (!g.opts||g.picked)&&(gearRef(g)!=null||(g.src!=="class"&&g.ref==null));}
 function gEditBtn(g){if(!gEditable(g))return "";const on=EDITG.has(g.id);return `<button class="gedit noprint" data-gearedit="${g.id}" aria-pressed="${on}" aria-label="${on?"Закончить изменение":"Изменить характеристики и описание"}" title="${on?"Готово":"Изменить"}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${on?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'}</svg></button>`;}
 const ARMPROPS=["Подвижная","Замкнутая система жизнеобеспечения","Фонарь","Силовое поле","Улучшенное силовое поле","Бонус силы ×2","Сенсоры","Оптический комплекс","Джетпак","Встроенный коммуникатор"];
 function armPropsUI(g){const on=g.xprops||[];return `<div class="noprint"><h5 class="gedh">Свойства</h5><div class="pillset">${ARMPROPS.map(x=>`<button class="pill" data-xprop="${g.id}|${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`).join("")}</div></div>`;}

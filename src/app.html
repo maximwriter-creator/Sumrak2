@@ -358,6 +358,21 @@ body.mis [data-delgear],body.mis #addArs,body.mis #addGear,body.mis .upbtn,body.
 .cfxrow{display:flex;gap:6px;align-items:center;margin-top:6px;min-width:0}
 .cfxrow .sel{flex:1 1 auto;min-width:0}
 .dmgbtn:hover{background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.ged{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:var(--cbR,6px);background:var(--soft)}
+.gedsum{margin:0 0 4px;font-size:14.5px;line-height:1.4}
+.gedsum .msl{display:block;margin-bottom:2px}
+.gedh{margin:16px 0 6px;font-family:var(--narrow);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ged > .gedh:first-child,.ged > .gedsum + .gedh{margin-top:8px}
+.ged .cfields{margin-top:0}
+.ged .gbk{font-size:12.5px;opacity:.85}
+.ged .inp[data-own]{border-color:var(--accent)}
+.ged .pill.gbook{cursor:default;opacity:.75}
+.ged .cfields + .note{margin-top:6px}
+.gedmore{margin-top:8px}
+.gedmore > summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent);font-weight:600}
+.gedmore[open] > summary{margin-bottom:4px}
+.gedfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.gown{font-family:var(--narrow);font-size:12.5px;padding:1px 6px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);white-space:nowrap}
 .cfields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
 .cfields label{display:flex;flex-direction:column;gap:3px;font-family:var(--narrow);font-size:14px;color:var(--muted);min-width:0}
 .cfields .inp,.cfields .sel{width:100%;min-width:0;color:var(--ink)}
@@ -2467,19 +2482,9 @@ body.x86:not(.x88) #main .x89jump{top:calc(max(var(--sat,0px),var(--x3hdrh,0px))
 @media print{.x91sub{display:none!important}#sheet[data-x91] > details.sec[data-x91]}
 
 /* раздел — единственный во вкладке: его заголовок повторяет вкладку */
-#sheet[data-x87t="char"] > details.sec[data-x87="char"] > summary,
-#sheet[data-x87t="gear"] > details.sec[data-x87="gear"] > summary,
-#sheet[data-x87t="trk"] > details.sec[data-x87="trk"] > summary,
-#sheet[data-x87t="tal"] > details.sec[data-x87="tal"] > summary,
-#sheet[data-x87t="merit"] > details.sec[data-x87="merit"] > summary,
-#sheet[data-x87t="bless"] > details.sec[data-x87="bless"] > summary,
+#sheet[data-x87t] > details.sec.x113one > summary,
 #sheet[data-x91] > details.sec[data-x91] > summary{display:none}
-#sheet[data-x87t="char"] > details.sec[data-x87="char"],
-#sheet[data-x87t="gear"] > details.sec[data-x87="gear"],
-#sheet[data-x87t="trk"] > details.sec[data-x87="trk"],
-#sheet[data-x87t="tal"] > details.sec[data-x87="tal"],
-#sheet[data-x87t="merit"] > details.sec[data-x87="merit"],
-#sheet[data-x87t="bless"] > details.sec[data-x87="bless"],
+#sheet[data-x87t] > details.sec.x113one,
 #sheet[data-x91] > details.sec[data-x91]{padding-top:10px}
 
 /* --- 9: характеристики — 10 плиток на экран: подпись слева (переносится целиком), значение справа --- */
@@ -2974,6 +2979,10 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 <dialog id="soundDlg" style="max-width:min(480px,94vw)">
   <div class="inline" style="justify-content:space-between"><h3 style="font-family:var(--narrow);margin:0">Звуки</h3><button class="btn" id="soundClose">Закрыть</button></div>
   <div id="soundBody"></div>
+</dialog>
+<dialog id="x114dlg" aria-labelledby="x114ttl" style="max-width:min(520px,94vw)">
+  <div class="inline" style="justify-content:space-between"><h3 id="x114ttl" style="font-family:var(--narrow);margin:0"></h3><button class="btn" id="x114close">Закрыть</button></div>
+  <div id="x114body"></div>
 </dialog>
 <dialog id="confirmDlg" aria-label="Подтверждение" aria-describedby="confirmText" style="max-width:min(420px,92vw)">
   <p id="confirmText" style="font-size:16px;margin:4px 0 14px"></p>
@@ -15488,7 +15497,7 @@ function stSheet(R){
   const section=(title,obj,extra="",id="")=>obj?`<details class="entry" ${id?`id="det-${id}"`:""}><summary><h5 style="display:inline">${title}</h5></summary><div class="rules">${extra}${paras(obj)}</div></details>`:"";
   return `<div class="inline" style="justify-content:space-between;align-items:flex-end"><div><h2>Лист персонажа</h2></div>${isFinished(C)?"":`<button class="btn noprint" data-go="${C.lastStep??0}">Вернуться к созданию</button>`}</div>
   ${pend.length?`<div class="warnbox noprint">Не завершены шаги: ${pend.join(", ")}.</div>`:""}
-  <div class="noprint sheetacts"><button class="btn primary" id="openMission">${misOn()?"Завершить миссию":"Начать миссию"}</button><button class="btn ${sheetEditOn()?"primary":""}" id="sheetEdit" aria-pressed="${sheetEditOn()}">${sheetEditOn()?"Готово":"Редактировать лист"}</button><details class="more"><summary class="btn">Ещё</summary><div class="morepop">${!C.legacy&&!isFinished(C)?`<button class="btn" data-legacy="1" title="Перенести готового персонажа: все этапы создания пропускаются, значения вписываются вручную">У меня уже есть персонаж</button>`:""}<button class="btn" id="settingsBtn">Правила группы</button>${NATIVE?"":`<button class="btn" id="printBtn">Печать или PDF</button>`}<button class="btn" id="dlSheet">${NATIVE?"Поделиться листом":"Скачать лист (.html)"}</button></div></details></div>
+  <div class="noprint sheetacts"><button class="btn primary" id="openMission">${misOn()?"Завершить миссию":"Начать миссию"}</button><button class="btn ${sheetEditOn()?"primary":""}" id="sheetEdit" aria-pressed="${sheetEditOn()}">${sheetEditOn()?"Готово":"Редактировать лист"}</button><details class="more"><summary class="btn">Ещё</summary><div class="morepop">${!C.legacy&&!isFinished(C)?`<button class="btn" data-legacy="1" title="Перенести готового персонажа: все этапы создания пропускаются, значения вписываются вручную">У меня уже есть персонаж</button>`:""}<button class="btn" id="settingsBtn">Правила группы</button><button class="btn" data-x113open="l">Настроить вкладки</button>${NATIVE?"":`<button class="btn" id="printBtn">Печать или PDF</button>`}<button class="btn" id="dlSheet">${NATIVE?"Поделиться листом":"Скачать лист (.html)"}</button></div></details></div>
   ${sheetEditOn()?sheetEditPanel(R,res,ini):""}<div class="sheet" id="sheet">
   <h3>Общие сведения</h3>
   <div class="kv">
@@ -15529,8 +15538,8 @@ function stSheet(R){
   ${disorderUI(R,tr)}
   <h3>Снаряжение</h3>
   ${c.gear.filter(g=>!isResItem(g)).length>1?`<div class="noprint" style="margin:-4px 0 4px"><button class="jump ph" data-gall="1">${c.gear.filter(g=>!isResItem(g)).every(g=>GOPEN.has(g.id))?"свернуть всё":"развернуть всё"}</button></div>`:""}
-  ${gearGroups(c.gear.filter(g=>!isResItem(g)),g=>`<tr data-ik="g:${g.id}" data-gid="${g.id}" class="${GOPEN.has(g.id)||EDITG.has(g.id)?"gopen":"gshut"}"><td><span class="gdrag noprint" data-gdrag="${g.id}" tabindex="0" role="button" aria-label="Перетащить «${esc(g.name||"предмет")}»: потяните или нажимайте стрелки вверх и вниз" title="Перетащить"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>${gEditBtn(g)}${g.opts?`${gName(g)}${g.picked?"":`<div class="note noprint">Выбор не сделан: по умолчанию первый вариант. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`}`:(g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<input class="inp" style="width:calc(100% - 78px);font-weight:700" data-gear="${g.id}|name" value="${esc(g.name)}" placeholder="Название предмета">`:`${gName(g)}`):`${gName(g)}`)}${(()=>{const r=gearRef(g);if(r==null)return customUI(g,R)+plantUI(g);const p=profile(g,R);const ms=(g.mods||[]).map(i=>MODBYI[i]).filter(Boolean);const can=modsFor_item(g).length;
-   let h=p?`<div style="margin-top:4px;font-size:14.5px">${esc(p.line)}${p.kind==="ranged"||p.kind==="melee"?`. <b>${skLbl(p)} ${p.total}</b>${p.hit?` <span class="note">(${sgn(p.hit)} от улучшений)</span>`:""}${ammoUI(g,p)}`:""}${p.melee?`. Удар в ближнем бою +${p.melee} урона`:""}${p.notes.length?`<div class="note">${esc(p.notes.join("; "))}</div>`:""}</div>`:`<div class="note" style="margin-top:4px;white-space:pre-wrap">${esc(g.desc??ARS[r].text)}</div>`;
+  ${gearGroups(c.gear.filter(g=>!isResItem(g)),g=>`<tr data-ik="g:${g.id}" data-gid="${g.id}" class="${GOPEN.has(g.id)||EDITG.has(g.id)?"gopen":"gshut"}"><td><span class="gdrag noprint" data-gdrag="${g.id}" tabindex="0" role="button" aria-label="Перетащить «${esc(g.name||"предмет")}»: потяните или нажимайте стрелки вверх и вниз" title="Перетащить"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>${gEditBtn(g)}${g.opts?`${gName(g)}${g.picked?"":`<div class="note noprint">Выбор не сделан: по умолчанию первый вариант. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`}`:(g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<input class="inp" style="width:calc(100% - 78px);font-weight:700" data-gear="${g.id}|name" value="${esc(g.name)}" placeholder="Название предмета">`:`${gName(g)}`):`${gName(g)}`)}${(()=>{const r=gearRef(g);if(r==null)return customUI(g,R)+plantUI(g);const p=profile(g,R);if(EDITG.has(g.id))return bookEditor(g,r,p);const ms=(g.mods||[]).map(i=>MODBYI[i]).filter(Boolean);const can=modsFor_item(g).length;
+   let h=p?`<div style="margin-top:4px;font-size:14.5px">${p.own?`<span class="gown">свои значения</span> `:""}${esc(p.line)}${p.kind==="ranged"||p.kind==="melee"?`. <b>${skLbl(p)} ${p.total}</b>${p.hit?` <span class="note">(${sgn(p.hit)} от улучшений)</span>`:""}${ammoUI(g,p)}`:""}${p.melee?`. Удар в ближнем бою +${p.melee} урона`:""}${p.notes.length?`<div class="note">${esc(p.notes.join("; "))}</div>`:""}</div>`:`<div class="note" style="margin-top:4px;white-space:pre-wrap">${esc(g.desc??ARS[r].text)}</div>`;
    if(!p) h+=explUI(g,r)+plantUI(g);
    if(ms.length) h+=`<div class="pillset" style="margin-top:4px">${ms.map(m=>`<span class="pill" style="cursor:default">${esc(m.name)}<button class="del noprint" data-modoff="${g.id}|${m.i}" aria-label="Снять ${esc(m.name)}" style="margin-left:4px">×</button></span>`).join("")}</div>`;
    if(p&&(p.kind==="armor"||p.kind==="shield"||p.kind==="shieldplain")) h+=`<label class="note inline noprint" style="gap:4px;margin-top:4px"><input type="checkbox" data-gearon="${g.id}" ${g.on!==false?"checked":""}> надето</label>`;
@@ -15540,7 +15549,7 @@ function stSheet(R){
    const wpn=p&&(p.kind==="ranged"||p.kind==="melee");
    if(EDITG.has(g.id)) h+=`<label class="note noprint" style="display:flex;flex-direction:column;gap:3px;margin-top:8px">Описание<textarea class="inp" style="min-height:90px" data-gear="${g.id}|desc" placeholder="Описание предмета">${esc(g.desc??ARS[r].text)}</textarea></label>${wpn?burstFields(g,p):""}${p&&(p.kind==="armor"||p.kind==="shield"||p.kind==="shieldplain")?armPropsUI(g):""}${grpSelect(g)}${plantSelect(g)}<div class="inline noprint" style="gap:8px;margin-top:6px"><button class="btn small primary" data-geardone="${g.id}">Готово</button>${g.desc!=null?`<button class="jump ph" data-geardesc0="${g.id}">вернуть текст книги</button>`:""}</div>`;
    else h+=`${p&&g.desc!=null&&g.desc!==ARS[r].text?`<div class="note" style="margin-top:4px;white-space:pre-wrap">${esc(g.desc)}</div>`:""}`;
-   return h;})()}${(()=>{const fe=favorEffects(g.id);return fe.length?`<div class="note" style="margin-top:3px">Улучшено одолжением: ${fe.map(x=>esc(x.eff.note||x.label)+(x.eff.freemod?" (установите через «Улучшения», бесплатно)":"")).join("; ")}</div>`:"";})()}${g.src==="academy"?`<div class="note" style="margin-top:2px">из Академии</div>`:""}${g.src==="step"?`<div class="note" style="margin-top:2px">от ${/\|birth\|/.test("|"+g.stepKey+"|")||/^(step|pick)\|birth/.test(g.stepKey)?"места рождения":/^(step|pick)\|parents/.test(g.stepKey)?"родителей":/^(step|pick)\|char/.test(g.stepKey)?"характера":"создания персонажа"}</div>`:""}${g.src==="favor"?(()=>{const m=C.merits.find(x=>x.id===g.mid);return m?`<div class="note" style="margin-top:2px">от одолжения «${esc(m.title)}»</div>`:"";})():""}${g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<textarea class="inp" style="margin-top:6px;min-height:52px" data-gear="${g.id}|note" placeholder="Описание: характеристики, откуда предмет, как работает">${esc(g.note||"")}</textarea>${customFields(g)}${grpSelect(g)}${plantSelect(g)}<label class="note inline noprint" style="gap:6px;margin-top:6px">Количество <input class="inp" type="number" min="0" value="${g.qty}" data-gear="${g.id}|qty" style="width:70px"></label> <button class="btn small primary noprint" data-geardone="${g.id}" style="margin-top:6px">Готово</button>`:(g.note?`<div class="note" style="margin-top:4px;white-space:pre-wrap;font-size:14.5px">${esc(g.note)}</div>`:"")):""}${g.todo?(g.kit?`<div class="note noprint">Выбор не сделан. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`:`<div class="note">Уточните выбор <button class="btn small noprint" data-arsrep="${g.id}">Выбрать из арсенала</button></div>`):""}</td><td><input class="inp" type="number" min="0" style="width:64px" data-gear="${g.id}|qty" value="${g.qty}"><button class="btn small misonly" data-use="${g.id}" ${g.qty>0?"":"disabled"} title="Израсходовать одну единицу">−1</button></td><td class="noprint"><button class="del delico" data-delgear="${g.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></td></tr>`)}
+   return h;})()}${(()=>{const fe=favorEffects(g.id);return fe.length?`<div class="note" style="margin-top:3px">Улучшено одолжением: ${fe.map(x=>esc(x.eff.note||x.label)+(x.eff.freemod?" (установите через «Улучшения», бесплатно)":"")).join("; ")}</div>`:"";})()}${g.src==="academy"?`<div class="note" style="margin-top:2px">из Академии</div>`:""}${g.src==="step"?`<div class="note" style="margin-top:2px">от ${/\|birth\|/.test("|"+g.stepKey+"|")||/^(step|pick)\|birth/.test(g.stepKey)?"места рождения":/^(step|pick)\|parents/.test(g.stepKey)?"родителей":/^(step|pick)\|char/.test(g.stepKey)?"характера":"создания персонажа"}</div>`:""}${g.src==="favor"?(()=>{const m=C.merits.find(x=>x.id===g.mid);return m?`<div class="note" style="margin-top:2px">от одолжения «${esc(m.title)}»</div>`:"";})():""}${g.src!=="class"&&g.ref==null?(EDITG.has(g.id)?`<div class="ged noprint">${customFields(g)}<h5 class="gedh">Описание и раздел</h5><textarea class="inp" style="min-height:70px;width:100%" data-gear="${g.id}|note" placeholder="Откуда предмет, как работает" aria-label="Описание">${esc(g.note||"")}</textarea>${grpSelect(g)}${plantSelect(g)}<div class="gedfoot"><button type="button" class="btn primary" data-geardone="${g.id}">Готово</button></div></div>`:(g.note?`<div class="note" style="margin-top:4px;white-space:pre-wrap;font-size:14.5px">${esc(g.note)}</div>`:"")):""}${g.todo?(g.kit?`<div class="note noprint">Выбор не сделан. <button class="jump ph" data-go="0">Выбрать в создании</button></div>`:`<div class="note">Уточните выбор <button class="btn small noprint" data-arsrep="${g.id}">Выбрать из арсенала</button></div>`):""}</td><td><input class="inp" type="number" min="0" style="width:64px" data-gear="${g.id}|qty" value="${g.qty}"><button class="btn small misonly" data-use="${g.id}" ${g.qty>0?"":"disabled"} title="Израсходовать одну единицу">−1</button></td><td class="noprint"><button class="del delico" data-delgear="${g.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></td></tr>`)}
   <div class="inline noprint" style="margin-top:8px"><button class="btn small" id="addArs">Добавить из арсенала</button><button class="btn small" id="addGear">Добавить свой предмет</button></div>
   <h3>Детали и особенности</h3><p class="note noprint">Нажмите на раздел, чтобы раскрыть полный текст из книги. При печати все разделы раскрываются.</p>
   ${cl?sectionH("Класс: "+esc(cl.variant)+" ("+esc(cl.group)+")",classBlocks(cl),"cls"):""}
@@ -15793,7 +15802,7 @@ function customUI(g,R){
 function customFields(g){
   const t=g.ctype||"",v=k=>esc(g[k]==null?"":String(g[k]));
   const opt=(val,lb)=>`<option value="${val}" ${t===val?"selected":""}>${lb}</option>`;
-  let h=`<div class="cfields noprint"><label>Тип предмета<select class="sel" data-gear="${g.id}|ctype">${opt("","Обычный предмет")}${opt("ranged","Оружие дальнего боя")}${opt("melee","Оружие ближнего боя")}${opt("armor","Броня")}</select></label>`;
+  let h=`<h5 class="gedh">Характеристики</h5><div class="cfields noprint"><label>Тип предмета<select class="sel" data-gear="${g.id}|ctype">${opt("","Обычный предмет")}${opt("ranged","Оружие дальнего боя")}${opt("melee","Оружие ближнего боя")}${opt("armor","Броня")}</select></label>`;
   if(t==="ranged"||t==="melee"){h+=`<label>Урон<input class="inp" data-gear="${g.id}|cdmg" value="${v("cdmg")}" placeholder="2d10+3" autocomplete="off"></label><label>Пробитие<input class="inp" type="number" min="0" data-gear="${g.id}|cpen" value="${v("cpen")}" placeholder="0"></label>`;if(t==="ranged")h+=`<label>Обойма<input class="inp" type="number" min="0" data-gear="${g.id}|cmag" value="${v("cmag")}" placeholder="без патронов"></label>`;}
   if(t==="armor")h+=`<label>Класс брони<select class="sel" data-gear="${g.id}|ccls" data-keep="1"><option value="">не указан</option>${["Легкая","Средняя","Тяжелая","Бронекостюм"].map(x=>`<option ${g.ccls===x?"selected":""}>${x}</option>`).join("")}</select></label>`;
   if(t==="armor")h+=`<label>Броня<input class="inp" type="number" min="0" data-gear="${g.id}|carmor" value="${v("carmor")}" placeholder="0"></label><label>Прочность<input class="inp" type="number" min="0" data-gear="${g.id}|cdur" value="${v("cdur")}" placeholder="0"></label>`;
@@ -15804,19 +15813,43 @@ function customFields(g){
   h+=`<label>${t==="ranged"||t==="melee"?"Модификатор попадания":"Модификатор теста"}<input class="inp" type="number" data-gear="${g.id}|chit" value="${v("chit")}" placeholder="0"></label>`;
   h+=`<label>Действий на ${t==="ranged"||t==="melee"?"атаку":"использование"}<input class="inp" type="number" min="0" max="20" data-gear="${g.id}|cact" value="${v("cact")}" placeholder="${t==="ranged"||t==="melee"?"1":"не тратит"}"></label>`;
   h+=`</div>`;
-  if(t==="armor"){const on=g.cprops||[];h+=`<div class="noprint" style="margin-top:8px"><div class="note">Свойства брони (из Арсенала)</div><div class="pillset" style="margin-top:4px">${ARMPROPS.map(x=>`<button class="pill" data-cprop="${g.id}|${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`).join("")}</div><label class="note" style="display:flex;flex-direction:column;gap:3px;margin-top:6px">Другие свойства через запятую<input class="inp" data-gear="${g.id}|cpropx" value="${v("cpropx")}" placeholder="Силовое поле (12), …" autocomplete="off"></label></div>`;}
-  if(t==="ranged"||t==="melee"){const on=g.cprops||[];h+=`<div class="noprint" style="margin-top:8px"><div class="note">Свойства (названия из Арсенала)</div><div class="pillset" style="margin-top:4px">${PROPS.map(x=>`<button class="pill" data-cprop="${g.id}|${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`).join("")}</div><label class="note" style="display:flex;flex-direction:column;gap:3px;margin-top:6px">Другие свойства через запятую<input class="inp" data-gear="${g.id}|cpropx" value="${v("cpropx")}" placeholder="Верный удар (3), Критический удар" autocomplete="off"></label></div>`;}
-  {const fx=g.cfx||[];h+=`<div class="noprint" style="margin-top:8px"><div class="note">Модификаторы, пока предмет при себе: характеристики, ОЗ, броня, прочность, Влияние…</div>${fx.map(([k,val],i)=>`<div class="cfxrow"><select class="sel" data-cfx="${g.id}|${i}|k">${FXKEYS().map(([kk,lb])=>`<option value="${kk}" ${kk===k?"selected":""}>${esc(lb)}</option>`).join("")}</select><input class="inp" type="number" data-cfx="${g.id}|${i}|v" value="${esc(String(val??""))}" style="width:72px"><button class="del delico" data-cfxdel="${g.id}|${i}" title="Убрать эффект" aria-label="Убрать эффект">×</button></div>`).join("")}<button class="btn small" data-cfxadd="${g.id}" style="margin-top:6px">Добавить эффект</button></div>`;}
   if(t!=="armor")h+=`<div class="note noprint" data-dmghint="${g.id}" style="${g.cdmg&&!parseDmg(g.cdmg)?"color:var(--warn)":""}">${g.cdmg&&!parseDmg(g.cdmg)?"Не получается разобрать урон. ":""}Урон пишется как в книге: 2d10+3, d5, 4 или 2d6+БС.</div>`;
+  if(t==="armor"){const on=g.cprops||[];h+=`<div class="noprint"><h5 class="gedh">Свойства</h5><div class="pillset">${ARMPROPS.map(x=>`<button class="pill" data-cprop="${g.id}|${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`).join("")}</div><label class="note" style="display:flex;flex-direction:column;gap:3px;margin-top:6px">Другие свойства через запятую<input class="inp" data-gear="${g.id}|cpropx" value="${v("cpropx")}" placeholder="Силовое поле (12), …" autocomplete="off"></label></div>`;}
+  if(t==="ranged"||t==="melee"){const on=g.cprops||[];h+=`<div class="noprint"><h5 class="gedh">Свойства</h5>${(()=>{const pb=x=>`<button type="button" class="pill" data-cprop="${g.id}|${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`,rest=PROPS.filter(x=>!on.includes(x));return `<div class="pillset">${on.filter(x=>PROPS.includes(x)).map(pb).join("")||`<span class="note">нет</span>`}</div>${rest.length?`<details class="gedmore"><summary>Добавить свойство</summary><div class="pillset">${rest.map(pb).join("")}</div></details>`:""}`;})()}<label class="note" style="display:flex;flex-direction:column;gap:3px;margin-top:6px">Другие свойства через запятую<input class="inp" data-gear="${g.id}|cpropx" value="${v("cpropx")}" placeholder="Верный удар (3), Критический удар" autocomplete="off"></label></div>`;}
+  {const fx=g.cfx||[];h+=`<div class="noprint"><h5 class="gedh">Пока предмет при себе</h5><div class="note">Меняет характеристики, ОЗ, броню, прочность, Влияние…</div>${fx.map(([k,val],i)=>`<div class="cfxrow"><select class="sel" data-cfx="${g.id}|${i}|k">${FXKEYS().map(([kk,lb])=>`<option value="${kk}" ${kk===k?"selected":""}>${esc(lb)}</option>`).join("")}</select><input class="inp" type="number" data-cfx="${g.id}|${i}|v" value="${esc(String(val??""))}" style="width:72px"><button class="del delico" data-cfxdel="${g.id}|${i}" title="Убрать эффект" aria-label="Убрать эффект">×</button></div>`).join("")}<button class="btn small" data-cfxadd="${g.id}" style="margin-top:6px">Добавить эффект</button></div>`;}
   return h;
 }
+const GEAROV=["cdmg","cpen","cmag","ccrit","cact","chit","carmor","cdur","ccls"];
+const gedFld=(g,f,lb,book,num)=>`<label>${lb}<span class="gbk">${book==null||book===""?"в книге нет":"книга: "+esc(String(book))}</span><input class="inp" ${num?'type="number" ':""}data-gear="${g.id}|${f}" value="${esc(g[f]==null?"":String(g[f]))}" placeholder="${book==null||book===""?"нет":"как в книге"}" autocomplete="off"${hasOv(g[f])?' data-own="1"':""}></label>`;
+function bookEditor(g,r,p){const x=ARS[r],k=itemKind(r),wpn=k==="ranged"||k==="melee",own=GEAROV.some(f=>hasOv(g[f]))||hasOv(g.blen)||hasOv(g.bstep)||g.desc!=null;
+  let h=`<div class="ged noprint">`;
+  if(p)h+=`<p class="gedsum"><span class="msl">Сейчас</span>${esc(p.line)}</p>`;
+  if(wpn){const w=parseWeapon(x.text),bd=w.dice?w.dice+(w.flat?(w.flat>0?"+":"")+w.flat:"")+w.bs.join(""):null;
+    h+=`<h5 class="gedh">Характеристики</h5><div class="cfields">${gedFld(g,"cdmg","Урон",bd)}${gedFld(g,"cpen","Пробитие",w.pen,1)}${k==="ranged"?gedFld(g,"cmag","Обойма",w.mag,1):""}${gedFld(g,"ccrit","Крит на",w.crit&&w.crit.replace("-","/"))}${gedFld(g,"cact","Действий на атаку",w.act||1,1)}${gedFld(g,"chit","Модификатор попадания",0,1)}</div>`;
+    h+=`<div class="note" data-dmghint="${g.id}"${g.cdmg&&!parseDmg(g.cdmg)?' style="color:var(--warn)"':""}>${g.cdmg&&!parseDmg(g.cdmg)?"Не получается разобрать урон. ":""}Урон пишется как в книге: 2d10+3, d5, 4 или 2d6+БС.</div>`;
+    h+=`<h5 class="gedh">${k==="ranged"?"Очередь":"Вихрь ударов"}</h5>${burstFields(g,p)}`;
+    const on=g.xprops||[],pb=n=>`<button type="button" class="pill" data-xprop="${g.id}|${esc(n)}" aria-pressed="${on.includes(n)}">${esc(n)}</button>`,rest=PROPS.filter(n=>!w.props.includes(n)&&!on.includes(n));
+    h+=`<h5 class="gedh">Свойства</h5><div class="pillset">${w.props.map(n=>`<span class="pill gbook" aria-pressed="true" title="Свойство из книги">${esc(n)}</span>`).join("")}${on.filter(n=>!w.props.includes(n)).map(pb).join("")}${w.props.length||on.length?"":`<span class="note">нет</span>`}</div>${rest.length?`<details class="gedmore"><summary>Добавить свойство</summary><div class="pillset">${rest.map(pb).join("")}</div></details>`:""}`;}
+  else if(k==="armor"){const m=x.text.match(/^(\d+)\s*\((\d+)\)/),cls=(x.name.match(/\((Легкая|Средняя|Тяжелая|Бронекостюм)/)||[])[1]||"";
+    h+=`<h5 class="gedh">Характеристики</h5><div class="cfields">${gedFld(g,"carmor","Броня",m?m[1]:0,1)}${gedFld(g,"cdur","Прочность",m?m[2]:0,1)}<label>Класс брони<span class="gbk">книга: ${esc(cls?cls.toLowerCase():"не указан")}</span><select class="sel" data-gear="${g.id}|ccls" data-keep="1"><option value="">как в книге</option>${["Легкая","Средняя","Тяжелая","Бронекостюм"].map(c=>`<option ${g.ccls===c?"selected":""}>${c}</option>`).join("")}</select></label></div>${armPropsUI(g)}`;}
+  else if(k==="shield"||k==="shieldplain")h+=`<h5 class="gedh">Характеристики</h5><div class="cfields">${gedFld(g,"carmor","Добавляет к броне",(x.text.match(/Добавляет (\d+)/)||[])[1]||0,1)}</div>`;
+  h+=`<h5 class="gedh">Описание и раздел</h5><textarea class="inp" style="min-height:90px;width:100%" data-gear="${g.id}|desc" placeholder="Описание предмета" aria-label="Описание">${esc(g.desc??x.text)}</textarea>${grpSelect(g)}${plantSelect(g)}`;
+  h+=`<div class="gedfoot"><button type="button" class="btn primary" data-geardone="${g.id}">Готово</button>${own?`<button type="button" class="btn" data-gearbook="${g.id}">Вернуть как в книге</button>`:""}</div></div>`;
+  return h;}
 function profile(g,R){
   const r=gearRef(g), kind=itemKind(r); if(r==null) return (g.ctype||g.cskill||g.cdmg)?customProfile(g,R):null;
   const x=ARS[r], mods=(g.mods||[]).map(i=>MODBYI[i]).filter(Boolean);
   const notes=mods.filter(m=>m.note).map(m=>m.note);
   if(kind==="ranged"||kind==="melee"){
     const w=parseWeapon(x.text);
-    let dmg=0,pen=0,hit=0,melee=0,props=[...w.props],crit=w.crit,whirl=w.whirl||0;
+    /* ux115: свои значения поверх книги (пустое поле — как в книге) */
+    const od=hasOv(g.cdmg)&&parseDmg(g.cdmg),ov=GEAROV.some(f=>hasOv(g[f]));
+    if(od){w.dice=od.dice;w.flat=od.flat;w.bs=od.bs;w.rawdmg=false;w.own=1;}
+    if(hasOv(g.cpen)&&!isNaN(Number(g.cpen)))w.pen=Number(g.cpen);
+    if(Number(g.cmag)>0)w.mag=String(Number(g.cmag));
+    if(hasOv(g.ccrit))w.crit=String(g.ccrit).trim().replace("/","-");
+    if(Number(g.cact)>0)w.act=String(Number(g.cact));
+    let dmg=0,pen=0,hit=Number(g.chit)||0,melee=0,props=[...w.props],crit=w.crit,whirl=w.whirl||0;
     favorEffects(g.id).forEach(({eff})=>{hit+=eff.hit||0;pen+=eff.pen||0;(eff.props||[]).forEach(p=>{if(!props.includes(p))props.push(p);});});
     mods.forEach(m=>{dmg+=m.dmg||0;pen+=m.pen||0;hit+=m.hit||0;melee+=m.melee||0;(m.props||[]).forEach(p=>{if(!props.includes(p))props.push(p);});if(m.crit&&(!crit||parseInt(m.crit)<parseInt(crit)))crit=m.crit;if(m.whirl)whirl=whirl?whirl+1:2;});
     (g.xprops||[]).forEach(p=>{if(!props.includes(p))props.push(p);});
@@ -15824,7 +15857,7 @@ function profile(g,R){
     const parts=[];
     if(w.act) parts.push(w.act+" "+(w.act==="1"?"действие":"действия"));
     let dmgExpr=null;
-    if(w.dice){const f=w.flat+dmg;dmgExpr=`${w.dice}${f?(f>0?"+":"")+f:""}${w.bs.join("")}`;parts.push(`${dmgExpr} урона`);} else if(w.rawdmg&&dmg) parts.push(`урон ${sgn(dmg)}`);
+    if(w.dice||w.own){const f=w.flat+dmg;dmgExpr=`${w.dice||""}${f?(f>0&&w.dice?"+":"")+f:""}${w.bs.join("")}`.replace(/^\+/,"")||"0";parts.push(`${dmgExpr} урона`);} else if(w.rawdmg&&dmg) parts.push(`урон ${sgn(dmg)}`);
     if(w.pen!=null) parts.push(`пробитие ${w.pen+pen}`); else if(pen) parts.push(`пробитие ${sgn(pen)}`);
     if(w.mag) parts.push(`обойма ${w.mag}`);
     if(w.range&&kind==="ranged") parts.push(`${w.range} м`);
@@ -15837,23 +15870,24 @@ function profile(g,R){
     const mm=x.text.match(/Режимы? стрельбы:?\s*([\d\-–—½]+)\s*\/?\s*([\d\-–—]*)/i);const half=mm&&/½/.test(mm[1]);const single=!mm||/[\d½]/.test(mm[1]);let burst=half?2:mm&&/\d/.test(mm[2])?Number(mm[2]):null;const bookBurst=burst;
     if(kind==="ranged"&&hasOv(g.blen))burst=Number(g.blen)||null;
     const step=Number(g.bstep)||BSTEP_DEF;
-    return {act:w.act||null,bookBurst,bookWhirl:w.whirl||0,step,pen:w.pen!=null?w.pen+pen:(pen||null),crit,whirl,mag:kind==="ranged"&&w.mag?Number(w.mag):null,single,burst,kind,line,props,hit,skill,dmg:dmgExpr,dice:w.dice,flat:(w.flat||0)+dmg,bs:w.bs||[],total:R?R.tot[skill]+hit:null,melee,notes,orig:x.text,changed:mods.length>0||favorEffects(g.id).length>0};
+    return {act:w.act||null,bookBurst,bookWhirl:w.whirl||0,step,pen:w.pen!=null?w.pen+pen:(pen||null),crit,whirl,mag:kind==="ranged"&&w.mag?Number(w.mag):null,single,burst,kind,line,props,hit,skill,dmg:dmgExpr,dice:dmgExpr?(w.dice||"0d1"):w.dice,flat:(w.flat||0)+dmg,bs:w.bs||[],total:R?R.tot[skill]+hit:null,melee,notes,orig:x.text,own:ov,changed:mods.length>0||favorEffects(g.id).length>0};
   }
   if(kind==="armor"){
     const m=x.text.match(/^(\d+)\s*\((\d+)\)/); let a=m?Number(m[1]):0,d=m?Number(m[2]):0;
     let cls=(x.name.match(/\((Легкая|Средняя|Тяжелая|Бронекостюм)/)||[])[1]||"";
+    if(hasOv(g.carmor))a=Number(g.carmor)||0;if(hasOv(g.cdur))d=Number(g.cdur)||0;if(g.ccls)cls=g.ccls;
     mods.forEach(md=>{a+=md.armor||0;d+=md.dur||0;if(md.cls)cls=md.cls;});
     favorEffects(g.id).forEach(({eff})=>{d+=eff.dur||0;a+=eff.armor||0;});
     a=Math.max(0,a);
     const extra=x.text.replace(/^\d+\s*\(\d+\)\s*[,.]?\s*/,"");
     const xp=(g.xprops||[]).filter(x=>!new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(extra));
-    return {kind,armor:a,dur:d,line:`Броня ${a}, прочность ${d}${cls?", "+cls.toLowerCase()+(cls==="Бронекостюм"?"":" броня"):""}${extra?". "+extra:""}${xp.length?". "+xp.join(", "):""}`,stats:mods.filter(m=>m.stat).map(m=>({k:m.stat,src:m.name})),notes,orig:x.text,changed:mods.length>0};
+    return {kind,armor:a,dur:d,line:`Броня ${a}, прочность ${d}${cls?", "+cls.toLowerCase()+(cls==="Бронекостюм"?"":" броня"):""}${extra?". "+extra:""}${xp.length?". "+xp.join(", "):""}`,stats:mods.filter(m=>m.stat).map(m=>({k:m.stat,src:m.name})),notes,orig:x.text,own:GEAROV.some(f=>hasOv(g[f])),changed:mods.length>0};
   }
   if(kind==="shield"||kind==="shieldplain"){
-    let a=Number((x.text.match(/Добавляет (\d+)/)||[])[1]||0);
+    let a=Number((x.text.match(/Добавляет (\d+)/)||[])[1]||0);if(hasOv(g.carmor))a=Number(g.carmor)||0;
     mods.forEach(m=>{if(m.setArmor)a=m.setArmor;});
     favorEffects(g.id).forEach(({eff})=>{a+=eff.armor||0;});
-    return {kind,armor:a,dur:null,line:`+${a} к броне${/Одноручное/i.test(x.text)?", одноручное":""}`,notes,orig:x.text,changed:mods.length>0};
+    return {kind,armor:a,dur:null,line:`+${a} к броне${/Одноручное/i.test(x.text)?", одноручное":""}`,notes,orig:x.text,own:hasOv(g.carmor),changed:mods.length>0};
   }
   return null;
 }
@@ -16420,9 +16454,9 @@ function plantAuto(g){let k="misc";try{k=gearGroupOf(g);}catch(e){}if(k!=="expl"
 function plantUI(g){if(g.plant===false||(g.plant!==true&&!plantAuto(g)))return "";
   return `<div class="noprint" style="margin-top:6px"><button class="btn small primary" data-plant="${g.id}" ${Number(g.qty)>0?"":"disabled"}>Установить: тест Сообразительности</button></div>`;}
 function gEditable(g){return !g.opts&&(gearRef(g)!=null||(g.src!=="class"&&g.ref==null));}
-function gEditBtn(g){if(!gEditable(g))return "";const on=EDITG.has(g.id);return `<button class="gedit noprint" data-gearedit="${g.id}" aria-pressed="${on}" aria-label="${on?"Закончить изменение":"Изменить название, описание и тип"}" title="${on?"Готово":"Изменить"}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${on?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'}</svg></button>`;}
+function gEditBtn(g){if(!gEditable(g))return "";const on=EDITG.has(g.id);return `<button class="gedit noprint" data-gearedit="${g.id}" aria-pressed="${on}" aria-label="${on?"Закончить изменение":"Изменить характеристики и описание"}" title="${on?"Готово":"Изменить"}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${on?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'}</svg></button>`;}
 const ARMPROPS=["Подвижная","Замкнутая система жизнеобеспечения","Фонарь","Силовое поле","Улучшенное силовое поле","Бонус силы ×2","Сенсоры","Оптический комплекс","Джетпак","Встроенный коммуникатор"];
-function armPropsUI(g){const on=g.xprops||[];return `<div class="noprint" style="margin-top:8px"><div class="note">Свойства брони (из Арсенала)</div><div class="pillset" style="margin-top:4px">${ARMPROPS.map(x=>`<button class="pill" data-xprop="${g.id}|${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`).join("")}</div></div>`;}
+function armPropsUI(g){const on=g.xprops||[];return `<div class="noprint"><h5 class="gedh">Свойства</h5><div class="pillset">${ARMPROPS.map(x=>`<button class="pill" data-xprop="${g.id}|${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`).join("")}</div></div>`;}
 function plantSelect(g){const v=g.plant===true?"on":g.plant===false?"off":"";return `<label class="note noprint" style="display:flex;flex-direction:column;gap:3px;margin-top:8px">Кнопка «Установить: тест Сообразительности»<select class="sel" data-gplant="${g.id}"><option value="" ${v===""?"selected":""}>Автоматически: ${plantAuto(g)?"есть":"нет"}</option><option value="on" ${v==="on"?"selected":""}>Показывать</option><option value="off" ${v==="off"?"selected":""}>Не показывать</option></select></label>`;}
 function grpSelect(g){let auto="misc";try{const k=g.grp;g.grp=null;auto=gearGroupOf(g);g.grp=k;}catch(e){}const al=(GGRP.find(x=>x[0]===auto)||["",""])[1];
   return `<label class="note noprint" style="display:flex;flex-direction:column;gap:3px;margin-top:8px">Тип снаряжения (раздел)<select class="sel" data-ggset="${g.id}"><option value="">Автоматически: ${esc(al)}</option>${GGRP.map(([k,l])=>`<option value="${k}" ${g.grp===k?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`;}
@@ -17142,6 +17176,7 @@ document.addEventListener("click",e=>{
   if(d.cfxdel){const [id,i]=d.cfxdel.split("|");const g=C.gear.find(x=>x.id===id);g.cfx=(g.cfx||[]).filter((_,j)=>j!==Number(i));render();return;}
   if(d.gearedit){if(EDITG.has(d.gearedit)){EDITG.delete(d.gearedit);render();return;}EDITG.add(d.gearedit);GOPEN.add(d.gearedit);render();const el=document.querySelector(`input[data-gear="${d.gearedit}|name"]`);if(el)el.focus();return;}
   if(d.geardone){EDITG.delete(d.geardone);render();return;}
+  if(d.gearbook){const id=d.gearbook;askConfirm("Вернуть характеристики и описание как в книге? Свои значения сотрутся.",()=>{const g=C.gear.find(x=>x.id===id);if(!g)return;[...GEAROV,"blen","bstep","desc"].forEach(f=>delete g[f]);save();render();});return;}
   if(d.cls2){if(!C.cls2)C.cls2={i:null,ans:{},bonus:false};if(d.cls2==="set"){const v=$("#cls2Pick");if(!v)return;C.cls2={i:Number(v.value),ans:{},bonus:false};toast("Второй класс: "+BOOK.classes[C.cls2.i].variant);}else{C.cls2={i:null,ans:{},bonus:false};}render();return;}
   if(d.geardesc0){const g=C.gear.find(x=>x.id===d.geardesc0);delete g.desc;render();return;}
   if(d.modopen){MDLG.id=d.modopen;renderMods();$("#modDlg").showModal();return;}
@@ -22802,12 +22837,210 @@ const r0=render;render=function(){const out=r0.apply(this,arguments);after();ret
 X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
 })();
 
+/* ===== ux113: свои вкладки «Листа» и «Миссии» — название, порядок, скрыть, новые вкладки.
+   Разделы листа — в любую вкладку и в любом порядке; в «Миссии» — закрепить раздел листа во вкладке.
+   Раскладка одна на устройство (localStorage x113lay), «Сбросить» — стандартная. Создание персонажа не настраивается.
+   v113: правка — на месте (ux114 ниже), окна больше нет. ===== */
+(function(){
+const E=s=>X3.esc(String(s==null?"":s));
+const DEF={l:[["char","Характ.","Характеристики"],["state","Сост.","Состояние"],["trk","Трекеры","Трекеры"],["gear","Снаряж.","Снаряжение"],["tal","Таланты","Таланты"],["merit","Заслуги","Заслуги"],["bless","Благосл.","Благословения сил"],["bio","Досье","Досье"]],
+  m:[["hod","Ход","Ход"],["dmg","Состояние","Состояние"],["tal","Таланты","Таланты"],["log","Журнал","Журнал"]]};
+const SEC={"Характеристики":"char","Состояние и ранения":"state","Трекеры":"trk","Психические расстройства":"state",
+  "Снаряжение":"gear","Таланты":"tal","Благословения сил":"bless","Заслуги":"merit"};
+const NAMES=["Общие сведения","Характеристики","Трекеры","Состояние и ранения","Психические расстройства","Снаряжение","Детали и особенности","Заслуги","Благословения сил","Таланты","Прошедшие игры","История изменений"];
+/* в «Миссии» свёрнутый лист несёт только эти разделы («Состояние и ранения» уже на своей вкладке) */
+const MISN=["Характеристики","Трекеры","Снаряжение","Таланты"];
+const LS="x113lay";
+let U;try{U=JSON.parse(localStorage.getItem(LS));}catch(e){U=null;}
+if(!U||typeof U!=="object")U={};
+const P=pg=>U[pg]&&typeof U[pg]==="object"?U[pg]:(U[pg]={});
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(U));}catch(e){}dyn();};
+/* вкладки в порядке пользователя; стандартные, которых нет в сохранённом (новая версия), — в конец */
+const list=pg=>{const d=DEF[pg],seen=new Set(),out=[];
+  (Array.isArray(P(pg).tabs)?P(pg).tabs:[]).forEach(x=>{if(!x||typeof x.id!=="string"||seen.has(x.id))return;const b=d.find(y=>y[0]===x.id);if(!b&&!/^u[a-z0-9]+$/.test(x.id))return;seen.add(x.id);
+    const lb=typeof x.label==="string"?x.label.slice(0,16):"";out.push({id:x.id,short:lb||(b?b[1]:"Вкладка"),full:lb||(b?b[2]:"Вкладка"),def:b?b[2]:"",label:lb,off:!!x.off&&!(pg==="m"&&x.id==="hod"),own:!b});});
+  d.forEach(b=>{if(!seen.has(b[0]))out.push({id:b[0],short:b[1],full:b[2],def:b[2],label:"",off:false,own:false});});
+  return out;};
+const store=(pg,a)=>{P(pg).tabs=a.map(x=>({id:x.id,label:x.label||undefined,off:x.off||undefined}));};
+const L=X3.L113={list,
+  vis(pg){const a=list(pg),v=a.filter(x=>!x.off);return (v.length?v:a.slice(0,1)).map(x=>[x.id,x.short,x.full]);},
+  /* «sheet» в «Миссии» — старый переход «К разделу …» (показать всё), его не трогаем */
+  fix(pg,t){if(pg==="m"&&t==="sheet")return t;const v=L.vis(pg);return v.some(x=>x[0]===t)?t:v[0][0];},
+  secTab(n){const id=(P("l").sec||{})[n];return id&&list("l").some(x=>x.id===id)?id:(SEC[n]||"bio");},
+  pin(n){const id=(P("m").pin||{})[n];return id&&list("m").some(x=>x.id===id&&!x.off)?id:null;}};
+/* скрытие чужих вкладок — правилами по живым атрибутам (как в ux86/ux87): поздние слои меняют data-x86 после разметки */
+function dyn(){let st=document.getElementById("x113dyn");if(!st){st=document.createElement("style");st.id="x113dyn";document.head.appendChild(st);}
+  st.textContent="@media screen{"+list("m").map(x=>`#main[data-x86t="${x.id}"] > [data-x86]:not([data-x86~="${x.id}"]):not([data-x86~="all"])`)
+    .concat(list("l").map(x=>`#sheet[data-x87t="${x.id}"] > details.sec[data-x87]:not([data-x87="${x.id}"])`)).join(",")+"{display:none!important}}";}
+dyn();
+X3.ico113=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>`;
+
+/* «Лист»: показать вкладку t (и без перерисовки — для «К разделу …») */
+X3.show87=function(sh,t){sh.dataset.x87t=t;const s=[...sh.querySelectorAll(":scope > details.sec[data-x87]")],n=s.filter(d=>d.dataset.x87===t).length;
+  s.forEach(d=>d.classList.toggle("x113one",d.dataset.x87===t&&n===1));
+  let h=sh.querySelector(":scope > .x113empty");
+  if(!n){if(!h){h=document.createElement("div");h.className="x113empty note noprint";sh.prepend(h);}h.innerHTML=`Во вкладке пока нет разделов. <button type="button" class="jump ph" data-x113open="l">Настроить вкладки</button>`;}else if(h)h.remove();};
+/* «Лист»: порядок разделов, если пользователь его менял */
+X3.ord113=function(sh,secs){const o=P("l").ord;sh.classList.toggle("x113o",Array.isArray(o)&&o.length>0);if(!Array.isArray(o)||!o.length||secs.length<2)return;
+  const ix=d=>{const i=o.indexOf(d.dataset.sec||"");return i<0?1e3:i;};
+  const s=secs.map((d,i)=>[d,i]).sort((a,b)=>ix(a[0])-ix(b[0])||a[1]-b[1]).map(x=>x[0]);if(s.every((d,i)=>d===secs[i]))return;
+  const ph=document.createComment("");secs[0].before(ph);let r=ph;s.forEach(d=>{r.after(d);r=d;});ph.remove();};
+/* «Миссия»: закреплённые разделы листа — из свёрнутого листа во вкладку */
+const nameOf=d=>d.dataset.sec||(((d.querySelector("summary")||{}).textContent||"").trim());
+/* закреплённый раздел выглядит как на «Листе»: правила «#sheet …» один раз копируются для «#main .x113pin …» */
+let css113=false;
+const pinCss=()=>{if(css113)return;css113=true;const out=[];
+  const walk=(rules,wrap)=>{for(const r of rules){try{
+    if(r.selectorText&&r.selectorText.includes("#sheet"))out.push(wrap(r.cssText.replace(/#sheet(?![\w-])/g,"#main .x113pin")));
+    else if(r.media&&r.cssRules)walk(r.cssRules,c=>wrap(`@media ${r.conditionText||r.media.mediaText}{${c}}`));}catch(e){}}};
+  for(const sh of document.styleSheets){if(sh.ownerNode&&sh.ownerNode.id==="x113dyn")continue;try{walk(sh.cssRules,c=>c);}catch(e){}}
+  const st=document.createElement("style");st.id="x113pincss";st.textContent=out.join(" ");document.head.appendChild(st);};
+X3.pin113=function(m){const fold=m.querySelector('.x40fold[data-x40="sheet"]'),t=X3.tab86;if(Object.keys(P("m").pin||{}).length)pinCss();
+  m.querySelectorAll(":scope > .x113empty").forEach(x=>x.remove());
+  if(fold){const secs=[...fold.querySelectorAll("details.sec")];Object.keys(P("m").pin||{}).forEach(n=>{const tab=L.pin(n);if(!tab)return;const d=secs.find(x=>nameOf(x)===n);if(!d)return;
+    let box=m.querySelector(`:scope > .x113pin[data-x113="${tab}"]`);if(!box){box=document.createElement("div");box.className="sheet x113pin";box.dataset.x113=tab;fold.before(box);}
+    box.appendChild(d);d.open=true;});}
+  const me=list("m").find(x=>x.id===t);
+  if(me&&me.own&&!m.querySelector(`:scope > .x113pin[data-x113="${t}"]`)){const h=document.createElement("div");h.className="x113empty note noprint";h.dataset.x113=t;
+    h.innerHTML=`Во вкладке пока ничего нет: закрепите сюда разделы листа. <button type="button" class="jump ph" data-x113open="m">Настроить вкладки</button>`;m.appendChild(h);}};
+/* «Миссия»: показать вкладку t */
+X3.show86=function(m,t){m.dataset.x86t=t;};
+
+/* ---------- ux114: правка вкладок на месте — прямо на «Листе» и в «Миссии» (окно v112 убрано).
+   Вкладки и разделы перетаскиваются; нажатие открывает шторку с теми же действиями кнопками (для тех, кому тащить неудобно). ---------- */
+const SV=(d,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const IC={grip:"M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",plus:"M12 5v14M5 12h14",left:"M15 6l-6 6 6 6",right:"M9 6l6 6-6 6",up:"M6 15l6-6 6 6",down:"M6 9l6 6 6-6",
+  eyeoff:"M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A9.5 9.5 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.2 6.3C4.2 7.6 2.7 9.6 2 12c1 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1",edit:"M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"};
+const names=()=>{const s=new Set(NAMES);document.querySelectorAll("#sheet > details.sec[data-sec],.x40fold details.sec[data-sec],.x113pin details.sec[data-sec]").forEach(d=>s.add(d.dataset.sec));
+  const o=P("l").ord||[],ix=n=>{const i=o.indexOf(n);return i<0?1e3+(NAMES.indexOf(n)<0?99:NAMES.indexOf(n)):i;};return [...s].sort((a,b)=>ix(a)-ix(b));};
+const pins=()=>{const p=P("m");return p.pin&&typeof p.pin==="object"?p.pin:(p.pin={});};
+const secsOf=(pg,t)=>pg==="l"?names().filter(n=>L.secTab(n)===t):Object.keys(pins()).filter(n=>pins()[n]===t&&MISN.includes(n));
+const addable=(pg,t)=>pg==="l"?names().filter(n=>L.secTab(n)!==t):MISN.filter(n=>pins()[n]!==t);
+const tabName=(pg,id)=>(list(pg).find(x=>x.id===id)||{}).full||"";
+const BUILT={hod:"бой, действия и особенность класса. Вкладка заполняется, когда миссия начата",dmg:"урон, лечение и состояния",tal:"таланты, навыки и Силы",log:"журнал боя"};
+const ED=X3.ed114={pg:null,cur:null,sh:null};
+const page=()=>STEP===7?"l":STEP===10?"m":null;
+const newTab=pg=>{const T=list(pg),id="u"+Date.now().toString(36);T.push({id,label:"Вкладка "+(T.length+1)});store(pg,T);return id;};
+
+let hooked=false;
+X3.open113=function(pg,tab){pg=pg||page();if(!pg)return;X3.navOpen=false;
+  if(!hooked){hooked=true;const r0=render;render=function(){const out=r0.apply(this,arguments);try{deco();}catch(e){console.error(e);}return out;};}
+  if(page()!==pg)STEP=pg==="l"?7:10;
+  ED.pg=pg;ED.cur=tab||(pg==="l"?X3.tab87:X3.tab86);if(!list(pg).some(x=>x.id===ED.cur))ED.cur=list(pg)[0].id;
+  render();scrollTo(0,0);const c=document.querySelector(`[data-x114tab="${ED.cur}"]`);if(c)c.focus({preventScroll:true});};
+const exit=()=>{const pg=ED.pg;ED.pg=null;const d=document.getElementById("x114dlg");if(d&&d.open)d.close();
+  if(pg&&L.vis(pg).some(x=>x[0]===ED.cur)){try{localStorage.setItem(pg==="l"?"x87tab":"x86tab",ED.cur);}catch(e){}if(pg==="l")X3.tab87=ED.cur;else X3.tab86=ED.cur;}
+  document.body.classList.remove("x114ed");render();};
+
+function deco(){const pg=ED.pg,on=!!pg&&page()===pg;document.body.classList.toggle("x114ed",on);if(!on){if(pg)ED.pg=null;return;}
+  const m=document.getElementById("main");if(!m)return;
+  const bar=pg==="l"?m.querySelector(".x87tabs:not(.x91sub)"):m.querySelector(".x86tabs");if(!bar)return;
+  const keep=pg==="l"?(bar.closest(".x111lh")||bar):bar;keep.classList.add("x114keep");
+  const T=list(pg);if(!T.some(x=>x.id===ED.cur))ED.cur=T[0].id;const cur=T.find(x=>x.id===ED.cur);
+  bar.classList.add("x114bar");bar.setAttribute("role","group");bar.setAttribute("aria-label","Вкладки — перетащите, чтобы поменять порядок");
+  bar.innerHTML=T.map(x=>{const sel=x.id===ED.cur;return `<button type="button" class="x86t x114t${x.off?" off":""}" data-x114item="${x.id}" data-x114tab="${x.id}" aria-pressed="${sel}" aria-label="${E(x.full)}${x.off?", скрыта":""}${sel?": переименовать, скрыть, переставить":""}">${x.off?SV(IC.eyeoff):""}<span>${E(x.short)}</span>${sel?SV(IC.edit):""}</button>`;}).join("")+
+    `<button type="button" class="x86t x114t add" data-x114new="1" aria-label="Новая вкладка">${SV(IC.plus)}<span>Вкладка</span></button>`;
+  let hd=m.querySelector(":scope > .x114head");if(!hd){hd=document.createElement("div");hd.className="x114head x114keep noprint";keep.before(hd);}
+  hd.innerHTML=`<div class="x114hrow"><h2 class="x114ttl">Вкладки ${pg==="l"?"листа":"миссии"}</h2><button type="button" class="btn" data-x114reset="1">Сбросить</button><button type="button" class="btn primary" data-x114done="1">Готово</button></div>
+    <p class="x114hint">Перетащите вкладку или раздел, чтобы поменять порядок. Нажмите на выбранную вкладку ещё раз, чтобы переименовать или скрыть её.</p>`;
+  let pn=m.querySelector(":scope > .x114panel");if(!pn){pn=document.createElement("div");pn.className="x114panel x114keep noprint";keep.after(pn);}
+  const ss=secsOf(pg,ED.cur);let h="";
+  if(pg==="m"&&BUILT[ED.cur])h+=`<p class="x114note">Встроено: ${BUILT[ED.cur]}.${ss.length?" Ниже — разделы листа, добавленные сюда.":""}</p>`;
+  if(cur.off)h+=`<p class="x114note">Вкладка скрыта: её не видно на экране, пока вы её не покажете.</p>`;
+  if(ss.length)h+=`<ul class="x114secs" aria-label="Разделы вкладки «${E(cur.full)}»">${ss.map(n=>`<li class="x114sec" data-x114item="${E(n)}"><span class="x114grip" data-x114drag="1" aria-hidden="true">${SV(IC.grip,3)}</span><button type="button" class="x114sb" data-x114sec="${E(n)}"><span>${E(n)}</span>${SV(IC.edit)}</button></li>`).join("")}</ul>`;
+  else if(!(pg==="m"&&BUILT[ED.cur]))h+=`<p class="x114note">Во вкладке «${E(cur.full)}» пока нет разделов.</p>`;
+  if(addable(pg,ED.cur).length)h+=`<button type="button" class="x114addsec" data-x114addsec="1">${SV(IC.plus)}<span>${pg==="l"?"Добавить раздел сюда":"Добавить раздел листа сюда"}</span></button>`;
+  pn.innerHTML=h;}
+
+/* шторка: раздел, вкладка или «добавить сюда» */
+const dlg=()=>document.getElementById("x114dlg");
+const sheet=(kind,arg)=>{ED.sh={kind,arg};draw();const d=dlg();if(d&&!d.open)d.showModal();};
+const chips=(items,sel,attr)=>`<div class="x114chips">${items.map(([v,l,x])=>`<button type="button" class="pill${x?" "+x:""}" data-${attr}="${E(v)}" aria-pressed="${v===sel}">${E(l)}</button>`).join("")}</div>`;
+const ordBtns=(n,same)=>{const i=same.indexOf(n);return same.length<2?"":`<p class="x114lbl">Порядок во вкладке</p><div class="x114row"><button type="button" class="btn" data-x114mv="-1" ${i>0?"":"disabled"}>${SV(IC.up)}Выше</button><button type="button" class="btn" data-x114mv="1" ${i<same.length-1?"":"disabled"}>${SV(IC.down)}Ниже</button></div>`;};
+function draw(){const s=ED.sh,pg=ED.pg,b=document.getElementById("x114body"),tt=document.getElementById("x114ttl");if(!s||!b||!pg)return;let h="";
+  if(s.kind==="sec"){const n=s.arg;tt.textContent=n;const MT=list("m").filter(x=>!x.off).map(x=>[x.id,x.full]);
+    if(pg==="l"){const t=L.secTab(n);
+      h+=`<p class="x114lbl">Вкладка листа</p>`+chips(list("l").map(x=>[x.id,x.full+(x.off?" (скрыта)":"")]).concat([["__new","Новая вкладка","dashed"]]),t,"x114to")+ordBtns(n,secsOf("l",t));
+      if(MISN.includes(n))h+=`<p class="x114lbl">Показывать в «Миссии»</p>`+chips([["","Нет"]].concat(MT),pins()[n]||"","x114pin");}
+    else h+=`<p class="x114lbl">Вкладка миссии</p>`+chips(MT.concat([["","Убрать из «Миссии»","dashed"]]),pins()[n]||"","x114pin")+ordBtns(n,secsOf("m",ED.cur));}
+  else if(s.kind==="tab"){const T=list(pg),i=T.findIndex(x=>x.id===s.arg),x=T[i];if(!x){dlg().close();return;}tt.textContent=x.full;
+    h+=`<label class="x114lbl" for="x114name">Название</label><input id="x114name" class="inp x114inp" maxlength="16" value="${E(x.label||x.full)}" data-x114name="${x.id}" enterkeyhint="done" autocomplete="off">
+      <p class="x114lbl">Место в ряду</p><div class="x114row"><button type="button" class="btn" data-x114tmv="-1" ${i>0?"":"disabled"}>${SV(IC.left)}Левее</button><button type="button" class="btn" data-x114tmv="1" ${i<T.length-1?"":"disabled"}>Правее${SV(IC.right)}</button></div>
+      <div class="x114row x114sep">${pg==="m"&&x.id==="hod"?`<p class="x114note">«Ход» не скрывается: в нём идёт бой.</p>`:`<button type="button" class="btn" data-x114hide="1">${x.off?"Показать вкладку":"Скрыть вкладку"}</button>`}${x.own?`<button type="button" class="btn" data-x114del="1">Удалить вкладку</button>`:""}</div>`;}
+  else{tt.textContent=`Добавить в «${tabName(pg,ED.cur)}»`;
+    h+=`<div class="x114addl">${addable(pg,ED.cur).map(n=>{const from=pg==="l"?tabName("l",L.secTab(n)):pins()[n]?tabName("m",pins()[n]):"";
+      return `<button type="button" class="x114sb" data-x114take="${E(n)}"><span>${E(n)}${from?`<small>${pg==="l"?"сейчас":"уже"} во вкладке «${E(from)}»</small>`:""}</span>${SV(IC.plus)}</button>`;}).join("")}</div>`;}
+  b.innerHTML=h;}
+const apply=close=>{save();const d=dlg();if(close&&d&&d.open)d.close();else draw();render();};
+const toast=t=>{const h=document.querySelector("#main .x114hint");if(h){h.textContent=t;h.classList.add("x114warn");}};
+
+document.addEventListener("click",e=>{
+  if(eat){eat=false;e.stopPropagation();e.preventDefault();return;}
+  const b=e.target.closest&&e.target.closest("[data-x113open],[data-x114tab],[data-x114new],[data-x114sec],[data-x114addsec],[data-x114done],[data-x114reset],#x114close,#x114body button");if(!b||b.disabled)return;
+  if(b.dataset.x113open){e.preventDefault();const md=b.closest("details[open]");if(md)md.open=false;X3.open113(b.dataset.x113open);return;}
+  if(b.id==="x114close"){dlg().close();return;}
+  const pg=ED.pg;if(!pg)return;const T=list(pg);
+  if(b.dataset.x114tab){if(b.dataset.x114tab===ED.cur)sheet("tab",ED.cur);else{ED.cur=b.dataset.x114tab;render();const c=document.querySelector(`[data-x114tab="${ED.cur}"]`);if(c)c.focus();}return;}
+  if(b.dataset.x114new){ED.cur=newTab(pg);save();render();sheet("tab",ED.cur);const f=document.getElementById("x114name");if(f){f.focus();f.select();}return;}
+  if(b.dataset.x114sec){sheet("sec",b.dataset.x114sec);return;}
+  if(b.dataset.x114addsec){sheet("add");return;}
+  if(b.dataset.x114done){exit();return;}
+  if(b.dataset.x114reset){askConfirm(`Вернуть стандартные вкладки ${pg==="l"?"листа":"миссии"}? Свои вкладки и раскладка разделов пропадут.`,()=>{delete U[pg];save();ED.cur=list(pg)[0].id;render();});return;}
+  const s=ED.sh||{},n=s.arg;
+  if(b.dataset.x114to!=null){const p=P("l");p.sec=p.sec||{};p.sec[n]=b.dataset.x114to==="__new"?newTab("l"):b.dataset.x114to;apply(true);return;}
+  if(b.dataset.x114pin!=null){if(b.dataset.x114pin)pins()[n]=b.dataset.x114pin;else delete pins()[n];apply(pg==="m");return;}
+  if(b.dataset.x114mv){const dv=Number(b.dataset.x114mv);
+    if(pg==="l"){const ns=names(),same=secsOf("l",L.secTab(n)),o=same[same.indexOf(n)+dv];if(o==null)return;const a=ns.indexOf(n),c=ns.indexOf(o);[ns[a],ns[c]]=[ns[c],ns[a]];P("l").ord=ns;}
+    else{const same=secsOf("m",ED.cur),i=same.indexOf(n),j=i+dv;if(j<0||j>=same.length)return;[same[i],same[j]]=[same[j],same[i]];const pn=pins(),o={};Object.keys(pn).filter(k=>!same.includes(k)).forEach(k=>o[k]=pn[k]);same.forEach(k=>o[k]=pn[k]);P("m").pin=o;}
+    apply(false);const f=document.querySelector(`#x114body [data-x114mv="${dv}"]`);if(f&&!f.disabled)f.focus();else{const g=document.querySelector("#x114body [data-x114mv]:not([disabled])");if(g)g.focus();}return;}
+  if(b.dataset.x114tmv){const i=T.findIndex(x=>x.id===n),j=i+Number(b.dataset.x114tmv);if(i<0||j<0||j>=T.length)return;[T[i],T[j]]=[T[j],T[i]];store(pg,T);apply(false);
+    const f=document.querySelector(`#x114body [data-x114tmv="${b.dataset.x114tmv}"]`);if(f&&!f.disabled)f.focus();else{const g=document.querySelector("#x114body [data-x114tmv]:not([disabled])");if(g)g.focus();}return;}
+  if(b.dataset.x114hide){const x=T.find(y=>y.id===n);if(!x)return;if(!x.off&&T.filter(y=>!y.off).length<2){dlg().close();toast("Хотя бы одна вкладка должна остаться на экране.");return;}x.off=!x.off;store(pg,T);apply(false);return;}
+  if(b.dataset.x114del){store(pg,T.filter(x=>x.id!==n));const p=P(pg),mp=pg==="l"?p.sec:p.pin;if(mp)Object.keys(mp).forEach(k=>{if(mp[k]===n)delete mp[k];});ED.cur=list(pg)[0].id;apply(true);return;}
+  if(b.dataset.x114take){const k=b.dataset.x114take;if(pg==="l"){const p=P("l");p.sec=p.sec||{};p.sec[k]=ED.cur;}else{delete pins()[k];pins()[k]=ED.cur;}apply(true);}},true);
+/* название: сохраняется при выходе из поля и по «Готово» на клавиатуре */
+const rename=el=>{const pg=ED.pg;if(!pg)return;const T=list(pg),x=T.find(y=>y.id===el.dataset.x114name);if(!x)return;const v=el.value.trim().slice(0,16),lb=v&&v!==x.def?v:"";if(lb===x.label)return;x.label=lb;store(pg,T);save();render();
+  const t=document.getElementById("x114ttl");if(t)t.textContent=lb||x.def;};
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.x114name)rename(e.target);});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.x114name){e.preventDefault();rename(e.target);dlg().close();return;}
+  if(e.key==="Escape"&&ED.pg&&!document.querySelector("dialog[open]")){e.preventDefault();exit();}});
+document.addEventListener("close",e=>{if(e.target&&e.target.id==="x114dlg"){ED.sh=null;const c=document.querySelector(`[data-x114tab="${ED.cur}"]`);if(c)c.focus({preventScroll:true});}},true);
+
+/* перетаскивание: вкладка — целиком, раздел — за ручку; после броска клик не срабатывает */
+let dr=null,eat=false,lp=null;
+document.addEventListener("pointerdown",e=>{eat=false;if(e.button>0)return;
+  if(ED.pg){const h=e.target.closest&&e.target.closest(".x114bar [data-x114item],[data-x114drag]"),it=h&&h.closest("[data-x114item]");if(it)dr={it,h,x:e.clientX,y:e.clientY,on:false,id:e.pointerId};return;}
+  /* долгое нажатие на вкладку — правка вкладок */
+  const t=e.target.closest&&e.target.closest("#main [data-x87tab],#main .x86tabs [data-x86tab]");if(!t)return;
+  const pg=t.dataset.x87tab?"l":"m",id=t.dataset.x87tab||t.dataset.x86tab;
+  lp={x:e.clientX,y:e.clientY,id:e.pointerId,tm:setTimeout(()=>{lp=null;eat=true;try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}X3.open113(pg,id);},550)};});
+document.addEventListener("pointermove",e=>{
+  if(lp&&e.pointerId===lp.id&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10){clearTimeout(lp.tm);lp=null;}
+  if(!dr||e.pointerId!==dr.id)return;
+  if(!dr.on){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<8)return;dr.on=true;dr.it.classList.add("x114lift");document.body.classList.add("x114drag");try{dr.h.setPointerCapture(e.pointerId);}catch(_){}}
+  e.preventDefault();
+  const sib=[...dr.it.parentElement.querySelectorAll(":scope > [data-x114item]")];
+  const ov=sib.find(o=>{if(o===dr.it)return false;const r=o.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
+  if(ov){if(sib.indexOf(dr.it)<sib.indexOf(ov))ov.after(dr.it);else ov.before(dr.it);}},{passive:false});
+const drop=e=>{if(lp&&e.pointerId===lp.id){clearTimeout(lp.tm);lp=null;}
+  if(!dr||e.pointerId!==dr.id)return;const d=dr;dr=null;if(!d.on)return;d.it.classList.remove("x114lift");document.body.classList.remove("x114drag");
+  if(e.type==="pointercancel"){render();return;}
+  eat=true;const pg=ED.pg,ids=[...d.it.parentElement.querySelectorAll(":scope > [data-x114item]")].map(x=>x.dataset.x114item);
+  if(d.it.closest(".x114bar")){const T=list(pg);store(pg,ids.map(id=>T.find(x=>x.id===id)).filter(Boolean));}
+  else if(pg==="l"){const ns=names(),pos=ids.map(n=>ns.indexOf(n)).sort((a,b)=>a-b);pos.forEach((p,i)=>{ns[p]=ids[i];});P("l").ord=ns;}
+  else{const pn=pins(),o={};Object.keys(pn).filter(k=>!ids.includes(k)).forEach(k=>o[k]=pn[k]);ids.forEach(k=>o[k]=pn[k]);P("m").pin=o;}
+  save();render();};
+document.addEventListener("pointerup",drop);document.addEventListener("pointercancel",drop);
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#main [data-x87tab],#main .x86tabs [data-x86tab],.x114bar"))e.preventDefault();});
+})();
+
 /* ===== ux86: «Миссия» в бою — вкладки вместо ленты в три экрана.
    Наверху всегда полоса ОЗ/Судьба/«Ко всем тестам» и ряд вкладок: Ход · Урон · Таланты · Журнал · Лист.
    На экране одна вкладка; вход в бой и «Новый ход» открывают «Ход», в остальное время помнится последняя. ===== */
 (function(){
 const E=s=>X3.esc(String(s==null?"":s));
-const TABS=[["hod","Ход"],["dmg","Состояние"],["tal","Таланты"],["log","Журнал"]];
+const TABS=()=>X3.L113.vis("m");
 const LS="x86tab";
 X3.tab86=(()=>{try{const t=localStorage.getItem(LS);return t&&t!=="sheet"?t:"hod";}catch(e){return "hod";}})();
 X3.seen86="";
@@ -22816,7 +23049,7 @@ const setTab=t=>{X3.tab86=t;try{localStorage.setItem(LS,t);}catch(e){}};
 const key=x=>x?`${x.r}|${x.t}`:"";
 
 /* какой блок «Миссии» к какой вкладке; всё незнакомое — во «Ход» */
-const tagOf=el=>{if(el.classList.contains("mstrip")||el.classList.contains("x86tabs")||el.classList.contains("x85sr"))return "all";
+const tagOf=el=>{if(el.classList.contains("x113pin")||el.classList.contains("x113empty"))return el.dataset.x113;if(el.classList.contains("mstrip")||el.classList.contains("x86tabs")||el.classList.contains("x85sr"))return "all";
   if(el.classList.contains("combat"))return "hod log";
   if(el.classList.contains("x83state"))return "dmg";
   if(el.classList.contains("x3tal"))return "tal";
@@ -22830,12 +23063,13 @@ X3.badge86=function(){const h=X3.hpNow39(),w=W(),bad=h.cur<h.max/2||(Number(w.cr
   return {dmg:`<span class="x86b ${bad?"bad":""}">${h.cur}/${h.max}</span>`,log:n?`<span class="x86b new" aria-label="новых записей: ${n}">${n}</span>`:""};};
 
 X3.tabs86=function(){const m=document.getElementById("main");document.body.classList.toggle("x86",!!(m&&STEP===10));if(!m||STEP!==10){if(m)delete m.dataset.x86t;return;}
+  X3.tab86=X3.L113.fix("m",X3.tab86);X3.pin113(m);
   if(X3.tab86==="log")X3.seen86=key((C.cbLog||[])[0]);
   const t=X3.tab86,b=X3.badge86();
   let bar=m.querySelector(".x86tabs");if(!bar){bar=document.createElement("nav");bar.className="x86tabs noprint";bar.setAttribute("role","tablist");bar.setAttribute("aria-label","Разделы боя");const s=m.querySelector(".mstrip");if(s)s.after(bar);else m.prepend(bar);}
-  bar.innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" class="x86t" data-x86tab="${k}" aria-selected="${k===t}">${E(l)}${b[k]||""}</button>`).join("");
+  bar.innerHTML=TABS().map(([k,l])=>`<button type="button" role="tab" class="x86t" data-x86tab="${k}" aria-selected="${k===t}">${E(l)}${b[k]||""}</button>`).join("")+`<button type="button" class="x86t x113ed" data-x113open="m" aria-label="Настроить вкладки" title="Настроить вкладки">${X3.ico113}</button>`;
   [...m.children].forEach(el=>{el.dataset.x86=tagOf(el);});
-  m.dataset.x86t=t;
+  X3.show86(m,t);
   /* «Лист» и «Урон» сразу открыты: вкладка и есть «раскрыть»; «Ещё в бою» (навыки, Силы) на «Талантах» раскрывается сам игрок */
   if(t==="sheet"){const f=m.querySelector('.x40fold[data-x40="sheet"]');if(f)f.open=true;}
   if(t==="dmg"){const d=m.querySelector(".x83state details.sec");if(d)d.open=true;}
@@ -22856,12 +23090,12 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const bar=document.querySelector("#main .x86tabs");if(bar){const y=bar.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(bar).top)||0);if(scrollY>y)scrollTo(0,y);}});
 /* стрелки по вкладкам с клавиатуры */
 document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-x86tab]");if(!b||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;e.preventDefault();
-  const i=TABS.findIndex(x=>x[0]===b.dataset.x86tab),n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length][0];setTab(n);render();const nb=document.querySelector(`[data-x86tab="${n}"]`);if(nb)nb.focus();});
+  const T=TABS(),i=T.findIndex(x=>x[0]===b.dataset.x86tab),n=T[(i+(e.key==="ArrowRight"?1:T.length-1))%T.length][0];setTab(n);render();const nb=document.querySelector(`[data-x86tab="${n}"]`);if(nb)nb.focus();});
 /* начало боя и новый ход — к «Ходу» */
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cbturn]");if(b)setTab("hod");},true);
 /* «К разделу …» в бою: сначала показать нужную вкладку (без перерисовки — кнопка перехода сама прокрутит) */
-window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jumpsec]");if(!b||STEP!==10)return;const t=b.dataset.jumpsec==="Состояние и ранения"?"dmg":"sheet";setTab(t);
-  const m=document.getElementById("main");m.dataset.x86t=t;m.querySelectorAll("[data-x86tab]").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.x86tab===t)));
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jumpsec]");if(!b||STEP!==10)return;const t=b.dataset.jumpsec==="Состояние и ранения"?"dmg":(X3.L113.pin(b.dataset.jumpsec)||"sheet");setTab(t);
+  const m=document.getElementById("main");X3.show86(m,t);m.querySelectorAll("[data-x86tab]").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.x86tab===t)));
   if(t==="sheet"){const f=m.querySelector('.x40fold[data-x40="sheet"]');if(f)f.open=true;}},true);
 
 const r0=render;render=function(){const out=r0.apply(this,arguments);try{X3.tabs86();}catch(e){console.error(e);}return out;};
@@ -22873,28 +23107,26 @@ X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error
    Характ. · Состояние · Снаряж. · Таланты · Досье; вкладка помнится, разделы внутри открыты ===== */
 (function(){
 const E=s=>X3.esc(String(s==null?"":s));
-const TABS=[["char","Характ.","Характеристики"],["state","Сост.","Состояние"],["trk","Трекеры","Трекеры"],["gear","Снаряж.","Снаряжение"],["tal","Таланты","Таланты"],["merit","Заслуги","Заслуги"],["bless","Благосл.","Благословения сил"],["bio","Досье","Досье"]];
-const SEC={"Характеристики":"char","Состояние и ранения":"state","Трекеры":"trk","Психические расстройства":"state",
-  "Снаряжение":"gear","Таланты":"tal","Благословения сил":"bless","Заслуги":"merit"};
+const TABS=()=>X3.L113.vis("l");
 const LS="x87tab";
 X3.tab87=(()=>{try{return localStorage.getItem(LS)||"char";}catch(e){return "char";}})();
 const setTab=t=>{X3.tab87=t;try{localStorage.setItem(LS,t);}catch(e){}};
-const tabOf=name=>SEC[name]||"bio";
+const tabOf=name=>X3.L113.secTab(name);
 
 X3.tabs87=function(){const sh=STEP===7&&document.getElementById("sheet");if(!sh)return;const secs=[...sh.querySelectorAll(":scope > details.sec")];if(!secs.length)return;
-  const t=X3.tab87;secs.forEach(d=>{d.dataset.x87=tabOf(d.dataset.sec||"");if(d.dataset.x87===t)d.open=true;});
-  sh.dataset.x87t=t;
+  const t=X3.tab87=X3.L113.fix("l",X3.tab87);secs.forEach(d=>{d.dataset.x87=tabOf(d.dataset.sec||"");if(d.dataset.x87===t)d.open=true;});X3.ord113(sh,secs);
+  X3.show87(sh,t);
   const h=X3.hpNow39(),w=W(),bad=h.cur<h.max/2||(Number(w.crit)||0)>0||h.cur<=0;
   const badge={state:`<span class="x86b ${bad?"bad":""}">${h.cur}/${h.max}</span>`};
   let bar=document.querySelector("#main .x87tabs");if(!bar){bar=document.createElement("nav");bar.className="x87tabs noprint";bar.setAttribute("role","tablist");bar.setAttribute("aria-label","Разделы листа");sh.before(bar);}
-  bar.innerHTML=TABS.map(([k,l,full])=>`<button type="button" role="tab" class="x86t" data-x87tab="${k}" aria-selected="${k===t}"${l!==full?` aria-label="${E(full)}"`:""}>${E(l)}${badge[k]||""}</button>`).join("");};
+  bar.innerHTML=TABS().map(([k,l,full])=>`<button type="button" role="tab" class="x86t" data-x87tab="${k}" aria-selected="${k===t}"${l!==full?` aria-label="${E(full)}"`:""}>${E(l)}${badge[k]||""}</button>`).join("");};
 
 const scrollToBar=()=>{const bar=document.querySelector("#main .x87tabs");if(!bar)return;const y=bar.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(bar).top)||0);if(scrollY>y)scrollTo(0,y);};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x87tab]");if(!b)return;setTab(b.dataset.x87tab);render();scrollToBar();});
 document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-x87tab]");if(!b||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;e.preventDefault();
-  const i=TABS.findIndex(x=>x[0]===b.dataset.x87tab),n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length][0];setTab(n);render();const nb=document.querySelector(`[data-x87tab="${n}"]`);if(nb)nb.focus();});
+  const T=TABS(),i=T.findIndex(x=>x[0]===b.dataset.x87tab),n=T[(i+(e.key==="ArrowRight"?1:T.length-1))%T.length][0];setTab(n);render();const nb=document.querySelector(`[data-x87tab="${n}"]`);if(nb)nb.focus();});
 /* «К разделу …» на «Листе»: сначала нужная вкладка (без перерисовки — переход сам прокрутит) */
-window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jumpsec]");if(!b||STEP!==7)return;const sh=document.getElementById("sheet");if(!sh)return;const t=tabOf(b.dataset.jumpsec);setTab(t);sh.dataset.x87t=t;
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jumpsec]");if(!b||STEP!==7)return;const sh=document.getElementById("sheet");if(!sh)return;const t=tabOf(b.dataset.jumpsec);setTab(t);X3.show87(sh,t);
   document.querySelectorAll("[data-x87tab]").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.x87tab===t)));sh.querySelectorAll(`:scope > details.sec[data-x87="${t}"]`).forEach(d=>{d.open=true;});},true);
 
 const r0=render;render=function(){const out=r0.apply(this,arguments);try{X3.tabs87();}catch(e){console.error(e);}return out;};
@@ -22918,6 +23150,7 @@ const ICO={hod:"M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2",
   dmg:"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM8.5 11.5h2l1-2 1.5 4 1-2h1.5",
   tal:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
   log:"M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  box:"M4 5h16v14H4zM4 10h16",
   more:"M5 12h.01M12 12h.01M19 12h.01"};
 
 /* ---------- 5. метки вкладок боя (общие для верхнего ряда и нижнего меню) ---------- */
@@ -22928,12 +23161,14 @@ const bd0=X3.badge86;if(bd0)X3.badge86=function(){const b=bd0.apply(this,argumen
 const nav0=X3.bottomNav;
 X3.bottomNav=function(){const out=nav0.apply(this,arguments);document.body.classList.toggle("x88",on88());if(!on88())return out;
   const el=document.getElementById("x3nav");if(!el)return out;const t=X3.tab86||"hod",m=X3.marks88();
-  const tab=(k,l)=>`<button type="button" class="x3nb x88nb ${t===k?"on":""}" data-x86tab="${k}" aria-current="${t===k?"page":"false"}">${I(ICO[k])}<span>${l}</span>${m[k]?`<i class="x88m">${m[k]}</i>`:""}</button>`;
+  const tab=(k,l)=>`<button type="button" class="x3nb x88nb ${t===k?"on":""}" data-x86tab="${k}" aria-current="${t===k?"page":"false"}">${I(ICO[k]||ICO.box)}<span>${E(l)}</span>${m[k]?`<i class="x88m">${m[k]}</i>`:""}</button>`;
   const rest=[...document.querySelectorAll("#modeTabs button[data-go]")].map(b=>({go:b.dataset.go,label:((b.querySelector(".tshort")||b).textContent||"").trim()})).filter(x=>x.go!=="10"&&!/Создание/.test(x.label));
-  el.innerHTML=tab("hod","Ход")+tab("dmg","Состояние")+tab("tal","Таланты")+tab("log","Журнал")+
+  const vt=X3.L113.vis("m");el.innerHTML=vt.slice(0,4).map(([k,l])=>tab(k,l)).join("")+
     `<button type="button" class="x3nb" data-x3more="1" aria-expanded="${X3.navOpen}" aria-label="Ещё: лист, кубы, комната, конец боя">${I(ICO.more)}<span>Ещё</span></button>`+
     (X3.navOpen?`<div class="x3navmore" role="menu">
+      ${vt.slice(4).map(([k,l])=>`<button type="button" class="x3nmi" data-x86tab="${k}" role="menuitem">${I(ICO[k]||ICO.box)}<span>${E(l)}</span></button>`).join("")}
       ${rest.map(x=>`<button type="button" class="x3nmi" data-go="${x.go}" role="menuitem">${X3.navIco(x.go)}<span>${E(x.label)}</span></button>`).join("")}
+      <button type="button" class="x3nmi" data-x113open="m" role="menuitem">${X3.ico113}<span>Настроить вкладки</span></button>
       <button type="button" class="x3nmi" data-x88plain="1" role="menuitem">${I("M4 6h16M4 12h16M4 18h16")}<span>Обычное меню</span></button>
       <button type="button" class="x3nmi x88end" data-x88end="1" role="menuitem">${I("M6 6l12 12M18 6 6 18")}<span>Закончить бой</span></button></div>`:"");
   return out;};
@@ -22952,7 +23187,7 @@ window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("
   setTimeout(()=>{const y=X3.pos88[nk];scrollTo(0,y!=null?y:0);},0);},true);
 
 /* ---------- 2. свайп влево/вправо — соседняя вкладка ---------- */
-const ORD={m:["hod","dmg","tal","log","sheet"],l:["char","state","trk","gear","tal","merit","bless","bio"]};
+const ORD={get m(){return X3.L113.vis("m").map(x=>x[0]);},get l(){return X3.L113.vis("l").map(x=>x[0]);}};
 let sw=null;
 const hScroll=(el,stop)=>{for(let n=el;n&&n!==stop;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowX))return true;}return false;};
 document.addEventListener("touchstart",e=>{sw=null;if(e.touches.length!==1)return;const m=document.getElementById("main"),t=e.target;
@@ -22960,7 +23195,7 @@ document.addEventListener("touchstart",e=>{sw=null;if(e.touches.length!==1)retur
   sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};},{passive:true});
 document.addEventListener("touchend",e=>{if(!sw)return;const p=e.changedTouches[0],dx=p.clientX-sw.x,dy=p.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
   if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||dt>600)return;
-  const pg=STEP===10?"m":"l",o=pg==="m"&&on88()?ORD.m.slice(0,4):ORD[pg],now=pg==="m"?(X3.tab86||"hod"):(X3.tab87||"char"),i=o.indexOf(now),n=o[i+(dx<0?1:-1)];if(!n)return;
+  const pg=STEP===10?"m":"l",o=ORD[pg],now=pg==="m"?(X3.tab86||"hod"):(X3.tab87||"char"),i=o.indexOf(now),n=o[i+(dx<0?1:-1)];if(!n)return;
   const b=document.querySelector(pg==="m"?`[data-x86tab="${n}"]`:`[data-x87tab="${n}"]`);if(b)b.click();},{passive:true});
 
 /* ---------- 4. «Ход»: строка характеристик, касание — тест ---------- */
@@ -23145,9 +23380,9 @@ X3.tal91=function(){const sh=STEP===7&&document.getElementById("sheet");if(!sh)r
   sh.querySelectorAll(":scope > .x91sub").forEach(r=>{if(!r.classList.contains("x91"+t))r.remove();});
   sh.querySelectorAll(":scope > details.sec.x91on").forEach(d=>d.classList.remove("x91on"));
   if(!L){delete sh.dataset.x91;return;}
-  const have=L.filter(([,,n])=>sh.querySelector(`:scope > details.sec[data-sec="${n}"]`));if(have.length<2){delete sh.dataset.x91;const r=sh.querySelector(":scope > .x91sub");if(r)r.remove();return;}
+  const have=L.filter(([,,n])=>sh.querySelector(`:scope > details.sec[data-sec="${n}"][data-x87="${t}"]`));if(have.length<2){delete sh.dataset.x91;const r=sh.querySelector(":scope > .x91sub");if(r)r.remove();return;}
   if(!have.some(([k])=>k===S[t]))S[t]=have[0][0];
-  have.forEach(([k,,n])=>{const d=sh.querySelector(`:scope > details.sec[data-sec="${n}"]`);d.dataset.x91=k;if(k===S[t]){d.open=true;d.classList.add("x91on");}});
+  have.forEach(([k,,n])=>{const d=sh.querySelector(`:scope > details.sec[data-sec="${n}"][data-x87="${t}"]`);d.dataset.x91=k;if(k===S[t]){d.open=true;d.classList.add("x91on");}});
   sh.dataset.x91=S[t];const html=subRow("x91"+t,LBL[t],t,have,S[t]);const row=sh.querySelector(":scope > .x91sub");
   if(row)row.outerHTML=html;else{const first=sh.querySelector(`:scope > details.sec[data-x87="${t}"]`);if(first)first.insertAdjacentHTML("beforebegin",html);}};
 
@@ -23845,6 +24080,61 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="misMod")setTim
 try{render();}catch(e){}
 })();
 </script>
+<style id="ux113">
+/* ux113: свои вкладки «Листа» и «Миссии» */
+#sheet.x113o > details.sec{order:0!important}
+.x113empty{margin:12px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:var(--cbR,6px)}
+body.x86 #main .x86tabs .x86t.x113ed{flex:0 0 44px!important;min-width:44px;padding:0;color:var(--muted,var(--ink))}
+.x113ed svg,.x3nmi svg{width:20px;height:20px}
+/* ux114: правка вкладок на месте */
+body.x114ed #main > :not(.x114keep){display:none!important}
+body.x114ed #main .x111lh,body.x114ed #main .x86tabs{position:static!important}
+body.x114ed #main .x111lh > .sheetacts{display:none!important}
+.x86t,.x87tabs .x86t{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.x114head{margin:4px 0 12px}
+.x114hrow{display:flex;align-items:center;gap:8px}
+.x114hrow .btn{min-height:44px}
+.x114ttl{flex:1 1 auto;min-width:0;margin:0;font:700 22px/1.15 var(--narrow);text-wrap:balance}
+.x114hint{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.4;max-width:60ch}
+.x114hint.x114warn{color:var(--warn)}
+#main .x114bar{outline:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:4px;border-radius:var(--cbR,6px)}
+#main .x114bar .x114t{touch-action:none;cursor:grab;gap:4px}
+#main .x114bar .x114t svg{width:15px;height:15px;flex:none}
+#main .x114bar .x114t[aria-pressed="true"]{color:var(--accent-ink)!important;background:var(--accent)!important;border-color:var(--accent)!important}
+#main .x114bar .x114t.off{color:var(--muted)!important;background:transparent!important;border-style:dashed!important}
+#main .x114bar .x114t.off[aria-pressed="true"]{color:var(--accent)!important;border-color:var(--accent)!important}
+#main .x114bar .x114t.add{cursor:pointer;color:var(--accent)!important;background:transparent!important;border-style:dashed!important}
+.x114lift{position:relative;z-index:3;cursor:grabbing!important;box-shadow:0 8px 20px -6px rgb(0 0 0 / .45);transform:scale(1.04);transition:transform .15s cubic-bezier(.23,1,.32,1),box-shadow .15s}
+body.x114drag,body.x114drag *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.x114panel{margin:18px 0 28px}
+.x114note{margin:0 0 12px;color:var(--muted);line-height:1.45}
+.x114secs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.x114sec{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:var(--cbR,6px);background:var(--panel)}
+.x114grip{display:flex;align-items:center;justify-content:center;flex:0 0 44px;color:var(--muted);touch-action:none;cursor:grab;border-right:1px solid var(--soft)}
+.x114grip svg{width:20px;height:20px}
+.x114sb{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 14px;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer;border-radius:var(--cbR,6px)}
+.x114sb small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.x114sb svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.x114sb:focus-visible,.x114addsec:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.x114addsec{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1px dashed var(--line);border-radius:var(--cbR,6px);background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.x114addsec svg{width:18px;height:18px}
+#x114dlg .x114lbl{display:block;margin:16px 0 8px;font-size:14px;color:var(--muted)}
+#x114dlg .x114lbl:first-child{margin-top:4px}
+.x114chips{display:flex;flex-wrap:wrap;gap:6px}
+.x114chips .pill{min-height:44px;padding:6px 14px;font:inherit;color:var(--ink)}
+.x114chips .pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.x114chips .pill.dashed{border-style:dashed;color:var(--accent);background:transparent}
+.x114row{display:flex;gap:8px;flex-wrap:wrap}
+.x114row .btn{flex:1 1 0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.x114row .btn svg{width:18px;height:18px}
+.x114sep{margin-top:20px;padding-top:16px;border-top:1px solid var(--soft)}
+.x114sep .x114note{margin:0}
+.x114inp{width:100%;min-height:44px;font-weight:700}
+.x114addl{display:grid;gap:6px}
+.x114addl .x114sb{border:1px solid var(--line);background:var(--panel)}
+.x114addl .x114sb svg{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.x114lift{transform:none;transition:none}}
+</style>
 <style id="ux112">
 /* ux112: «Досье» в общем виде Листа — подвкладки плашками, сведения строками, переход в «Детали» по строке */
 #main .x91sub{gap:4px!important;border:0!important;background:none!important;border-radius:0!important;margin:0 0 12px}

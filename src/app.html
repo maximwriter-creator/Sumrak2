@@ -2921,6 +2921,61 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 .m107res{margin:14px 0 0;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
 #missionDlg .warnbox{margin:0 0 12px!important}
 @media (max-width:420px){.m107cs{padding-left:12px}}
+
+/* ux118: «Закончить бой» — наверху карточки боя, рядом с номером раунда */
+#main .combat .x118top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+#main .combat .x118st{display:inline-flex;align-items:center;gap:8px;font-family:var(--narrow);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--warn)}
+#main .combat .x118st i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
+#main .combat .x118top .cbendbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;color:var(--warn)!important;border-color:color-mix(in srgb,var(--warn) 55%,var(--line))!important;background:color-mix(in srgb,var(--warn) 8%,transparent)!important;font-weight:700}
+#main .combat .x118top .cbendbtn:hover{background:color-mix(in srgb,var(--warn) 16%,transparent)!important}
+#main .combat .x118top .cbendbtn:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+#main .combat.x118 .cbhead .cbk{display:none}
+
+/* ux118: раскрытая карточка снаряжения */
+#main .geartbl tr.x118c .x118spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:1px;margin:10px 0 8px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--line)}
+#main .geartbl tr.x118c .x118sc{display:flex;flex-direction:column;gap:2px;padding:7px 8px;background:var(--bg);min-width:0}
+#main .geartbl tr.x118c .x118sc small{font-family:var(--narrow);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .geartbl tr.x118c .x118sc b{font-family:var(--narrow);font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#main .geartbl tr.x118c .x118sc.hl b{color:var(--accent)}
+#main .geartbl tr.x118c .x118d{margin-top:0!important;font-size:14.5px}
+#main .geartbl tr.x118c .x118line{color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:8px}
+#main .geartbl tr.x118c .ammo{margin-top:0}
+#main .geartbl tr.x118c .x118acts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important;align-items:stretch}
+#main .geartbl tr.x118c .x118acts > .btn{min-height:44px;margin:0!important;width:100%;justify-content:center}
+#main .geartbl tr.x118c .x118acts > :not(.btn):not(.x35tag){grid-column:1 / -1}
+#main .geartbl tr.x118c .x118acts > .x35tag{align-self:center;justify-self:start}
+#main .geartbl tr.x118c .x118mods{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#main .geartbl tr.x118c .x118mh{font-family:var(--narrow);font-size:13px;color:var(--muted);margin-right:auto}
+#main .geartbl tr.x118c .x118mods .pillset{order:3;flex-basis:100%;margin:0!important}
+#main .geartbl tr.x118c .x118mods [data-modopen]{margin:0!important;min-height:36px}
+#main .geartbl tr.x118c > td.x118foot{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px!important;border-top:1px solid var(--line)}
+#main .geartbl tr.x118c > td.x118foot{grid-column:1 / -1;padding-right:48px!important;flex-wrap:nowrap;border-top:1px solid var(--line)!important}
+#main .geartbl tr.x118c > td:first-child > .x118mods{border-top:0;padding-top:0}
+#main .geartbl tr.x118c > td.x118foot::before{content:"Кол-во";flex:none;width:auto}
+#main .geartbl tr.x118c > td.x118foot .inp{width:60px!important;flex:none}
+#main .geartbl tr.x118c > td.x118foot + td{position:absolute;right:8px;bottom:12px;padding:0!important}
+#main .geartbl tr.x118c .x118acts{width:100%;box-sizing:border-box}
+#main .geartbl tr.x118c .x118acts,#main .geartbl tr.x118c .x118spec{max-width:560px}
+#main .geartbl tr.x118c .ammo{max-width:584px}
+#main .geartbl tr.x118c .ammo{display:block;width:100%;box-sizing:border-box}
+#main .geartbl tr.x118c > td.x118foot .x118on{order:-1;margin:0 auto 0 0!important;min-height:40px;font-size:14px;color:var(--fg,inherit)}
+#main .geartbl tr.x118c .x118ml{order:3;flex-basis:100%;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#main .geartbl tr.x118c .x118mi{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--bg)}
+#main .geartbl tr.x118c .x118mi + .x118mi{border-top:1px solid var(--line)}
+#main .geartbl tr.x118c .x118mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#main .geartbl tr.x118c .x118mt b{font-size:15px;line-height:1.25}
+#main .geartbl tr.x118c .x118mnm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+#main .geartbl tr.x118c .x118mf{display:flex;flex-wrap:wrap;gap:4px}
+#main .geartbl tr.x118c .x118mf span{font-family:var(--narrow);font-size:13px;font-weight:700;padding:1px 7px;border-radius:4px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);font-variant-numeric:tabular-nums}
+#main .geartbl tr.x118c .x118mn{font-size:13.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#main .geartbl tr.x118c .x118off{flex:none;min-height:40px;margin:0!important;color:var(--muted)}
+#main .geartbl tr.x118c .x118off:hover{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+
+/* ux119: списки своих звуков */
+#soundBody .snd119l{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#soundBody .snd119l li{display:flex;align-items:center;gap:8px;padding:6px 8px}
+#soundBody .snd119l li + li{border-top:1px solid var(--line)}
+#soundBody .snd119n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -17474,6 +17529,49 @@ document.addEventListener("change",e=>{const t=e.target;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sndplay],[data-snddel]");if(!b)return;
   if(b.dataset.sndplay){const c=sndCfg();const m=c.mute;c.mute=false;sndPlay(b.dataset.sndplay);c.mute=m;}
   if(b.dataset.snddel){delete sndCfg()[b.dataset.snddel];delete SNDA[b.dataset.snddel];save();renderSoundDlg("Звук удалён.");renderSoundBtn();}});
+/* ux119: сколько угодно своих звуков на каждое событие, играет случайный; файлы — в IndexedDB (в памяти браузера места мало);
+   звук броска — на любой бросок кубика после нажатия (тесты, калькулятор, кнопки d10/d20): ловим в rnd */
+const SND119={db:null,url:{},last:{},tok:0,tokAt:0,played:-1};
+function snd119db(){return SND119.db||(SND119.db=new Promise((ok,no)=>{try{const r=indexedDB.open("sumrak-sounds",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}}));}
+function snd119tx(mode,fn){return snd119db().then(db=>new Promise((ok,no)=>{const t=db.transaction("f",mode),st=t.objectStore("f");const out=fn(st);t.oncomplete=()=>ok(out&&out.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error);}));}
+function sndFiles(k){const c=sndCfg();c.files=c.files||{};return c.files[k]||(c.files[k]=[]);}
+function snd119sync(){const c=sndCfg();Object.keys(SNDK).forEach(k=>{const n=sndFiles(k).length;if(n)c[k]=n;else delete c[k];});}
+sndPlay=function(kind){const c=sndCfg();if(c.mute)return;const ids=sndFiles(kind).filter(id=>SND119.url[id]);if(!ids.length)return;
+  let pool=ids.length>1?ids.filter(id=>id!==SND119.last[kind]):ids;const id=pool[rnd0_119(pool.length)-1];SND119.last[kind]=id;
+  try{if(SNDA[kind])SNDA[kind].pause();const a=new Audio(SND119.url[id]);a.volume=Math.max(0,Math.min(1,c.vol??0.7));SNDA[kind]=a;a.play().catch(()=>{});}catch(e){}
+  if(kind==="dice")SND119.played=SND119.tok;};
+const rnd0_119=rnd;
+window.addEventListener("click",()=>{SND119.tok++;SND119.tokAt=Date.now();},true); /* window — раньше document: токен нажатия меняется до звука по DICE_SEL */
+{const r1=rnd;rnd=function(n){const v=r1(n);if(n>1&&SND119.played!==SND119.tok&&Date.now()-SND119.tokAt<600&&sndFiles("dice").length&&!sndCfg().mute){SND119.played=SND119.tok;if(SNDA.click)SNDA.click.pause();sndPlay("dice");}return v;};}
+/* загрузка: старые звуки (одна строка data:) переносятся в IndexedDB */
+(async function(){try{const c=sndCfg();let moved=false;
+  for(const k of Object.keys(SNDK)){if(typeof c[k]==="string"&&c[k].startsWith("data:")){const b=await (await fetch(c[k])).blob();const id="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await snd119tx("readwrite",st=>st.put(b,id));sndFiles(k).push(id);(c.names=c.names||{})[id]="звук";moved=true;}}
+  const all=Object.values(c.files||{}).flat();
+  for(const id of all){const b=await snd119tx("readonly",st=>st.get(id));if(b)SND119.url[id]=URL.createObjectURL(b);}
+  Object.keys(c.files||{}).forEach(k=>{c.files[k]=c.files[k].filter(id=>SND119.url[id]);});
+  snd119sync();if(moved)save();renderSoundBtn();}catch(e){console.error(e);}})();
+renderSoundDlg=function(msg){const c=sndCfg(),nm=c.names||{};
+  const del=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
+  $("#soundBody").innerHTML=`<label class="note inline" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}> Щелчок терминала при нажатиях (как в Oldvibes): двойной при открытии вкладок и разделов, глухой при закрытии</label>
+  <p class="note">Загружайте сколько угодно своих звуков (mp3, ogg, wav, до 3 МБ каждый) — каждый раз играет случайный из списка. Свой щелчок заменит щелчок терминала. Звук броска играет на любом броске кубиков: тесты, урон, калькулятор, кнопки d10 и d20. Звуки на 1 и 20 — когда на d20 выпало 1 или 20 (вместо звука броска).</p>
+  ${Object.entries(SNDK).map(([k,n])=>{const ids=sndFiles(k);return `<div class="iblk snd119"><div class="iblk-t">${n}${ids.length?` <span class="note">· ${ids.length} ${plRu(ids.length,"звук","звука","звуков")}${ids.length>1?", играет случайный":""}</span>`:""}</div>
+    ${ids.length?`<ul class="snd119l">${ids.map((id,i)=>`<li><span class="snd119n">${esc(nm[id]||"звук "+(i+1))}</span><button type="button" class="btn small" data-snd119play="${id}" aria-label="Прослушать ${esc(nm[id]||"звук")}">Прослушать</button><button type="button" class="del delico" data-snd119del="${k}|${id}" title="Удалить" aria-label="Удалить ${esc(nm[id]||"звук")}">${del}</button></li>`).join("")}</ul>`:`<div class="note">нет звуков</div>`}
+    <div class="inline" style="margin-top:6px">${ids.length?`<button type="button" class="btn small" data-snd119try="${k}">Случайный</button>`:""}<label class="btn small primary">${ids.length?"Добавить ещё":"Добавить звуки"}<input type="file" accept="audio/*" multiple data-snd119add="${k}" hidden></label></div></div>`;}).join("")}
+  <label class="note inline" style="gap:8px;margin:10px 0">Громкость <input type="range" min="0" max="1" step="0.05" value="${c.vol??0.7}" id="sndVol" style="flex:1"></label>
+  <label class="note inline" style="gap:8px"><input type="checkbox" id="sndMute" ${c.mute?"checked":""}> Временно выключить звуки</label>
+  ${msg?`<div class="okbox">${msg}</div>`:""}`;};
+document.addEventListener("change",async e=>{const t=e.target;if(!t.dataset||!t.dataset.snd119add)return;const k=t.dataset.snd119add,fs=[...t.files];t.value="";if(!fs.length)return;
+  const c=sndCfg();c.names=c.names||{};let ok=0;const big=[],bad=[];
+  for(const f of fs){if(f.size>3*1024*1024){big.push(f.name);continue;}const id="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{await snd119tx("readwrite",st=>st.put(f,id));SND119.url[id]=URL.createObjectURL(f);sndFiles(k).push(id);c.names[id]=f.name.replace(/\.[^.]+$/,"");ok++;}catch(err){bad.push(f.name);}}
+  snd119sync();save();renderSoundBtn();
+  renderSoundDlg([ok?`Добавлено: ${ok}.`:"",big.length?`Больше 3 МБ, не добавлены: ${esc(big.join(", "))}.`:"",bad.length?`Не сохранились (нет места в памяти устройства): ${esc(bad.join(", "))}.`:""].filter(Boolean).join(" "));
+  if(ok)sndPlay(k);});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-snd119play],[data-snd119del],[data-snd119try]");if(!b)return;const c=sndCfg(),m=c.mute;
+  if(b.dataset.snd119play){const id=b.dataset.snd119play;if(SND119.url[id]){try{const a=new Audio(SND119.url[id]);a.volume=Math.max(0,Math.min(1,c.vol??0.7));a.play().catch(()=>{});}catch(_){}}}
+  if(b.dataset.snd119try){c.mute=false;sndPlay(b.dataset.snd119try);c.mute=m;}
+  if(b.dataset.snd119del){const [k,id]=b.dataset.snd119del.split("|");const L=sndFiles(k),i=L.indexOf(id);if(i>=0)L.splice(i,1);if(c.names)delete c.names[id];if(SND119.url[id]){URL.revokeObjectURL(SND119.url[id]);delete SND119.url[id];}
+    snd119tx("readwrite",st=>st.delete(id)).catch(()=>{});snd119sync();save();renderSoundDlg("Звук удалён.");renderSoundBtn();}});
 renderSoundBtn();
 render();
 if(NATIVE&&window.Capacitor.Plugins.App){
@@ -20973,6 +21071,34 @@ X3.decor35=function(){if(STEP!==10)return;const R=compute(C),c=CB(),x=c.round>0?
     if(add.length)box.insertAdjacentHTML("beforeend",add.join(""));
     if(g.x3jam||g.x3broken)box.querySelectorAll("[data-shoot],[data-burst]").forEach(z=>z.disabled=true);});};
 (function(){const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{X3.decor35();}catch(e){console.error(e);}};})();
+/* ux118: кнопка ремонта/заклина у любой кнопки «Стрелять»/«Очередь» сломанного предмета (свои, метательные, список снаряжения) */
+X3.fix118=function(){const main=document.getElementById("main");if(!main)return;
+  main.querySelectorAll("[data-shoot],[data-burst]").forEach(b=>{if(b.closest("#x3cbbar"))return;const id=b.dataset.shoot||b.dataset.burst,g=(C.gear||[]).find(z=>z.id===id);if(!g||!(g.x3broken||g.x3jam))return;
+    b.disabled=true;const box=b.parentElement;if(!box||box.querySelector(`[data-x35="fix|${id}"],[data-x35="unjam|${id}"]`))return;
+    const last=[...box.querySelectorAll(`[data-shoot="${id}"],[data-burst="${id}"]`)].pop();
+    last.insertAdjacentHTML("afterend",g.x3broken?`<span class="x35tag bad">Сломано</span><button type="button" class="btn small" data-x35="fix|${id}">Отремонтировано</button>`:`<span class="x35tag">Заклинило</span><button type="button" class="btn small primary" data-x35="unjam|${id}">Устранить заклин</button>`);});};
+(function(){const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{X3.fix118();}catch(e){console.error(e);}};})();
+/* ux118: раскрытая карточка в «Снаряжении» — как оружие в бою: строка характеристик, кнопки сеткой, низ карточки одной строкой */
+X3.gcard118=function(){const rows=document.querySelectorAll("#main .geartbl tr.gopen[data-gid]:not([data-x118])");if(!rows.length)return;const R=compute(C);
+  rows.forEach(tr=>{const g=(C.gear||[]).find(z=>z.id===tr.dataset.gid);if(!g||EDITG.has(g.id))return;tr.dataset.x118="1";tr.classList.add("x118c");
+    const td=tr.querySelector(":scope > td:first-child"),q=tr.querySelector(":scope > td:nth-child(2)");if(!td)return;
+    const p=gearRef(g)!=null||g.ctype?profile(g,R):null,cells=[];
+    if(p&&(p.kind==="ranged"||p.kind==="melee")){cells.push([skLbl(p),p.total,1]);if(p.dmg)cells.push(["Урон",p.dmg]);cells.push(["Пробитие",p.pen!=null?p.pen:"—"]);if(p.act)cells.push(["Действия",p.act]);if(p.mag)cells.push(["Обойма",p.mag]);if(p.crit)cells.push(["Крит",p.crit]);}
+    else if(p&&p.armor!=null){cells.push(["Броня",p.armor,1]);if(p.dur)cells.push(["Прочность",p.dur]);}
+    if(cells.length){const box=document.createElement("div");box.className="x118spec";box.innerHTML=cells.slice(0,4).map(([k,v,hl])=>`<span class="x118sc${hl?" hl":""}"><small>${X3.esc(k)}</small><b>${X3.esc(String(v))}</b></span>`).join("");
+      const d=td.querySelector(":scope > div[style*='font-size:14.5px']");
+      if(d&&p.line){const own=d.querySelector(".gown");[...d.childNodes].forEach(n=>{if(n.nodeType===3||n.matches&&(n.matches("b,.gown")||n.matches("span.note")&&!n.closest(".ammo")))n.remove();});
+        const drop=/действи|урона$|^пробитие|^обойма|^крит на|^броня \d|^прочность/i;const [a,...b]=String(p.line).split(/\.\s/);const rest=a.split(/,\s*/).filter(x=>x&&!drop.test(x.trim())).concat(b.length?[b.join(". ")]:[]).join(", ").replace(/\.$/,"");
+        if(rest||own){const l=document.createElement("div");l.className="x118line";l.innerHTML=(own?`<span class="gown">свои значения</span> `:"")+X3.esc(rest);d.prepend(l);}
+        d.classList.add("x118d");d.before(box);}
+      else (td.querySelector(":scope > .gname")||td.firstChild).after(box);}
+    td.querySelectorAll("[data-shoot],[data-burst],[data-reload],[data-throw]").forEach(b=>b.parentElement.classList.add("x118acts"));
+    const mods=td.querySelector(":scope > .pillset:not(.noprint)"),mb=td.querySelector(":scope > [data-modopen]");
+    if(mods||mb){const w=document.createElement("div");w.className="x118mods";w.innerHTML=`<span class="x118mh">Улучшения</span>`;if(mods){const ms=gMods(g),ov=g.modov||{};if(ms.length){mods.remove();const sg=v=>(Number(v)>0?"+":"")+v;
+        const fx=m=>[m.dmg?`${sg(m.dmg)} урона`:"",m.pen?`${sg(m.pen)} пробития`:"",m.hit?`${sg(m.hit)} к попаданию`:"",m.melee?`${sg(m.melee)} урона в ближнем бою`:"",m.crit?`крит на ${m.crit}`:"",m.armor?`${sg(m.armor)} брони`:"",m.dur?`${sg(m.dur)} прочности`:"",m.setArmor?`броня щита ${m.setArmor}`:"",m.whirl?"Вихрь ударов":""].filter(Boolean);
+        const ul=document.createElement("ul");ul.className="x118ml";ul.innerHTML=ms.map(m=>{const f=fx(m),own=ov[m.i]&&Object.keys(ov[m.i]).length;return `<li class="x118mi"><div class="x118mt"><span class="x118mnm"><b>${esc(m.name)}</b>${own?`<span class="gown">свои значения</span>`:""}</span>${f.length?`<span class="x118mf">${f.map(x=>`<span>${esc(x)}</span>`).join("")}</span>`:""}${m.note?`<span class="x118mn">${esc(m.note)}</span>`:""}</div><button type="button" class="btn small x118off noprint" data-modoff="${g.id}|${m.i}" aria-label="Снять ${esc(m.name)}">Снять</button></li>`;}).join("");w.appendChild(ul);const nt=ms.filter(m=>m.note).map(m=>m.note).join("; ");if(nt)td.querySelectorAll(".x118d > div.note").forEach(n=>{if(n.textContent.trim()===nt)n.remove();});}else w.appendChild(mods);}if(mb){mb.textContent=mods?"Изменить":"Добавить";mb.setAttribute("aria-label","Улучшения: "+mb.textContent.toLowerCase());w.appendChild(mb);}td.appendChild(w);}
+    if(q){q.classList.add("x118foot");td.querySelectorAll("label:has(> [data-gearon])").forEach(l=>{const t=l.textContent.trim();if(/взято с собой/.test(t)){l.title=t;l.lastChild.textContent=" С собой в бой";}l.classList.add("x118on");q.prepend(l);});}});};
+(function(){const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{X3.gcard118();}catch(e){console.error(e);}};})();
 (function(){const c0=X3.talCard;X3.talCard=function(){let h=c0.apply(this,arguments);try{const c=CB(),fight=c.round>0,x=fight?(c.x3||{}):{};
   const html=`<div class="x3tsec"><h4 class="x3sub">Состояние</h4><label class="x3cfsw"><input type="checkbox" data-x35="blind" ${x.blind35?"checked":""} ${fight?"":"disabled"}> Ослеплён: атаки — невозможный тест</label></div>`;
   if(!h)return fight?`<div class="card x3tal noprint" id="x3tal"><h3 style="margin-top:0">Таланты и снаряжение в бою</h3>${html}</div>`:h;return h.replace(/<\/div>$/,html+"</div>");}catch(e){console.error(e);}return h;};})();
@@ -23107,7 +23233,10 @@ X3.card86=function(m){const c=m.querySelector(".combat");if(!c||c.dataset.x86c)r
   const warn=c.querySelector(":scope > .cbwarn.top"),ini=c.querySelector(".cbhead [data-rollini]");
   if(warn&&ini&&/Инициатива/.test(warn.textContent)){warn.classList.add("x86ini");warn.innerHTML=`<span>Инициатива не брошена</span>`;ini.setAttribute("aria-label",ini.textContent.trim());ini.textContent=ini.textContent.replace("Бросить инициативу","Бросить");warn.appendChild(ini);}
   const end=c.querySelector(".cbhead [data-cbend]"),set=c.querySelector(":scope > .cbset");
-  if(end&&set){const row=document.createElement("div");row.className="x86end";row.appendChild(end);set.before(row);}};
+  if(end){const row=document.createElement("div");row.className="x86end x118top";const k=c.querySelector(".cbhead .cbk");
+    row.innerHTML=`<span class="x118st"><i aria-hidden="true"></i>Бой идёт${k?` · ${X3.esc(k.textContent.trim().toLowerCase())}`:""}</span>`;
+    end.innerHTML=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Закончить бой</span>`;
+    row.appendChild(end);c.querySelector(".cbhead").before(row);c.classList.add("x118");}};
 
 /* вкладки прилипают под полосой ОЗ: их отступ сверху = высота полосы */
 X3.top86=function(){const s=document.querySelector("#main .mstrip");if(s)document.documentElement.style.setProperty("--x86sh",s.offsetHeight+"px");};

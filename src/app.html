@@ -17678,9 +17678,15 @@ function sndPlay(kind){const c=sndCfg();if(!c[kind]||c.mute)return;try{let a=SND
 /* ux117: свои звуки, когда на d20 выпала 1 или 20 — ловим в самом броске, так работает для всех тестов; один звук на нажатие */
 SNDK.nat1="Выпала 1 на d20";SNDK.nat20="Выпала 20 на d20";
 /* ux122: свой звук на дубль в Безудержных Силах (вместо звука броска); один звук на нажатие, даже если сила бросается дважды */
-SNDK.ufDouble="Дубль в Безудержных Силах";
-{let pend=null;const u0=ufRoll;ufRoll=function(){const out=u0.apply(this,arguments);try{const c=sndCfg();if(UF.res&&UF.res.kind==="double"&&c.ufDouble&&!c.mute&&!pend)pend=setTimeout(()=>{pend=null;if(SNDA.dice)SNDA.dice.pause();sndPlay("ufDouble");},250);}catch(e){}return out;};}
-{const rnd0=rnd;let pend=null;rnd=function(n){const v=rnd0(n);if(n===20&&(v===1||v===20)&&!pend){const k=v===1?"nat1":"nat20";const c=sndCfg();if(c[k]&&!c.mute)pend=setTimeout(()=>{pend=null;if(SNDA.dice)SNDA.dice.pause();sndPlay(k);},250);}return v;};}
+SNDK.ufDouble="Дубль в Безудержных Силах (любая Сила)";
+/* ux128: свой звук на дубль каждой Силы; если не загружен — играет общий звук дубля */
+SNDK.ufDoubleLight="Дубль Безудержного Света";SNDK.ufDoubleDusk="Дубль Безудержного Сумрака";SNDK.ufDoubleDark="Дубль Безудержной Тьмы";
+/* ux128: очередь своих звуков — из всех событий одного нажатия играет самый важный (больше pri), вместо звука броска */
+let SFXQ=null,SFXT=0,SFXD20=0;
+["pointerdown","keydown","click","change"].forEach(t=>document.addEventListener(t,()=>{SFXT=Date.now();},true));
+function sfx(k,pri){const c=sndCfg();if(!c[k]||c.mute||Date.now()-SFXT>1500)return false;if(SFXQ){if(pri>SFXQ.pri)Object.assign(SFXQ,{k,pri});return true;}SFXQ={k,pri};setTimeout(()=>{const q=SFXQ;SFXQ=null;if(SNDA.dice)SNDA.dice.pause();sndPlay(q.k);},250);return true;}
+{const u0=ufRoll;ufRoll=function(){const out=u0.apply(this,arguments);try{const r=UF.res;if(r&&r.kind==="double"){const k={light:"ufDoubleLight",dusk:"ufDoubleDusk",dark:"ufDoubleDark"}[r.tbl];if(!(k&&sfx(k,6)))sfx("ufDouble",6);}}catch(e){}return out;};}
+{const rnd0=rnd;rnd=function(n){const v=rnd0(n);if(n===20){SFXD20=Date.now();if(v===1||v===20)sfx(v===1?"nat1":"nat20",5);}return v;};}
 const DICE_SEL='[data-roll],[data-rollres],[data-rollini],[data-shoot],[data-dmg],[data-xdmg],[data-tpdice],[data-tpre],[data-atk],#tRoll,[data-ck="="],#ufRoll,[data-uft],#tdRoll,#inflRoll,#inflReroll,#fateTest,#fateUfRoll,#rollPool,#rollHp,#rollFate,[data-table],#rollBirth,[data-sub],[data-rand],[data-dice],#favRollBtn,[data-crit],[data-aristo],[data-disroll],[data-disdup],#rerollFives,#favRep';
 /* щелчок терминала: синтез из шума, как в Oldvibes (без аудиофайла) */
 let ACTX=null,CLKBUF=null;
@@ -17700,11 +17706,11 @@ document.addEventListener("click",e=>{const c=sndCfg();if(c.mute)return;const el
   const det=el.tagName==="SUMMARY"?el.parentElement:null;
   const kind=det?(det.open?"close":"open"):(/Close$/.test(el.id)||/^(Закрыть|Отмена|×)$/.test((el.textContent||"").trim())||el.matches("#confirmNo,#delCancel,[data-room=leave]"))?"close":el.matches(OPEN_SEL)?"open":"tap";
   synthClick(kind);},true);
-function renderSoundBtn(){const b=$("#soundBtn");if(!b)return;const c=sndCfg();const any=(c.click||c.dice||c.nat1||c.nat20||c.ufDouble||c.synth!==false)&&!c.mute;b.setAttribute("aria-pressed",!!any);b.title="Звуки: свои файлы для щелчка, броска кубиков, выпавших 1 и 20 и дубля в Безудержных Силах";
+function renderSoundBtn(){const b=$("#soundBtn");if(!b)return;const c=sndCfg();const any=(Object.keys(SNDK).some(k=>c[k])||c.synth!==false)&&!c.mute;b.setAttribute("aria-pressed",!!any);b.title="Звуки: свои файлы для щелчка, броска кубиков и игровых событий";
   b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${any?'<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="m16 9.5 5 5m0-5-5 5"/>'}</svg><span class="iblab">Звук</span>`;}
 function renderSoundDlg(msg){const c=sndCfg();
   $("#soundBody").innerHTML=`<label class="note inline" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}> Щелчок терминала при нажатиях (как в Oldvibes): двойной при открытии вкладок и разделов, глухой при закрытии</label>
-  <p class="note">Можно загрузить и свои короткие звуки (mp3, ogg, wav, до 700 КБ каждый): свой щелчок заменит щелчок терминала, звук броска играет на кнопках бросков, звуки на 1 и 20 — когда на d20 выпало 1 или 20, звук на дубль — когда в Безудержных Силах выпал дубль (оба вместо звука броска).</p>
+  <p class="note">Можно загрузить и свои короткие звуки (mp3, ogg, wav, до 700 КБ каждый): свой щелчок заменит щелчок терминала, звук броска играет на кнопках бросков, остальные — на игровые события (1 и 20 на d20, дубль в Безудержных Силах, успех и провал проверки, успех ровно с 1 степенью, Страх, расстройство, Очко и Отметка судьбы, крит, при смерти, влияние, опыт) и играют вместо звука броска. Если за одно нажатие случилось несколько событий, играет самый важный звук: при смерти, расстройство, Страх, дубль и крит, 1 и 20, судьба, влияние и успех с 1 степенью, успех и провал, опыт.</p>
   ${Object.entries(SNDK).map(([k,n])=>`<div class="iblk"><div class="iblk-t">${n}</div><div class="inline">${c[k]?`<span class="note">загружен</span><button class="btn small" data-sndplay="${k}">Прослушать</button><button class="del delico" data-snddel="${k}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`:`<span class="note">нет звука</span>`}<label class="btn small primary">${c[k]?"Заменить":"Загрузить файл"}<input type="file" accept="audio/*" data-sndfile="${k}" hidden></label></div></div>`).join("")}
   <label class="note inline" style="gap:8px;margin:10px 0">Громкость <input type="range" min="0" max="1" step="0.05" value="${c.vol??0.7}" id="sndVol" style="flex:1"></label>
   <label class="note inline" style="gap:8px"><input type="checkbox" id="sndMute" ${c.mute?"checked":""}> Временно выключить звуки</label>
@@ -17751,7 +17757,7 @@ window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("
 renderSoundDlg=function(msg){const c=sndCfg(),nm=c.names||{};
   const del=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
   $("#soundBody").innerHTML=`<label class="note inline" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}> Щелчок терминала при нажатиях (как в Oldvibes): двойной при открытии вкладок и разделов, глухой при закрытии</label>
-  <p class="note">Загружайте сколько угодно своих звуков (mp3, ogg, wav, до 3 МБ каждый) — каждый раз играет случайный из списка. Свой щелчок заменит щелчок терминала. Звук броска играет на любом броске кубиков: тесты, урон, калькулятор, кнопки d10 и d20. Звуки на 1 и 20 — когда на d20 выпало 1 или 20, звук на дубль — когда в Безудержных Силах выпал дубль (вместо звука броска).</p>
+  <p class="note">Загружайте сколько угодно своих звуков (mp3, ogg, wav, до 3 МБ каждый) — каждый раз играет случайный из списка. Свой щелчок заменит щелчок терминала. Звук броска играет на любом броске кубиков: тесты, урон, калькулятор, кнопки d10 и d20. Остальные звуки — на игровые события, они играют вместо звука броска. Если у Силы нет своего звука дубля, играет общий. Если за одно нажатие случилось несколько событий, играет самое важное: при смерти, расстройство, Страх, дубль и крит, 1 и 20, судьба и Отметка, влияние и успех с 1 степенью, успех и провал, опыт.</p>
   ${Object.entries(SNDK).map(([k,n])=>{const ids=sndFiles(k);return `<div class="iblk snd119"><div class="iblk-t">${n}${ids.length?` <span class="note">· ${ids.length} ${plRu(ids.length,"звук","звука","звуков")}${ids.length>1?", играет случайный":""}</span>`:""}</div>
     ${ids.length?`<ul class="snd119l">${ids.map((id,i)=>`<li><span class="snd119n">${esc(nm[id]||"звук "+(i+1))}</span><button type="button" class="btn small" data-snd119play="${id}" aria-label="Прослушать ${esc(nm[id]||"звук")}">Прослушать</button><button type="button" class="del delico" data-snd119del="${k}|${id}" title="Удалить" aria-label="Удалить ${esc(nm[id]||"звук")}">${del}</button></li>`).join("")}</ul>`:`<div class="note">нет звуков</div>`}
     <div class="inline" style="margin-top:6px">${ids.length?`<button type="button" class="btn small" data-snd119try="${k}">Случайный</button>`:""}<label class="btn small primary">${ids.length?"Добавить ещё":"Добавить звуки"}<input type="file" accept="audio/*" multiple data-snd119add="${k}" hidden></label></div></div>`;}).join("")}
@@ -24579,6 +24585,128 @@ document.addEventListener("click",e=>{if(STEP!==7||!e.target.closest)return;
   const sec=t&&t.closest('details.sec[data-x91]');if(sec&&!sec.classList.contains("x91on")){const tab=document.querySelector(`[data-x91="bio:${sec.dataset.x91}"]`);if(tab)tab.click();}},true);
 const r0=render;render=function(){const out=r0.apply(this,arguments);try{X3.bio112();}catch(e){console.error(e);}return out;};
 try{render();}catch(e){}
+})();
+</script>
+<script>
+/* ux128: ещё свои звуки на игровые события; ставим в самом конце, поверх всех прошлых обёрток */
+(function(){
+Object.assign(SNDK,{testOk:"Успех проверки",testEdge:"Успех ровно с 1 степенью",testFail:"Провал проверки",fearFail:"Провален тест Страха",disorder:"Получено психическое расстройство",fateOk:"Очко судьбы активировано",fateKarma:"Не хватает кармы на Очко судьбы",mark:"Использована Отметка судьбы",crit:"Критическое попадание",dying:"Персонаж при смерти",inflOk:"Запрос влияния: успех",inflFail:"Запрос влияния: отказ",xp:"Начислен опыт"});
+/* успех/провал и Страх — по вердикту в панели броска; только если в этом нажатии бросали d20 (не Силы, не урон) */
+const rn=$("#rollNow");let lastV=null;
+if(rn)new MutationObserver(()=>{const v=rn.querySelector(".verdict");if(!v||v===lastV)return;lastV=v;
+  const big=((rn.querySelector(".big")||{}).textContent||"").trim(),fear=/^(Страх|Тест на Инфернальный Страх)/.test(big);if(!fear&&SFXD20<SFXT)return;
+  if(v.classList.contains("bad")){if(!(fear&&sfx("fearFail",7)))sfx("testFail",2);}else if(v.classList.contains("ok")){if(!(/(^|[^\d])1 степень успеха|степеней успеха:? 1(?!\d)/i.test(v.textContent)&&sfx("testEdge",3)))sfx("testOk",2);}}).observe(rn,{childList:true,subtree:true,characterData:true});
+const d0=disRoll;disRoll=function(){const p=DISR;const o=d0.apply(this,arguments);try{if(DISR&&DISR!==p&&DISR.kind==="new")sfx("disorder",8);}catch(e){}return o;};
+const f0=fateActivate;fateActivate=function(){const o=f0.apply(this,arguments);try{const t=$("#fateRes");if(t&&t.querySelector(".x126r.ok"))sfx("fateOk",4);else if(t&&/Не хватает кармы/.test(t.textContent))sfx("fateKarma",4);}catch(e){}return o;};
+const m0=markUse;markUse=function(){const o=m0.apply(this,arguments);sfx("mark",4);return o;};
+const r0=rollDmgP;rollDmgP=function(){const o=r0.apply(this,arguments);try{if(o&&o.crit)sfx("crit",6);}catch(e){}return o;};
+const i0=inflRoll;inflRoll=function(){const p=INFL.last;const o=i0.apply(this,arguments);try{if(INFL.last&&INFL.last!==p)sfx(INFL.last.ok?"inflOk":"inflFail",3);}catch(e){}return o;};
+/* при смерти и опыт — сравниваем лист до и после нажатия; логику ранений не трогаем */
+let snap=null;const take=()=>{try{const w=C.wound||{};return {c:C,crit:Number(w.crit)||0,cur:w.cur==null||w.cur===""?null:Number(w.cur),xp:Number(C.adj&&C.adj.xp)||0};}catch(e){return null;}};
+const chk=()=>{const a=snap,b=take();snap=null;if(!a||!b||a.c!==b.c)return;
+  if((b.crit>=8&&a.crit<8)||(b.cur!=null&&b.cur<=0&&(a.cur==null||a.cur>0)))sfx("dying",9);
+  if(b.xp>a.xp)sfx("xp",1);};
+["click","change"].forEach(t=>document.addEventListener(t,()=>{if(!snap){snap=take();setTimeout(chk,0);}},true));
+try{renderSoundBtn();}catch(e){}
+})();
+</script>
+<style>
+/* ux129: окно «Звуки» — пульт сверху, события по группам, одна строка на событие */
+#soundDlg .x129{display:flex;flex-direction:column;gap:18px}
+.x129deck{position:sticky;top:var(--x129top,60px);z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:-8px -16px 0;padding:10px 16px 12px;background:var(--panel);border-bottom:1px solid var(--soft)}
+.x129mute{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-family:var(--narrow);font-size:17px;font-weight:700;white-space:nowrap}
+.x129mute svg{width:22px;height:22px;flex:none}
+.x129mute[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.x129mute[aria-pressed="false"]{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.x129vol{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;row-gap:0;font-family:var(--narrow);font-size:14px;color:var(--muted)}
+.x129vol span{grid-column:1/-1;line-height:1.1}
+.x129vol input{width:100%;min-width:0;margin:0;height:28px;accent-color:var(--accent)}
+.x129vol output{font-variant-numeric:tabular-nums;color:var(--ink);font-size:16px;min-width:4ch;text-align:right}
+.x129deck.off .x129vol{opacity:.5}
+.x129sw{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:48px}
+.x129sw input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+.x129sw b,.x129row b{display:block;font-family:var(--narrow);font-size:17px;line-height:1.2;font-weight:700}
+.x129sw small,.x129row small{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
+.x129lead{margin:-6px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.x129msg{flex-basis:100%;margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 10%,var(--panel));border-radius:3px;font-size:14px}
+.x129g h4{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;font-family:var(--narrow);font-size:19px;line-height:1.1}
+.x129g h4 small{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.x129g h4 small.all{color:var(--ok)}
+.x129list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:3px}
+.x129row+.x129row{border-top:1px solid var(--soft)}
+.x129row.on{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.x129main{display:flex;align-items:center;gap:6px;min-height:58px;padding:6px 6px 6px 12px}
+.x129name{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:4px 0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:default}
+button.x129name{cursor:pointer}
+.x129name>span{min-width:0}
+.x129dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--fc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 22%,transparent)}
+.x129n{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:28px;height:26px;padding:0 8px;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-family:var(--narrow);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;justify-content:center}
+.x129n svg{width:14px;height:14px;transition:rotate .2s cubic-bezier(.2,.8,.2,1)}
+.x129name[aria-expanded="true"] .x129n svg{rotate:180deg}
+.x129ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);cursor:pointer}
+.x129ic svg{width:20px;height:20px}
+.x129ic.add{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.x129row:not(.on) .x129ic.add{background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.x129ic[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.x129ic:focus-visible,.x129name:focus-visible,.x129mute:focus-visible,.x129ic:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.x129files{list-style:none;margin:0;padding:0 6px 8px 34px}
+.x129files li{display:flex;align-items:center;gap:6px;min-height:48px;border-top:1px dashed var(--soft)}
+.x129files li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.x129files .x129ic{width:40px;height:40px;border-color:transparent;background:none}
+.x129files .x129ic.del{color:var(--warn)}
+.x129how{border-top:1px solid var(--soft);padding-top:10px;font-size:14px;line-height:1.45;color:var(--muted)}
+.x129how summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-family:var(--narrow);font-size:17px;font-weight:700;color:var(--ink)}
+.x129how p{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.x129n svg{transition:none}}
+</style>
+<script>
+/* ux129: новое оформление окна «Звуки»; обработчики загрузки/прослушивания/удаления — прежние (data-snd119*) */
+(function(){
+const I=(d,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={play:I('<path d="M8 5.5v13l10.5-6.5z"/>'),stop:I('<rect x="7" y="7" width="10" height="10" rx="1.5"/>'),add:I('<path d="M12 5v14M5 12h14"/>',2.2),
+  del:I('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'),chev:I('<path d="m6 9 6 6 6-6"/>',2.2),
+  on:I('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'),off:I('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/>')};
+/* [ключ, короткое имя, когда играет, цвет Силы] */
+const G=[
+ ["Интерфейс",[["click","Щелчок","заменяет щелчок терминала"],["dice","Бросок кубиков","на любом броске: тесты, урон, калькулятор"]]],
+ ["Кубы",[["nat1","Выпала 1","на d20, вместо звука успеха"],["nat20","Выпала 20","на d20, вместо звука провала"],["testOk","Успех","проверка пройдена"],["testEdge","Успех с 1 степенью","выпало на 1 меньше значения"],["testFail","Провал","проверка провалена"]]],
+ ["Безудержные Силы",[["ufDouble","Дубль, любая Сила","если у Силы нет своего звука"],["ufDoubleLight","Дубль Света","",'var(--light)'],["ufDoubleDusk","Дубль Сумрака","",'var(--accent)'],["ufDoubleDark","Дубль Тьмы","",'var(--dark)']]],
+ ["Судьба",[["fateOk","Очко судьбы активировано",""],["fateKarma","Не хватает кармы","на Очко судьбы"],["mark","Отметка судьбы","любое её использование"]]],
+ ["Разум",[["fearFail","Провал теста Страха",""],["disorder","Психическое расстройство","выпало новое"]]],
+ ["Бой и состояние",[["crit","Критическое попадание","в броске урона"],["dying","При смерти","ОЗ 0 и ниже или крит. рана 8+"],["xp","Начислен опыт",""]]],
+ ["Влияние",[["inflOk","Запрос одобрен",""],["inflFail","Запрос отклонён",""]]]];
+const OPEN=new Set();
+const pct=v=>Math.round((v??0.7)*100)+"%";
+function row([k,nm,hint,fc]){const ids=sndFiles(k),n=ids.length,o=n&&OPEN.has(k),names=sndCfg().names||{};
+  const lbl=`${fc?`<i class="x129dot" style="--fc:${fc}"></i>`:""}<span><b>${esc(nm)}</b>${hint?`<small>${esc(hint)}</small>`:""}</span>`;
+  return `<li class="x129row${n?" on":""}">
+   <div class="x129main">${n?`<button type="button" class="x129name" data-x129open="${k}" aria-expanded="${!!o}" aria-controls="x129f-${k}">${lbl}<span class="x129n" aria-label="${n} ${plRu(n,"звук","звука","звуков")}">${n}${IC.chev}</span></button>`:`<div class="x129name">${lbl}</div>`}
+    ${n?`<button type="button" class="x129ic" data-snd119try="${k}" aria-pressed="false" aria-label="Прослушать: ${esc(nm)}${n>1?", случайный":""}">${IC.play}</button>`:""}
+    <label class="x129ic add" title="Добавить звуки">${IC.add}<input type="file" accept="audio/*" multiple data-snd119add="${k}" hidden aria-label="Добавить звуки: ${esc(nm)}"></label></div>
+   ${n?`<ul class="x129files" id="x129f-${k}"${o?"":" hidden"}>${ids.map((id,i)=>{const f=esc(names[id]||"звук "+(i+1));return `<li><span>${f}</span><button type="button" class="x129ic" data-snd119play="${id}" aria-pressed="false" aria-label="Прослушать ${f}">${IC.play}</button><button type="button" class="x129ic del" data-snd119del="${k}|${id}" aria-label="Удалить ${f}">${IC.del}</button></li>`;}).join("")}</ul>`:""}</li>`;}
+renderSoundDlg=function(msg){const c=sndCfg();const known=new Set(G.flatMap(g=>g[1].map(r=>r[0])));
+  const extra=Object.keys(SNDK).filter(k=>!known.has(k)).map(k=>[k,SNDK[k],""]);const groups=extra.length?[...G,["Прочее",extra]]:G;
+  $("#soundBody").innerHTML=`<div class="x129">
+  <div class="x129deck${c.mute?" off":""}"><button type="button" class="btn x129mute" id="x129mute" aria-pressed="${!c.mute}">${c.mute?IC.off:IC.on}<span>${c.mute?"Звук выкл.":"Звук вкл."}</span></button>
+   <label class="x129vol"><span>Громкость</span><input type="range" min="0" max="1" step="0.05" value="${c.vol??0.7}" id="sndVol"><output id="x129volv">${pct(c.vol)}</output></label>
+   ${msg?`<p class="x129msg" role="status">${msg}</p>`:""}</div>
+  <label class="x129sw"><input type="checkbox" id="sndSynth" ${c.synth!==false?"checked":""}><span><b>Щелчок терминала</b><small>двойной при открытии вкладок, глухой при закрытии. Свой звук «Щелчок» его заменит</small></span></label>
+  <p class="x129lead">На каждое событие можно загрузить несколько звуков: каждый раз играет случайный.</p>
+  ${groups.map(([t,rows])=>{const on=rows.filter(r=>sndFiles(r[0]).length).length;return `<section class="x129g"><h4>${esc(t)}<small class="${on===rows.length?"all":""}">${on?`настроено ${on} из ${rows.length}`:"не настроено"}</small></h4><ul class="x129list">${rows.map(row).join("")}</ul></section>`;}).join("")}
+  <details class="x129how"><summary>Как это работает</summary>
+   <p>Форматы mp3, ogg, wav, до 3 МБ на файл. Звуки хранятся в памяти устройства.</p>
+   <p>Звуки событий играют вместо звука броска. Если за одно нажатие случилось несколько событий, играет самое важное: при смерти, расстройство, Страх, дубль и крит, 1 и 20, судьба и Отметка, влияние и успех с 1 степенью, успех и провал, опыт.</p></details></div>`;
+  x129top();snd121mark();};
+/* пульт прилипает под шапкой окна; высоту шапки меряем, когда окно уже открыто */
+function x129top(){const d=$("#soundDlg"),h=d&&d.firstElementChild;if(h&&d.open&&h.offsetHeight)d.style.setProperty("--x129top",h.offsetHeight+"px");}
+new MutationObserver(x129top).observe($("#soundDlg"),{attributes:true,attributeFilter:["open"]});
+snd121mark=function(){document.querySelectorAll("#soundBody [data-snd119play]").forEach(b=>{const on=SND119.pvId===b.dataset.snd119play&&sndBusy(SND119.pv);if(b.getAttribute("aria-pressed")!==String(on)){b.setAttribute("aria-pressed",on);b.innerHTML=on?IC.stop:IC.play;}});
+  document.querySelectorAll("#soundBody [data-snd119try]").forEach(b=>{const on=sndBusy(SNDA[b.dataset.snd119try]);if(b.getAttribute("aria-pressed")!==String(on)){b.setAttribute("aria-pressed",on);b.innerHTML=on?IC.stop:IC.play;}});};
+document.addEventListener("click",e=>{const o=e.target.closest("[data-x129open]");if(o){const k=o.dataset.x129open,f=document.getElementById("x129f-"+k),on=o.getAttribute("aria-expanded")!=="true";on?OPEN.add(k):OPEN.delete(k);o.setAttribute("aria-expanded",on);if(f)f.hidden=!on;return;}
+  if(e.target.closest("#x129mute")){const c=sndCfg();c.mute=!c.mute;if(c.mute)sndStop();save();renderSoundBtn();renderSoundDlg("");}});
+document.addEventListener("input",e=>{if(e.target.id==="sndVol"){const v=$("#x129volv");if(v)v.textContent=pct(Number(e.target.value));}});
+/* после загрузки — раскрыть строку, чтобы было видно новые файлы */
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.snd119add;if(k)OPEN.add(k);},true);
 })();
 </script>
 </body>

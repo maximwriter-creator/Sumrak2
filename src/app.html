@@ -3108,6 +3108,50 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 #main .geartbl tr.x118c > td:first-child > .x118line.x120body{color:inherit;font-size:14.5px;margin:6px 0 4px!important}
 #main .geartbl tr.x118c .x120dose{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0!important;max-width:560px}
 #main .geartbl tr.x118c .x120dose .pill{min-height:44px;margin:0;justify-content:center;text-align:center;border-radius:6px;white-space:normal;line-height:1.2}
+
+/* ux130: раскрытые таланты в общем виде */
+.x130{margin-top:8px}
+.x130 .x130spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:1px;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--line);max-width:560px}
+.x130 .x130spec .x118sc{display:flex;flex-direction:column;gap:2px;padding:7px 8px;background:var(--bg);min-width:0}
+.x130 .x130spec .x118sc small{font-family:var(--narrow);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.x130 .x130spec .x118sc b{font-family:var(--narrow);font-size:16px;line-height:1.15;overflow-wrap:anywhere}
+.x130rqs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.x130h{font-family:var(--narrow);font-size:13px;color:var(--muted);margin-right:2px}
+.x130rq{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-family:var(--narrow);font-size:13.5px;font-weight:700;border:1px solid var(--line);color:var(--ink,inherit)}
+.x130rq.ok{color:var(--ok,#4CAF7D);border-color:color-mix(in srgb,var(--ok,#4CAF7D) 45%,var(--line));background:color-mix(in srgb,var(--ok,#4CAF7D) 10%,transparent)}
+.x130rq.bad{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.x130txt{font-size:15px;line-height:1.5;max-width:68ch}
+.x130txt p{margin:0 0 .5em}
+.x130foot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.x130lbl{display:flex;flex-direction:column;gap:4px;font-family:var(--narrow);font-size:13px;color:var(--muted)}
+.x130lbl .inp{width:100%;font-family:inherit;font-size:15px;color:var(--ink,inherit)}
+.x130list{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.x130list > li{padding:2px 10px;background:var(--bg)}
+.x130list > li + li{border-top:1px solid var(--line)}
+.x130list > li > .talbody{padding-bottom:10px}
+.x130plain{padding:8px 0;font-weight:700}
+.x130nb{margin:8px 0 0}
+.x130tag{font-family:var(--narrow);font-size:12.5px;font-weight:700;color:var(--warn);margin-left:4px}
+
+/* ux130: каталог талантов */
+.x130cat .x130ch{margin:0;font-size:17px}
+.x130cat .x130{margin-top:8px}
+.x130more{margin:0}
+.x130more > summary{cursor:pointer;font-family:var(--narrow);font-size:14px;font-weight:700;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.x130more .x130txt{margin-top:4px}
+.x130disc{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px}
+.x130acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:560px}
+.x130acts > .btn{min-height:44px;margin:0;width:100%;justify-content:center;white-space:normal}
+.x130why{margin:0}
+
+/* ux131: Безумие в «Психических расстройствах» */
+.x131ins{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px}
+.x131ins .x131l{font-family:var(--narrow);font-size:17px;font-weight:700}
+.x131ins .trkrow{display:flex;flex:0 0 auto;width:auto;margin:0;gap:6px}
+.x131ins .trkrow .inp{width:76px;min-width:0;flex:0 0 76px;text-align:center}
+.x131ins .trkrow .pm{flex:0 0 44px;width:44px;min-height:44px}
+.x131ins + .insbar{grid-template-columns:minmax(0,1fr) auto}
+.x131ins + .insbar > span:first-child{display:none}
 </style>
 </head>
 <body>
@@ -15764,11 +15808,12 @@ function stSheet(R){
   ${xpSummary(R,tr)}
   <div class="noprint inline" style="margin-bottom:6px"><button class="btn primary" id="openCat">Выбрать талант из книги</button></div>
   ${boughtUI(R)}
-  ${(()=>{const st=c.talents.filter(t=>t.src==="class");return st.length?`<div class="entry"><h5 style="margin:0">${talToggle("start","Стартовые таланты")} <span class="note">(${st.length}, от класса, бесплатно)</span></h5>${talBody("start",`<ul style="margin:4px 0 0;padding-left:22px">${st.map(t=>`<li>${esc(t.name)}${t.opts&&!t.picked?` <span class="note">выбор не сделан</span>`:""}</li>`).join("")}</ul>`)}</div>`:"";})()}
+  ${(()=>{const st=c.talents.filter(t=>t.src==="class");return st.length?`<div class="entry"><h5 style="margin:0">${talToggle("start","Стартовые таланты")} <span class="note">(${st.length}, от класса, бесплатно)</span></h5>${talBody("start",`<ul class="x130list">${st.map(t=>{const bi=findTal(t.name),bt=bi!=null?TAL[bi]:null,k="s"+t.name;const tag=t.opts&&!t.picked?` <span class="x130tag">выбор не сделан</span>`:"";
+      return `<li>${bt?`${talToggle(k,esc(t.name)+tag)}${talBody(k,talCard130(R,bt,{cost:"бесплатно"}))}`:`<div class="x130plain">${esc(t.name)}${tag}</div>`}</li>`;}).join("")}</ul>${st.some(t=>findTal(t.name)==null)?`<p class="note x130nb">${st.every(t=>findTal(t.name)==null)?"Описаний":"Описаний части"} стартовых талантов в Книге игрока нет — только названия в тексте класса.</p>`:""}`)}</div>`:"";})()}
   ${c.talents.filter(t=>t.src!=="class").map(t=>talEntry(t,R)).join("")}
   ${autoTal.map(n=>{const nm=n.tal||n.text.replace(/^(Талант|Навык):\s*/,"").split(",")[0];const bi=findTal(nm);const rest=n.tal?"":n.text.replace(/^(Талант|Навык):\s*/,"").split(",").slice(1).join(",").trim();
      const key="a"+(n.mid||n.src)+"|"+nm; const bt=bi!=null?TAL[bi]:null;
-     const body=bt?`${bt.req&&!/^нет$/i.test(bt.req)?`<div class="note">Требования: ${esc(bt.req)}</div>`:""}<div class="rules">${paras(bt.text)}</div>`:n.desc?`<div class="rules">${paras(n.desc)}</div>`:rest?`<div class="note">${esc(rest)}</div>`:n.mid?`<div class="note">Описание — в тексте одолжения в разделе «Заслуги».</div>`:`<div class="note">Описания этого таланта в Книге игрока нет.</div>`;
+     const body=bt?talCard130(R,bt,{cost:"бесплатно"}):n.desc?`<div class="rules">${paras(n.desc)}</div>`:rest?`<div class="note">${esc(rest)}</div>`:n.mid?`<div class="note">Описание — в тексте одолжения в разделе «Заслуги».</div>`:`<div class="note">Описания этого таланта в Книге игрока нет.</div>`;
      return `<div class="entry"><h5 style="margin:0">${talToggle(key,esc(nm))} <span class="note">(${n.mid?"от одолжения «"+esc(n.src)+"»":esc(n.src)}, бесплатно)</span></h5>${talBody(key,body)}</div>`;}).join("")}
   <datalist id="talNames">${TAL.map(t=>`<option value="${esc(t.name)}">`).join("")}</datalist>
 
@@ -16228,18 +16273,28 @@ function talEntry(t,R){
   let buy="";
   if(t.src!=="class"&&bt){const lv=talLevel(bi),c=talCost(bi);if(c)buy=`<div class="inline noprint" style="margin-top:6px"><button class="btn small primary" data-talbuy="${t.id}|${bi}" ${xpAvail(R)<c.cost?"disabled":""}>Купить за ${c.cost} EXP</button><button class="btn small" data-talfree="${t.id}|${bi}">Получен бесплатно</button><span class="note">Этот талант есть в книге: ${esc(bt.group==="МИСП"?"общий МИСП":bt.sub==="Общие"?bt.group:bt.sub)}${bt.rank?", ранг "+bt.rank:""}, ${bt.costs.join("/")} EXP</span></div>`;}
   return `<div class="entry"><div class="inline">${nameUI}<span class="note">${how}</span><button class="del noprint delico" data-deltal="${t.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>${t.todo?'<div class="note">Уточните выбор</div>':""}
-   ${bt?`<div style="margin-top:4px">${talToggle("c"+t.id,"Описание и требования")}</div>${talBody("c"+t.id,`${bt.req&&!/^нет$/i.test(bt.req)?`<div class="note">Требования: ${esc(bt.req)}</div>`:""}<div class="rules">${paras(bt.text)}</div>`)}`:(t.src==="class"?`<div class="note" style="margin-top:4px">Описания этого таланта в Книге игрока нет.</div>`:"")}
+   ${bt?`<div style="margin-top:4px">${talToggle("c"+t.id,"Описание и требования")}</div>${talBody("c"+t.id,talCard130(R,bt,{}))}`:(t.src==="class"?`<div class="note" style="margin-top:4px">Описания этого таланта в Книге игрока нет.</div>`:"")}
    <textarea class="inp" style="margin-top:6px;min-height:40px" data-tal="${t.id}|text" placeholder="${bt?"Заметки":"Описание"}">${esc(t.text)}</textarea>${buy}</div>`;
 }
 const OPENT=new Set(); let SHOWMODS=false;
 function talToggle(key,label){return `<button class="ownname taltog" data-taltog="${key}" aria-expanded="${OPENT.has(key)}"><span class="caret" aria-hidden="true">${OPENT.has(key)?"▾":"▸"}</span> ${label}</button>`;}
 function talBody(key,html){return html?`<div class="talbody ${OPENT.has(key)?"":"shut"}">${html}</div>`:"";}
+/* ux130: раскрытый талант — как карточка снаряжения: строка «Раздел / Ранг / Цена», требования метками (выполнено или нет), текст правил */
+function talCard130(R,t,o){o=o||{};const where=t.group==="МИСП"?"Общий МИСП":(t.sub==="Общие"?t.group:t.sub);
+  const cells=o.noWhere?[]:[["Раздел",where]];if(t.rank)cells.push(["Ранг",t.rank]);if(o.lv&&t.costs&&t.costs.length>1)cells.push(["Уровень",`${o.lv} из ${t.costs.length}`]);if(o.cost)cells.push(["Цена",o.cost]);
+  const ck=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>`,cx=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+  const rq=checkReq(R,t,o.rqLv!=null?o.rqLv:Math.max(0,(o.lv||1)-1));
+  const req=rq.length?rq.map(r=>`<span class="x130rq ${r.ok===true?"ok":r.ok===false?"bad":""}">${r.ok===true?ck:r.ok===false?cx:""}${esc(r.label)}</span>`).join(""):(t.req&&!/^нет$/i.test(t.req)?`<span class="x130rq">${esc(t.req)}</span>`:"");
+  return `<div class="x130">
+    ${cells.length?`<div class="x118spec x130spec">${cells.map(([k,v])=>`<span class="x118sc"><small>${esc(k)}</small><b>${esc(String(v))}</b></span>`).join("")}</div>`:""}
+    ${req?`<div class="x130rqs"><span class="x130h">Требования</span>${req}</div>`:""}
+    ${o.fold?`<details class="x130more"><summary>Описание</summary><div class="rules x130txt">${paras(t.text)}</div></details>`:`<div class="rules x130txt">${paras(t.text)}</div>`}${o.foot?`<div class="x130foot">${o.foot}</div>`:""}</div>`;}
 function boughtUI(R){
   const by={};C.buys.filter(b=>b.tid!=null).forEach(b=>{(by[b.tid]=by[b.tid]||[]).push(b);});
   return Object.entries(by).map(([i,bs])=>{const t=TAL[i];const lv=bs.length;const sum=bs.reduce((a,b)=>a+b.cost,0);const free=bs.filter(b=>b.free);const costTxt=free.length===bs.length?`получен бесплатно`:`${sum} EXP${free.length?", часть уровней бесплатно":""}`;
     const where=t.group==="МИСП"?"Общий МИСП":(t.sub==="Общие"?t.group:t.sub);
     const key="b"+i;
-    return `<div class="entry" data-ik="b:${i}"><div class="enthd"><h5>${talToggle(key,esc(t.name)+(t.costs.length>1?" ("+lv+")":""))}</h5>${(()=>{const lbl=lv>1?"Снять уровень":(free.length===bs.length?"Убрать талант":"Вернуть опыт");return `<button class="del delico noprint" data-unbuy="${i}" title="${lbl}" aria-label="${lbl}: ${esc(t.name)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>`;})()}</div>${talBody(key,`<div class="note">${esc(where)}${t.rank?", ранг "+t.rank:""} — ${costTxt}</div>${t.req&&!/^нет$/i.test(t.req)?`<div class="note">Требования: ${esc(t.req)}</div>`:""}${free.length?`<input class="inp noprint" style="width:100%;margin-top:4px" data-buyhow="${free[0].id}" value="${esc(free[0].how||"")}" placeholder="Откуда получен: одолжение, мастер, особенность">`:""}<div class="rules">${paras(t.text)}</div>`)}</div>`;}).join("");
+    return `<div class="entry" data-ik="b:${i}"><div class="enthd"><h5>${talToggle(key,esc(t.name)+(t.costs.length>1?" ("+lv+")":""))}</h5>${(()=>{const lbl=lv>1?"Снять уровень":(free.length===bs.length?"Убрать талант":"Вернуть опыт");return `<button class="del delico noprint" data-unbuy="${i}" title="${lbl}" aria-label="${lbl}: ${esc(t.name)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>`;})()}</div>${talBody(key,talCard130(R,t,{lv,cost:free.length===bs.length?"бесплатно":sum+" EXP"+(free.length?"*":""),foot:(free.length&&free.length<bs.length?`<div class="note">* часть уровней получена бесплатно</div>`:"")+(free.length?`<label class="x130lbl noprint">Откуда получен<input class="inp" data-buyhow="${free[0].id}" value="${esc(free[0].how||"")}" placeholder="одолжение, мастер, особенность"></label>`:"")}))}</div>`;}).join("");
 }
 function renderCatalog(){
   const R=compute(C); const cl=R.cl; const xp=xpAvail(R);
@@ -16258,12 +16313,9 @@ function renderCatalog(){
     let btn;
     if(!c) btn=`<span class="note">Взят${t.costs.length>1?" на максимум":""}</span>`;
     else {const why=rankBad?`Нужен ранг ${t.rank}`:hardBad?"Требования не выполнены":xp<c.cost?`Не хватает опыта (${xp} из ${c.cost})`:"";
-      btn=`<button class="btn small ${why?"":"primary"}" data-buy="${i}" ${why?"disabled":""}>${lv?"Следующий уровень":"Взять"} за ${c.cost} EXP</button> <button class="btn small" data-buyfree="${i}" title="Получен от одолжения, мастера или особенности">Получен бесплатно</button>${why?` <span class="note">${why}</span>`:soft?` <span class="note">Проверьте отмеченные пункты сами</span>`:""}`;}
-    return `<div class="entry"><div class="inline" style="justify-content:space-between"><h5 style="margin:0">${esc(t.name)}${t.costs.length>1?` <span class="note">ур. ${lv}/${t.costs.length}</span>`:""}</h5><span class="note">${t.rank?"Ранг "+t.rank+", ":""}${t.costs.join("/")} EXP</span></div>
-    ${c?`<label class="note inline" style="gap:4px"><input type="checkbox" data-disc="${i}" ${c.disc?"checked":""}> Предрасположенность, скидка 50%${t.pre&&!/^нет$/i.test(t.pre)?" ("+esc(t.pre)+")":""}</label>`:""}
-    ${rq.length?`<div style="font-size:14.5px;margin:4px 0">${rq.map(r=>`<span style="margin-right:10px;color:${r.ok===true?"var(--ok)":r.ok===false?"var(--warn)":"var(--muted)"}">${r.ok===true?"✓":r.ok===false?"✗":"?"} ${esc(r.label)}</span>`).join("")}</div>`:""}
-    <details><summary>Описание</summary><div class="rules">${paras(t.text)}</div></details>
-    <div style="margin-top:4px">${btn}</div></div>`;
+      btn=`<div class="x130acts"><button class="btn small ${why?"":"primary"}" data-buy="${i}" ${why?"disabled":""}>${lv?"Следующий уровень":"Взять"} за ${c.cost} EXP</button><button class="btn small" data-buyfree="${i}" title="Получен от одолжения, мастера или особенности">Получен бесплатно</button></div>${why?`<div class="note x130why">${why}</div>`:soft?`<div class="note x130why">Проверьте отмеченные пункты сами</div>`:""}`;}
+    const disc=c?`<label class="x130disc"><input type="checkbox" data-disc="${i}" ${c.disc?"checked":""}> Предрасположенность, скидка 50%${t.pre&&!/^нет$/i.test(t.pre)?` <span class="note">(${esc(t.pre)})</span>`:""}</label>`:"";
+    return `<div class="entry x130cat"><h5 class="x130ch">${esc(t.name)}</h5>${talCard130(R,t,{noWhere:1,rqLv:lv,lv:t.costs.length>1?lv:0,cost:t.costs.join("/")+" EXP",fold:true,foot:disc+btn})}</div>`;
   };
   const body=Object.entries(groups).map(([g,xs])=>`<h4 style="font-family:var(--narrow);margin:16px 0 0;font-size:19px">${esc(g)}</h4>${xs.sort((a,b)=>(a.t.rank||0)-(b.t.rank||0)).map(item).join("")}`).join("")||`<p class="note">${CAT.scope==="mine"&&!cl?"Сначала выберите класс.":"Ничего не найдено. Измените запрос или раздел."}</p>`;
   $("#catBody").innerHTML=body;
@@ -17319,7 +17371,7 @@ document.addEventListener("click",e=>{
   if(d.ufpick!=null){UF.res.picked=Number(d.ufpick);ufRefresh();return;}
   if(d.ufx){const [k,act,arg]=d.ufx.split("|");ufApply(Number(k),act,arg);ufRefresh();return;}
   if(d.adddie){const n=Number(d.adddie);DPOOL.dice[n]=(DPOOL.dice[n]||0)+1;render();return;}
-  if(d.taltog){const k=d.taltog;if(OPENT.has(k))OPENT.delete(k);else OPENT.add(k);const btn=t;const body=btn.closest(".entry").querySelector(".talbody");if(body){body.classList.toggle("shut",!OPENT.has(k));btn.setAttribute("aria-expanded",OPENT.has(k));btn.querySelector(".caret").textContent=OPENT.has(k)?"▾":"▸";}return;}
+  if(d.taltog){const k=d.taltog;if(OPENT.has(k))OPENT.delete(k);else OPENT.add(k);const btn=t;const body=(btn.closest(".x130list > li")||btn.closest(".entry")).querySelector(".talbody");if(body){body.classList.toggle("shut",!OPENT.has(k));btn.setAttribute("aria-expanded",OPENT.has(k));btn.querySelector(".caret").textContent=OPENT.has(k)?"▾":"▸";}return;}
   if(d.kit){const [kind,id,i]=d.kit.split("|");const L=kind==="gear"?C.gear:C.talents;const g=L.find(x=>x.id===id);g.name=g.opts[Number(i)];g.picked=true;if(kind==="gear"){g.ref=null;g.mods=[];}render();return;}
   if(d.kitedit){const [kind,id]=d.kitedit.split("|");const L=kind==="gear"?C.gear:C.talents;const g=L.find(x=>x.id===id);g.picked=false;render();return;}
   if(d.chedit){EDITG.add(d.chedit);render();return;}
@@ -19516,6 +19568,8 @@ if(typeof roomGMView==="function"){const gv=roomGMView;roomGMView=function(){let
 /* --- подключение --- */
 (function(){const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{const R=compute(C);
   if(STEP===7||STEP===10){const sec=document.querySelector('#main details.sec[data-sec="Психические расстройства"]');if(sec&&!sec.querySelector(".insbar")){const sm=sec.querySelector("summary");if(sm)sm.insertAdjacentHTML("afterend",X3.insBar(R));}
+    /* ux131: Безумие меняется прямо в «Психических расстройствах» — то же поле, что в «Трекерах» */
+    if(sec&&!sec.querySelector(".x131ins")){const b=sec.querySelector(".insbar");const v=(R.extra.ins||0)+(Number(C.adj.ins)||0);if(b)b.insertAdjacentHTML("beforebegin",`<div class="x131ins"><span class="x131l">Безумие</span><div class="trkrow"><input class="inp" type="number" data-trk="ins" value="${v}" aria-label="Безумие"><button class="pm noprint" data-trkd="ins|-1" aria-label="Уменьшить Безумие">−</button><button class="pm noprint" data-trkd="ins|1" aria-label="Увеличить Безумие">+</button></div></div>`);}
     const tk=document.querySelector('#main details.sec[data-sec="Трекеры"]');if(tk&&!tk.querySelector(".insbar")){const kb=tk.querySelector(".kbar");if(kb)kb.insertAdjacentHTML("afterend",X3.insBar(R));}}
   if(STEP===10){X3.combatWarn(R);X3.badges(R);}
   X3.insCheck(R);X3.turnBanner();}catch(e){console.error(e);}};})();

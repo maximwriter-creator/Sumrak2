@@ -3152,6 +3152,59 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 .x131ins .trkrow .pm{flex:0 0 44px;width:44px;min-height:44px}
 .x131ins + .insbar{grid-template-columns:minmax(0,1fr) auto}
 .x131ins + .insbar > span:first-child{display:none}
+
+/* ux132: оружие в бою — строка характеристик с уроном-штампом, улучшения метками, кнопки сеткой */
+#main .cbw .x132spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:8px 0 6px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--line);max-width:560px}
+#main .cbw .x132spec .x118sc{display:flex;flex-direction:column;gap:2px;padding:6px 8px;background:var(--panel,var(--bg));min-width:0}
+#main .cbw .x132spec .x118sc small{font-family:var(--narrow);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .cbw .x132spec .x118sc b{font-family:var(--narrow);font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#main .cbw .x132spec .x118sc.hl b{color:var(--accent)}
+#main .cbw .x132spec .x118sc.x120c{padding:5px 6px}
+#main .cbw .x132spec:has(.x120c){grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr) minmax(0,1.1fr) minmax(0,1.1fr)}
+#main .cbw .x132spec .x120roll{white-space:nowrap}
+#main .cbw .x132spec .x120roll{margin:2px 0 0;align-self:flex-start;max-width:100%;font-family:var(--narrow);font-size:17px;line-height:1.15;padding:3px 8px;min-height:32px;overflow-wrap:anywhere;text-align:left}
+#main .cbw .x132 .wprops{margin:6px 0 0}
+#main .cbw .x132 .x132mod{border-style:dashed}
+#main .cbw .x132 .cbwbtns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important;margin-top:8px;max-width:560px}
+#main .cbw .x132 .cbwbtns > .btn{min-height:44px!important;margin:0!important;width:100%;box-sizing:border-box;min-width:0;justify-content:center;white-space:normal}
+#main .cbw .x132 .cbwbtns > .x35tag{align-self:center;justify-self:start}
+#main .cbw .x132 .cbwbtns > :not(.btn):not(.x35tag){grid-column:1 / -1}
+
+/* ux133: свои таланты на вкладке «Таланты» в бою */
+.x132tal .x130list{margin:0}
+
+/* ux134: карма в «Благословениях» */
+.x134k{margin:8px 0 4px}
+.x134k .x131ins{margin:0 0 6px}
+.x134g{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px;align-items:center;margin:4px 0 0}
+.x134g .inp,.x134g .sel{min-height:44px;width:100%;min-width:0}
+.x134g .btn{min-height:44px;margin:0}
+.x134k .x134nb{margin:6px 0 0}
+
+/* ux135: хаб «Под себя» — все настройки в одном окне, сборка в файл */
+#x135dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:18px 18px 14px;box-sizing:border-box}
+#x135dlg h3{font-family:var(--narrow);margin:0 0 2px}
+#x135dlg .x135lead{margin:0 0 6px}
+#x135dlg .x135s{padding:12px 0;border-top:1px solid var(--line)}
+#x135dlg .x135s:first-of-type{border-top:0}
+#x135dlg h4{margin:0 0 8px;font-family:var(--narrow);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#x135dlg .x135seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#x135dlg .x135seg .btn{min-height:44px;margin:0;justify-content:center;white-space:normal}
+#x135dlg .x135seg .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);font-weight:700}
+#x135dlg .x135row{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0}
+#x135dlg .x135row + .x135row{border-top:1px solid var(--soft)}
+#x135dlg .x135row > span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#x135dlg .x135row b{font-size:15.5px}
+#x135dlg .x135row small{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+#x135dlg .x135row .btn{min-height:44px;margin:0;flex:0 0 auto}
+#x135dlg .x135acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+#x135dlg .x135acts .btn{min-height:44px;margin:0;justify-content:center;text-align:center;white-space:normal}
+#x135dlg .x135chk{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px}
+#x135dlg .x135msg:empty{display:none}
+#x135dlg .x135msg{margin-top:10px}
+#x135dlg .x135msg .btn{min-height:44px;margin:8px 0 0}
+#x135dlg .x135foot{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
+#x135dlg .x135foot .btn{min-height:44px;margin:0}
 </style>
 </head>
 <body>
@@ -16284,7 +16337,7 @@ function talCard130(R,t,o){o=o||{};const where=t.group==="МИСП"?"Общий 
   const cells=o.noWhere?[]:[["Раздел",where]];if(t.rank)cells.push(["Ранг",t.rank]);if(o.lv&&t.costs&&t.costs.length>1)cells.push(["Уровень",`${o.lv} из ${t.costs.length}`]);if(o.cost)cells.push(["Цена",o.cost]);
   const ck=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>`,cx=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
   const rq=checkReq(R,t,o.rqLv!=null?o.rqLv:Math.max(0,(o.lv||1)-1));
-  const req=rq.length?rq.map(r=>`<span class="x130rq ${r.ok===true?"ok":r.ok===false?"bad":""}">${r.ok===true?ck:r.ok===false?cx:""}${esc(r.label)}</span>`).join(""):(t.req&&!/^нет$/i.test(t.req)?`<span class="x130rq">${esc(t.req)}</span>`:"");
+  const req=o.noRq?"":rq.length?rq.map(r=>`<span class="x130rq ${r.ok===true?"ok":r.ok===false?"bad":""}">${r.ok===true?ck:r.ok===false?cx:""}${esc(r.label)}</span>`).join(""):(t.req&&!/^нет$/i.test(t.req)?`<span class="x130rq">${esc(t.req)}</span>`:"");
   return `<div class="x130">
     ${cells.length?`<div class="x118spec x130spec">${cells.map(([k,v])=>`<span class="x118sc"><small>${esc(k)}</small><b>${esc(String(v))}</b></span>`).join("")}</div>`:""}
     ${req?`<div class="x130rqs"><span class="x130h">Требования</span>${req}</div>`:""}
@@ -24761,6 +24814,132 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-x129open]"
 document.addEventListener("input",e=>{if(e.target.id==="sndVol"){const v=$("#x129volv");if(v)v.textContent=pct(Number(e.target.value));}});
 /* после загрузки — раскрыть строку, чтобы было видно новые файлы */
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.snd119add;if(k)OPEN.add(k);},true);
+})();
+</script>
+<script>
+/* ux132: оружие в бою — как карточка снаряжения; ux133: свои таланты на вкладке «Таланты» в бою; ux134: карма в «Благословениях» */
+(function(){
+const cell=(k,v,hl)=>`<span class="x118sc${hl?" hl":""}"><small>${esc(k)}</small><b>${esc(String(v))}</b></span>`;
+X3.weap132=function(R){document.querySelectorAll("#main .cbwrow:not([data-x132])").forEach(row=>{
+  const b=row.querySelector("[data-shoot],[data-burst],[data-reload],[data-dmg]"),id=b&&(b.dataset.shoot||b.dataset.burst||b.dataset.reload||b.dataset.dmg);
+  const g=id&&C.gear.find(z=>z.id===id);if(!g)return;const p=profile(g,R);if(!p)return;row.dataset.x132="1";row.classList.add("x132");
+  const hd=row.querySelector(".cbwhd");if(!hd)return;
+  const spec=document.createElement("div");spec.className="x118spec x132spec";
+  spec.innerHTML=cell(skLbl(p),p.total,1)+(p.dmg?`<span class="x118sc x120c"><small>Урон</small></span>`:"")+cell("Пробитие",p.pen!=null?p.pen:"—")+cell("Действия",atkCost(g,p));
+  if(p.dmg){let d=row.querySelector("[data-dmg]");if(!d){d=document.createElement("button");d.type="button";d.dataset.dmg=g.id;}
+    d.className="dmgbtn x120roll";d.textContent=p.dmg;d.title="Бросить урон";d.setAttribute("aria-label","Бросить урон "+p.dmg);spec.querySelector(".x120c").appendChild(d);}
+  /* строка «ДБ 1 · 2d10+2» теперь в ячейках; прочие пометки в ней оставляем */
+  const nt=hd.querySelector(":scope > .note");if(nt){const rest=nt.textContent.replace(skLbl(p)+" "+p.total,"").replace(p.dmg||"\u0000","").replace(/^[\s·]+|[\s·]+$/g,"");if(!rest)nt.remove();}
+  hd.after(spec);
+  const ms=gMods(g).filter(Boolean);if(ms.length){let wp=row.querySelector(".wprops");if(!wp){wp=document.createElement("div");wp.className="wprops";(row.querySelector(".ammo")||spec).after(wp);}
+    wp.insertAdjacentHTML("beforeend",ms.map(m=>`<span class="wprop x132mod" title="Улучшение">${esc(m.name)}</span>`).join(""));}});};
+X3.tal133=function(R){const m=document.getElementById("main");if(!m||m.querySelector(".x132tal"))return;
+  const rows=[],seen=new Set(),by={};
+  C.buys.filter(b=>b.tid!=null&&TAL[b.tid]).forEach(b=>{(by[b.tid]=by[b.tid]||[]).push(b);});
+  Object.entries(by).forEach(([i,bs])=>{const t=TAL[i];seen.add(t.name);rows.push({k:"m"+i,name:t.name+(t.costs.length>1?` (${bs.length})`:""),body:talCard130(R,t,{lv:bs.length,noWhere:1,noRq:1})});});
+  (C.talents||[]).forEach(x=>{if(!x.name||seen.has(x.name))return;seen.add(x.name);const i=findTal(x.name);
+    rows.push({k:"mt"+x.id,name:x.name,body:i!=null&&i>=0&&TAL[i]?talCard130(R,TAL[i],{noWhere:1,noRq:1}):(x.text?`<div class="x130"><div class="rules x130txt">${paras(x.text)}</div></div>`:"")});});
+  if(!rows.length)return;
+  const card=document.createElement("div");card.className="card x3tal x132tal noprint";
+  card.innerHTML=`<h3 style="margin:0">Мои таланты</h3><ul class="x130list">${rows.map(r=>`<li>${r.body?talToggle(r.k,esc(r.name))+talBody(r.k,r.body):`<div class="x130plain">${esc(r.name)}</div>`}</li>`).join("")}</ul>`;
+  const ref=m.querySelector("#x3tal")||m.querySelector('.x40fold[data-x40="more"]');if(ref)ref.before(card);else m.appendChild(card);};
+X3.karma134=function(R){const sec=document.querySelector('#main details.sec[data-sec="Благословения сил"]');if(!sec||sec.querySelector(".x134k"))return;
+  const k=karma(R),med=hasMedBless(R);
+  const row=(f,n)=>`<div class="x131ins x134r"><span class="x131l">${n}</span><div class="trkrow">${med?`<input class="inp" type="number" value="${k[f]}" readonly aria-label="${n}">`:`<input class="inp" type="number" data-trk="${f}" value="${k[f]}" aria-label="${n}"><button class="pm noprint" data-trkd="${f}|-1" aria-label="Уменьшить: ${n}">−</button><button class="pm noprint" data-trkd="${f}|1" aria-label="Увеличить: ${n}">+</button>`}</div></div>`;
+  const gain=med?`<div class="x134g noprint"><input class="inp" type="number" min="1" inputmode="numeric" placeholder="0" aria-label="Сколько кармы" data-x134n><select class="sel" data-x134k aria-label="Какая карма"><option value="light">+ светлая</option><option value="dark">+ тёмная</option><option value="lightm">− светлая</option><option value="darkm">− тёмная</option></select><button type="button" class="btn small primary" data-x134go>Учесть</button></div><p class="note x134nb">Со Средним благословением карма меняется только так: полученная делится по правилу благословения.</p>`:"";
+  const box=document.createElement("div");box.className="x134k";box.innerHTML=row("light","Светлая карма")+row("dark","Тёмная карма")+gain;
+  const bars=sec.querySelector(".blbars"),sm=sec.querySelector("summary");if(bars)bars.before(box);else if(sm)sm.after(box);else return;
+  /* строка «Света: до…» дублирует полосы выше */
+  sec.querySelectorAll(":scope .note.noprint").forEach(n=>{if(/^Света:/.test(n.textContent.trim()))n.remove();});};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x134go]");if(!b)return;const box=b.closest(".x134g");
+  GAIN.k=box.querySelector("[data-x134k]").value;GAIN.n=box.querySelector("[data-x134n]").value;GAIN.opp=false;gainApply();toast(String(GAIN.msg).replace(/<[^>]+>/g,""));save();render();});
+const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{const R=compute(C);
+  if(STEP===10){X3.weap132(R);X3.tal133(R);}
+  if(STEP===7||STEP===10)X3.karma134(R);}catch(e){console.error(e);}};
+try{render();}catch(e){}
+})();
+</script>
+<script>
+/* ux135: хаб «Под себя» — что настраивается, в одном окне, и «сборка»: настройки без персонажа в файл и обратно */
+(function(){
+const TK="x135theme",LAY="x113lay",FMT="sumrak2096-build";
+const theme=()=>{try{return localStorage.getItem(TK)||"";}catch(e){return "";}};
+const applyTheme=()=>{const t=theme();if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;};
+applyTheme();
+const RULES=["base","hardT","reload","fives"];
+const plural=(n,a,b,c)=>n+" "+plRu(n,a,b,c);
+const layOf=()=>{try{const u=JSON.parse(localStorage.getItem(LAY)||"null");return u&&typeof u==="object"?u:{};}catch(e){return {};}};
+const tabsInfo=pg=>{try{const a=X3.L113.list(pg),on=a.filter(x=>!x.off),own=a.filter(x=>x.own).length;return plural(on.length,"вкладка","вкладки","вкладок")+(own?`, своих ${own}`:"")+(a.length>on.length?`, скрыто ${a.length-on.length}`:"");}catch(e){return "";}};
+const sndIds=()=>{const c=sndCfg(),f=c.files||{};return Object.values(f).flat().filter(x=>typeof x==="string");};
+const sndInfo=()=>{const c=sndCfg(),n=sndIds().length;return c.mute?"выключены":(n?plural(n,"свой звук","своих звука","своих звуков"):"свои не загружены")+` · громкость ${Math.round((c.vol??0.7)*100)}%`;};
+const rulesInfo=()=>{const s=C.settings||{};return `база ${s.base??0} · перезарядка ${s.reload??2} д. · пятёрки ${s.fives?"перебрасываются":"нет"}`;};
+let PEND=null;
+function dlg(){let d=document.getElementById("x135dlg");if(!d){d=document.createElement("dialog");d.id="x135dlg";d.setAttribute("aria-labelledby","x135h");document.body.appendChild(d);
+  d.addEventListener("close",()=>{PEND=null;});}return d;}
+function draw(msg){const d=dlg(),t=theme(),seg=[["","Как в системе"],["dark","Тёмная"],["light","Светлая"]];
+  d.innerHTML=`<h3 id="x135h">Под себя</h3><p class="note x135lead">Всё, что настраивается, в одном месте. «Изменить» ведёт туда, где это меняется.</p>
+  <section class="x135s"><h4>Вид</h4><div class="x135seg" role="group" aria-label="Тема">${seg.map(([v,l])=>`<button type="button" class="btn" data-x135theme="${v}" aria-pressed="${t===v}">${l}</button>`).join("")}</div></section>
+  <section class="x135s"><h4>Раскладка</h4>
+    <div class="x135row"><span><b>Вкладки листа</b><small>${esc(tabsInfo("l"))}</small></span><button type="button" class="btn small" data-x135="tabs|l">Изменить</button></div>
+    <div class="x135row"><span><b>Вкладки миссии</b><small>${esc(tabsInfo("m"))}</small></span><button type="button" class="btn small" data-x135="tabs|m">Изменить</button></div></section>
+  <section class="x135s"><h4>Звуки</h4>
+    <div class="x135row"><span><b>Свои звуки на события</b><small>${esc(sndInfo())}</small></span><button type="button" class="btn small" data-x135="snd">Изменить</button></div></section>
+  <section class="x135s"><h4>Правила группы</h4>
+    <div class="x135row"><span><b>${esc(C.name||"Текущий персонаж")}</b><small>${esc(rulesInfo())}</small></span><button type="button" class="btn small" data-x135="rules">Изменить</button></div></section>
+  <section class="x135s"><h4>Сборка</h4><p class="note" style="margin:0">Файл с настройками без персонажа: тема, вкладки, порядок блоков, звуки и правила группы. Загрузите его на другом устройстве или раздайте группе.</p>
+    <label class="x135chk"><input type="checkbox" id="x135snd" ${sndIds().length?"checked":"disabled"}> Вместе со звуками${sndIds().length?"":" (своих нет)"}</label>
+    <div class="x135acts"><button type="button" class="btn primary" data-x135="save">Сохранить сборку</button><label class="btn">Загрузить сборку<input type="file" accept=".json,application/json" hidden data-x135file></label></div>
+    <div class="x135msg">${msg||""}</div></section>
+  <div class="x135foot"><button type="button" class="btn primary" data-x135="close">Готово</button></div>`;}
+X3.open135=function(){const mo=document.querySelector("details.more[open]");if(mo)mo.open=false;PEND=null;draw("");const d=dlg();if(!d.open)d.showModal();};
+const toUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b);});
+async function build(withSnd){const c=JSON.parse(JSON.stringify(sndCfg()));const o={format:FMT,version:1,theme:theme(),layout:layOf(),secOrder:DB.secOrder||{},rules:Object.fromEntries(RULES.filter(k=>C.settings&&C.settings[k]!=null).map(k=>[k,C.settings[k]])),sounds:{cfg:c,data:{}}};
+  if(withSnd){for(const id of sndIds()){try{const b=await snd119tx("readonly",st=>st.get(id));if(b)o.sounds.data[id]=await toUrl(b);}catch(e){}}}
+  else{o.sounds.cfg.files={};o.sounds.cfg.names={};Object.keys(SNDK).forEach(k=>{delete o.sounds.cfg[k];});}
+  return o;}
+/* граница доверия: файл сборки чужой — берём только известные поля нужных типов */
+function parse(txt){let o;try{o=JSON.parse(txt);}catch(e){return null;}if(!o||o.format!==FMT||typeof o!=="object")return null;
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);const out={};
+  if(["","dark","light"].includes(o.theme))out.theme=o.theme;
+  if(obj(o.layout))out.layout=o.layout;
+  if(obj(o.secOrder)&&Object.values(o.secOrder).every(a=>Array.isArray(a)&&a.every(x=>typeof x==="string")))out.secOrder=o.secOrder;
+  if(obj(o.rules)){const r={};if(Number.isFinite(o.rules.base))r.base=Math.max(0,Math.min(10,o.rules.base));if(Number.isFinite(o.rules.reload))r.reload=Math.max(0,Math.min(6,o.rules.reload));if(typeof o.rules.hardT==="string")r.hardT=o.rules.hardT.slice(0,8);if(typeof o.rules.fives==="boolean")r.fives=o.rules.fives;if(Object.keys(r).length)out.rules=r;}
+  if(obj(o.sounds)&&obj(o.sounds.cfg)){const c=o.sounds.cfg,d=obj(o.sounds.data)?o.sounds.data:{};const ok=v=>typeof v==="string"&&/^data:audio\/[\w.+-]+;base64,/.test(v)&&v.length<5.5e6;
+    const cfg={};if(Number.isFinite(c.vol))cfg.vol=Math.max(0,Math.min(1,c.vol));["mute","synth"].forEach(k=>{if(typeof c[k]==="boolean")cfg[k]=c[k];});
+    Object.keys(SNDK).forEach(k=>{if(ok(c[k]))cfg[k]=c[k];});
+    const data={};cfg.files={};cfg.names={};if(obj(c.files))Object.entries(c.files).forEach(([k,ids])=>{if(!SNDK[k]||!Array.isArray(ids))return;const keep=ids.filter(id=>typeof id==="string"&&/^s[a-z0-9]{4,24}$/.test(id)&&ok(d[id]));if(keep.length){cfg.files[k]=keep;keep.forEach(id=>{data[id]=d[id];if(obj(c.names)&&typeof c.names[id]==="string")cfg.names[id]=c.names[id].slice(0,80);});}});
+    out.sounds={cfg,data};}
+  return Object.keys(out).length?out:null;}
+function summary(b){const p=[];if("theme" in b)p.push("тема");if(b.layout)p.push("вкладки");if(b.secOrder)p.push("порядок блоков");if(b.sounds){const n=Object.keys(b.sounds.data).length;p.push(n?plural(n,"звук","звука","звуков"):"настройки звука");}if(b.rules)p.push("правила группы");return p.join(", ");}
+async function apply(b){
+  if(b.sounds){for(const [id,u] of Object.entries(b.sounds.data)){const bl=await fetch(u).then(r=>r.blob());await snd119tx("readwrite",st=>st.put(bl,id));}
+    /* shortcut: старые файлы звуков остаются в IndexedDB без ссылок, чистить — если начнёт не хватать места */
+    DB.sounds=b.sounds.cfg;SND119.url={};Object.keys(SNDA).forEach(k=>delete SNDA[k]);}
+  if(b.secOrder)DB.secOrder=b.secOrder;
+  if(b.rules)Object.assign(C.settings,b.rules);
+  try{if("theme" in b){if(b.theme)localStorage.setItem(TK,b.theme);else localStorage.removeItem(TK);}if(b.layout)localStorage.setItem(LAY,JSON.stringify(b.layout));}catch(e){}
+  save();
+  /* вкладки читаются при запуске — перезапуск страницы */
+  if(b.layout){toast("Сборка загружена, перезапуск…");setTimeout(()=>location.reload(),600);}else{applyTheme();render();draw(`<div class="okbox">Сборка загружена: ${esc(summary(b))}.</div>`);}}
+function offerApply(txt){const b=parse(txt);if(!b){draw(`<div class="okbox" style="border-color:var(--warn)">Это не файл сборки «Сумрака»: в нём нет настроек, которые можно загрузить.</div>`);return false;}
+  PEND=b;draw(`<div class="okbox">В файле: ${esc(summary(b))}. Текущие настройки заменятся${b.rules?", правила группы — у персонажа «"+esc(C.name||"без имени")+"»":""}.<br><button type="button" class="btn primary" data-x135="apply">Загрузить</button></div>`);return true;}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-x135],[data-x135theme],[data-x135open]");if(!t)return;
+  if(t.dataset.x135open!=null){e.preventDefault();X3.open135();return;}
+  if(t.dataset.x135theme!=null){try{if(t.dataset.x135theme)localStorage.setItem(TK,t.dataset.x135theme);else localStorage.removeItem(TK);}catch(_){}applyTheme();draw("");return;}
+  const [a,v]=t.dataset.x135.split("|"),d=dlg();
+  if(a==="close"){d.close();return;}
+  if(a==="tabs"){d.close();X3.open113(v);return;}
+  if(a==="snd"){d.close();renderSoundDlg("");$("#soundDlg").showModal();return;}
+  if(a==="rules"){d.close();$("#reopenBox").hidden=!isFinished(C);$("#setBase").value=C.settings.base;$("#setFives").checked=!!C.settings.fives;$("#setHardT").value=C.settings.hardT||"n";$("#setReload").value=C.settings.reload??2;$("#settingsDlg").showModal();return;}
+  if(a==="save"){t.disabled=true;try{const o=await build(!!(document.getElementById("x135snd")||{}).checked);await offer("сумрак-сборка.json",JSON.stringify(o),"application/json");}catch(err){toast("Не удалось собрать файл");}t.disabled=false;return;}
+  if(a==="apply"&&PEND){t.disabled=true;try{await apply(PEND);}catch(err){draw(`<div class="okbox" style="border-color:var(--warn)">Не удалось загрузить сборку: в памяти не хватило места или файл повреждён.</div>`);}PEND=null;}});
+document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matches("[data-x135file]"))return;const f=t.files[0];t.value="";if(!f)return;f.text().then(offerApply);});
+/* файл сборки, открытый через «Загрузить из файла» персонажа, — в хаб, а не ошибка «не файл персонажа» */
+const i0=importText;importText=function(txt){try{const o=JSON.parse(txt);if(o&&o.format===FMT){const io=document.getElementById("ioDlg");if(io&&io.open)io.close();X3.open135();offerApply(txt);return;}}catch(e){}return i0.apply(this,arguments);};
+/* вход: «Ещё» на листе и окно «Сохранить и загрузить» */
+const io=document.querySelector("#ioDlg h3");if(io&&!document.querySelector("#ioDlg [data-x135open]"))io.insertAdjacentHTML("afterend",`<p class="note" style="margin:0 0 6px">Тема, вкладки, звуки и правила без персонажа — в «Под себя». <button type="button" class="jump ph" data-x135open="1">Открыть</button></p>`);
+const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{const m=document.querySelector("#main .sheetacts .morepop");if(m&&!m.querySelector("[data-x135open]"))m.insertAdjacentHTML("afterbegin",`<button class="btn" data-x135open="1">Под себя</button>`);}catch(e){console.error(e);}};
+try{render();}catch(e){}
 })();
 </script>
 </body>

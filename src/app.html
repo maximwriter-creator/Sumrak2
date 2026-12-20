@@ -3206,6 +3206,103 @@ details.sec[open]>summary>h3::before,.rollfeed[open]>summary::before,.cbset[open
 #x135dlg .x135foot{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
 #x135dlg .x135foot .btn{min-height:44px;margin:0}
 </style>
+<style id="ux136">
+#x136u{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--x38ph,120px) + 69px + env(safe-area-inset-bottom,0px));z-index:1000;
+  display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:6px 6px 6px 14px;
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:15px}
+#x136u span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#x136u button{flex:none;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:700}
+#x136u button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.x136u #toast{bottom:calc(var(--x38ph,120px) + 125px + env(safe-area-inset-bottom,0px))!important}
+@media print{#x136u{display:none}}
+</style>
+<style id="ux137">
+/* ux137: «Ход» в бою на телефоне — сначала ход (действия, оружие, умение класса), потом тесты и реакции */
+@media (max-width:759px){
+  #main .card.combat.x137{display:flex;flex-direction:column;gap:12px}
+  #main .combat.x137>*,#main .combat.x137 .x110l>*,#main .combat.x137 .x110r>*{order:20;margin-top:0!important;margin-bottom:0!important}
+  #main .combat.x137>.x100help{order:1}
+  #main .combat.x137>.x86end{order:2}
+  #main .combat.x137>.cbhead{order:3}
+  #main .combat.x137>.cbwarn{order:4}
+  #main .combat.x137 .cbactrow{order:5}
+  #main .combat.x137 .cbwdet{order:6}
+  #main .combat.x137 .x3cls{order:7}
+  #main .combat.x137>.x3inv{order:8}
+  #main .combat.x137 .x88stats{order:9}
+  #main .combat.x137 .cbreact{order:10}
+  #main .combat.x137>.cbset{order:11}
+  #main .combat.x137>.hint{order:12}
+}
+</style>
+<style id="ux139">
+/* ux139: одна плитка характеристики — как на листе (иконка · название · значение) в «Ходе», «Кубах» и листе «Тест» */
+html body .x139t.x139t{display:grid!important;grid-template-columns:18px minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important;column-gap:6px!important;row-gap:0!important;
+  min-height:50px!important;height:auto!important;padding:6px 8px!important;margin:0!important;box-sizing:border-box;width:100%;
+  background:var(--soft)!important;border:0!important;border-radius:6px!important;box-shadow:0 2px 6px rgba(20,18,30,.12)!important;
+  color:var(--ink)!important;font-family:var(--narrow)!important;font-size:14px!important;font-weight:400!important;text-align:left!important;line-height:1.2!important}
+html body .x139t.x139t .sico{grid-column:1;width:18px;height:18px;color:var(--accent)}
+html body .x139t.x139t .sname{grid-column:2;min-width:0;font-size:13px!important;font-weight:400!important;color:var(--ink)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:1!important}
+html body .x139t.x139t .sval{grid-column:3;font-family:var(--narrow);font-size:24px!important;font-weight:700!important;line-height:1!important;color:var(--ink)!important;margin:0!important}
+/* базовая для класса — как на листе: тонкая рамка и название акцентом */
+html body .x139t.x139t.isbase{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 60%,transparent),0 2px 6px rgba(20,18,30,.12)!important;border:0!important}
+html body .x139t.x139t.isbase .sname{color:var(--accent)!important}
+/* последняя брошенная в «Кубах» — заливка, а не рамка */
+html body .x139t.x139t[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 24%,var(--soft))!important;box-shadow:inset 0 0 0 2px var(--accent)!important}
+html body .x139t.x139t:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+html body .x139t.x139t:active{transform:translateY(1px)}
+html body .x139t.x139t .sval s{font-size:14px;font-weight:400;opacity:.55;margin-right:3px}
+</style>
+<style id="ux141">
+/* ===== ux141: лист персонажа как личное дело МИСП (только STEP 7) ===== */
+body.x141 #main{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--line) 22%,transparent) 31px 32px);}
+body.x141 .x141blank{position:relative;margin:2px 0 10px;padding:8px 2px 9px;border-bottom:3px double var(--line);font-family:var(--narrow);color:var(--ink)}
+body.x141 .x141blank .bk{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+body.x141 .x141blank .bk b{font-weight:700;color:var(--ink);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+body.x141 .x141blank .bm{margin-top:3px;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+body.x141 .x141blank .bm span+span::before{content:" · ";color:var(--muted)}
+body.x141 .x141blank.hasst .bm{padding-right:118px}
+body.x141 .x141stamp{position:absolute;right:4px;bottom:10px;transform:rotate(-5deg);padding:1px 7px;border:2px solid #C8574B;border-radius:3px;color:#C8574B;font-family:var(--narrow);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.9;pointer-events:none;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+body.x141 #main .sheet details.sec{background:color-mix(in srgb,var(--soft) 55%,var(--bg));border-radius:2px;box-shadow:none}
+body.x141 #main .sheet details.sec>summary h3{display:flex;align-items:center;gap:6px}
+body.x141 #main .sheet details.sec>summary h3[data-n]::after{content:"п. " attr(data-n);margin-left:auto;padding-left:8px;font-size:12px;font-weight:400;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+body.x141 #main .sheet details.sec[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:8px}
+body.x141 #main .stbtn{box-shadow:none;border:1px solid var(--line);border-radius:3px;background:color-mix(in srgb,var(--soft) 70%,var(--bg))}
+body.x141 #main .stbtn b,body.x141 #main .stbtn .sval{font-variant-numeric:tabular-nums}
+body.x141 #main .x111lh button{box-shadow:none!important;border-radius:3px}
+</style>
+<style id="ux142">
+/* ===== ux142: вид «личного дела МИСП» на всех экранах ===== */
+body.x142 #main{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--line) 22%,transparent) 31px 32px);}
+body.x142 #main .card,body.x142 #main .mis99,body.x142 #main .mstrip{border-radius:2px;box-shadow:none}
+body.x142 #main .card{background:color-mix(in srgb,var(--soft) 55%,var(--bg))}
+html body.x142 .x139t.x139t{box-shadow:none;border:1px solid var(--line);border-radius:3px;background:color-mix(in srgb,var(--soft) 70%,var(--bg))}
+html body.x142 .x139t.x139t .sval{font-variant-numeric:tabular-nums}
+body.x142 #main .x86tabs button,body.x142 #main .x87tabs button{box-shadow:none!important;border-radius:3px}
+body.x142 .x142h{display:flex;justify-content:space-between;gap:8px;margin:2px 0 10px;padding:6px 2px 7px;border-bottom:3px double var(--line);font-family:var(--narrow);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+body.x142 .x142h b{font-weight:700;color:var(--ink);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+/* статусы шагов создания — штампы */
+body.x142 .rst.done,body.x142 .rst.pending,body.x142 .rst.skip{display:inline-block;margin-top:2px;padding:0 5px;border:1.5px solid currentColor;border-radius:2px;font-family:var(--narrow);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;transform:rotate(-3deg);transform-origin:left center}
+</style>
+<style id="ux143">
+/* ===== ux143: polish — одни скругления в «деле МИСП»: карточки 2px, элементы 3px ===== */
+html body.x142 .x139t.x139t.x139t,body.x142 .dblk,body.x142 .dbtn,body.x142 summary.hintbtn,body.x142 .hintbody,body.x142 #main .mj,body.x142 .x38seg,body.x142 .x3nb.on,body.x142 #toast,body.x142 #x136u{border-radius:3px}
+body.x142 dialog[open],body.x142 dialog:not([open]){border-radius:4px 4px 0 0!important}
+html body.x142 .x139t.x139t.x139t{border-radius:3px!important}
+body.x142{--cbR:3px}
+</style>
+<style id="ux144">
+/* ===== ux144: свои модификаторы на отдельные характеристики ===== */
+.x144del{margin-left:2px;min-width:32px;min-height:32px;padding:0 6px;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;vertical-align:middle}
+.x144del:hover,.x144del:focus-visible{color:var(--bad,#C8574B)}
+#x144dlg .x144row{display:flex;align-items:center;gap:8px;margin:10px 0}
+#x144dlg .x144row b{min-width:48px;text-align:center;font-size:24px;font-variant-numeric:tabular-nums}
+#x144dlg .x144row .btn{min-width:44px;min-height:44px;justify-content:center;flex:0 0 auto}
+#x144dlg label{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+#x144dlg .inp{width:100%;box-sizing:border-box;margin-top:4px}
+#x144dlg .x144acts{display:flex;gap:8px;margin-top:14px}
+#x144dlg .x144acts .btn{flex:1 1 0;min-height:44px;justify-content:center}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -15253,7 +15350,7 @@ function compute(c){
   steps.__dummy=null;
   run("flaw", fl?flawFx().concat(fl.name==="Психическая болезнь"?[["mod","ins",20]]:[]).concat(fl.name==="Гордец"?fl.fx||[]:[]):[], c.flaw.ans, fl?fl.name:"");
   const man = {mods:[],notes:[],choices:[],pending:0};
-  c.manual.forEach(m=>{ if(m.k&&Number(m.v)){ man.mods.push({k:m.k,v:Number(m.v),src:m.src||"Вручную"}); ctx.apply(m.k,Number(m.v)); }});
+  c.manual.forEach(m=>{ if(m.k&&Number(m.v)){ man.mods.push({k:m.k,v:Number(m.v),src:m.src||"Вручную",id:m.id}); ctx.apply(m.k,Number(m.v)); }});
   steps.manual = man;
   const fixo = {mods:[],notes:[],choices:[],pending:0};
   Object.entries(c.fix||{}).forEach(([k,v])=>{v=Number(v)||0;if(v){fixo.mods.push({k,v,src:"Правка листа"});ctx.apply(k,v);}});
@@ -15488,7 +15585,7 @@ function navBtns(){
   const i=CREATE.indexOf(STEP); if(i<0) return "";
   const prev=CREATE[i-1], next=CREATE[i+1];
   const sk=(STEP<6||(STEP===6&&C.skip&&C.skip[6]))?`<div class="skiprow noprint">${C.skip&&C.skip[STEP]?`<span class="note">Этап пропущен — лист открывается и без него.</span><button class="btn small" data-skipstep="${STEP}">Вернуть этап</button>`:`<button class="btn small" data-skipstep="${STEP}" title="Для переноса уже готового персонажа: этап не будет требоваться">Пропустить этап</button>`}${STEP===0?`<button class="btn small" data-skipall="1" title="Отметить все незаконченные этапы пропущенными и открыть лист">Пропустить всё и открыть лист</button><button class="btn small" data-legacy="1" title="Перенести готового персонажа и вписать его значения вручную">У меня уже есть персонаж</button>`:""}</div>`:"";
-  return sk+`<div class="navbtns noprint">${prev!=null?`<button class="btn" data-go="${prev}">Назад: ${STEPS[prev]}</button>`:"<span></span>"}${STEP===6?`<span class="x100fin"><button class="btn" data-go="8" title="Необязательный этап: предметы и бонусы, которые выдаёт Мастер" aria-label="Академия, необязательный этап">Академия</button><button class="btn primary" data-go="7">Готово: открыть лист</button></span>`:next!=null?`<button class="btn primary" data-go="${next}">Далее: ${STEPS[next]}</button>`:`<button class="btn primary" data-go="7">Открыть лист персонажа</button>`}</div>`;
+  return sk+`<div class="navbtns noprint">${prev!=null?`<button class="btn" data-go="${prev}">Назад: ${STEPS[prev]}</button>`:"<span></span>"}${STEP===6?`<span class="x100fin"><button class="btn" data-go="8" title="Необязательный этап: предметы и бонусы, которые выдаёт Мастер" aria-label="Академия, необязательный этап">Академия</button><button class="btn primary" data-go="7">Открыть лист</button></span>`:next!=null?`<button class="btn primary" data-go="${next}">Далее: ${STEPS[next]}</button>`:`<button class="btn primary" data-go="7">Открыть лист персонажа</button>`}</div>`;
 }
 function stamp(v,key){const hit=LASTSTAMP===key;if(hit)LASTSTAMP=null;return `<span class="stamp ${hit?"hit":""}" aria-label="Результат броска ${esc(v)}">${esc(v)}</span>`;}
 function fxSummary(out){
@@ -15784,7 +15881,7 @@ function stSheet(R){
   const statRows = sheetEditOn()?sheetEditTiles(R,TILE_ORDER):TILE_ORDER.map(k=>{const n=LABEL[k];const ms=modsFor(R,k);const base=bk.includes(k);
     return `<div data-ik="s:${k}" class="stile ${base?"isbase":""}" style="--len:${Math.max(n.length,11)}"><button class="stbtn" data-roll="${k}" aria-label="${n} ${R.tot[k]}${base?", базовая для класса":""}. Бросить d20" title="Бросить d20 на ${n}${base?" (базовая характеристика класса)":""}">${icon(k,"ico sico")}<span class="sname">${n}</span><span class="sval">${R.tot[k]}</span></button>
     ${upBtn(R,k,n)}
-    ${ms.length||statLevel(k)?`<div class="smods mods">${ms.map(m=>`<span class="${m.v>0?"pos":"neg"}">${sgn(m.v)} (${esc(m.src)})</span>`).join(" ")}${statLevel(k)?` <button class="jump ph noprint" data-unstat="${k}">отменить прокачку</button>`:""}</div>`:""}</div>`;}).join("");
+    ${ms.length||statLevel(k)||SHOWMODS?`<div class="smods mods">${ms.map(m=>`<span class="${m.v>0?"pos":"neg"}">${sgn(m.v)} (${esc(m.src)})${m.id&&SHOWMODS?`<button class="x144del noprint" data-delman="${m.id}" title="Удалить модификатор" aria-label="Удалить модификатор ${sgn(m.v)} ${esc(m.src)}">✕</button>`:""}</span>`).join(" ")}${statLevel(k)?` <button class="jump ph noprint" data-unstat="${k}">отменить прокачку</button>`:""}${SHOWMODS?` <button class="jump ph noprint" data-x144add="${k}">+ модификатор</button>`:""}</div>`:""}</div>`;}).join("");
   const sectionH=(title,html,id="")=>html?`<details class="entry" ${id?`id="det-${id}"`:""}><summary><h5 style="display:inline">${title}</h5></summary><div class="secin">${html}</div></details>`:"";
   const section=(title,obj,extra="",id="")=>obj?`<details class="entry" ${id?`id="det-${id}"`:""}><summary><h5 style="display:inline">${title}</h5></summary><div class="rules">${extra}${paras(obj)}</div></details>`:"";
   return `<div class="inline" style="justify-content:space-between;align-items:flex-end"><div><h2>Лист персонажа</h2></div>${isFinished(C)?"":`<button class="btn noprint" data-go="${C.lastStep??0}">Вернуться к созданию</button>`}</div>
@@ -15818,7 +15915,7 @@ function stSheet(R){
   <button class="dblk dbtn" data-rollini="${ini}" title="Бросить инициативу"><span class="dname">${icon("agi")} Инициатива</span><span class="dval">${ini}&nbsp;−&nbsp;d20</span><span class="note">по Ловкости ${R.tot.agi}${R.extra.ini?", "+sgn(R.extra.ini)+" бонус":""}</span></button>
   </div>
   ${hintBtn("stats","<p>Нажмите на любой блок характеристики, Устойчивости или Инициативы, чтобы бросить d20.</p><p>Урон: сначала броня (минус ББ атаки), затем прочность брони, остаток снижает Устойчивость.</p><p>Инициатива: удвоенная Ловкость минус d20.</p>")}
-  ${c.manual.length?`<div class="noprint card" style="margin-top:12px"><h4 style="margin-top:0">Ручные модификаторы</h4><p class="note">Этот раздел убран. Ниже модификаторы, добавленные раньше: они ещё учитываются, удалите их, если они больше не нужны.</p>
+  ${c.manual.length?`<div class="noprint card" style="margin-top:12px"><h4 style="margin-top:0">Свои модификаторы</h4><p class="note">Добавляются кнопкой «+ модификатор» под характеристикой (нажмите «Модификаторы» над плитками). Здесь их можно поправить.</p>
   ${c.manual.map(m=>`<div class="inline" style="margin:6px 0"><select class="sel" data-man="${m.id}|k">${[...STATS.map(s=>s[0]),"hp","fate","res","ini"].map(k=>`<option value="${k}" ${m.k===k?"selected":""}>${LABEL[k]}</option>`).join("")}</select><input class="inp" type="number" style="width:70px" data-man="${m.id}|v" value="${m.v}"><input class="inp" data-man="${m.id}|src" value="${esc(m.src)}" placeholder="Источник"><button class="del delico" data-delman="${m.id}" title="Удалить" aria-label="Удалить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>`).join("")}
 </div>`:""}
   <h3>Трекеры</h3>
@@ -17576,7 +17673,7 @@ document.addEventListener("click",e=>{
     askConfirm(msg,()=>{const idx=C.buys.map(b=>b.tid).lastIndexOf(i);if(idx>=0)C.buys.splice(idx,1);render();toast(bs.length>1?"Уровень снят":"Талант убран");});return;}
   if(d.addle){const id=uid();C[d.addle].push({id,title:"",text:""});EDITG.add(id);render();const el=document.querySelector(`input[data-le="${d.addle}|${id}|title"]`);if(el)el.focus();return;}
   switch(t.id){
-    case "rollPool":{const P=Array.from({length:11},()=>Math.ceil(rnd(10)/2));const msg=[];if(C.settings.fives){let seen=0;const was=[];P.forEach((v,i)=>{if(v===5&&++seen>2){P[i]=Math.ceil(rnd(10)/2);was.push(P[i]);}});if(was.length)msg.push(`лишние пятёрки (${was.length}) переброшены: ${was.join(", ")}`);}C.stats.pool=P;C.stats.fv5=!!C.settings.fives;C.stats.drop=null;C.stats.assign={};if(C.stats.hp==null){C.stats.hp=rnd(5)+10;msg.push("ОЗ "+C.stats.hp);}if(C.stats.fate==null){C.stats.fate=rnd(3)+3;msg.push("Очки судьбы "+C.stats.fate);}render();if(msg.length)toast("Брошено: "+msg.join("; "));break;}
+    case "rollPool":{const P=Array.from({length:11},()=>Math.ceil(rnd(10)/2));const msg=[];if(C.settings.fives){let seen=0;const was=[];P.forEach((v,i)=>{if(v===5&&++seen>2){P[i]=Math.ceil(rnd(10)/2);was.push(P[i]);}});if(was.length)msg.push(`лишние пятёрки переброшены: ${was.join(", ")}`);}C.stats.pool=P;C.stats.fv5=!!C.settings.fives;C.stats.drop=null;C.stats.assign={};const hd=[];if(C.stats.hp==null){C.stats.hp=rnd(5)+10;hd.push("ОЗ "+C.stats.hp);}if(C.stats.fate==null){C.stats.fate=rnd(3)+3;hd.push("Судьба "+C.stats.fate);}render();msg.unshift(...hd);if(msg.length)toast(msg.join(" · "));break;}
     case "autoAssign":{const st=C.stats;const go=()=>{if(st.drop==null){let m=0;st.pool.forEach((v,i)=>{if(Number(v)<Number(st.pool[m]))m=i;});st.drop=m;}const vals=keptPool(C).map(Number).sort((a,b)=>b-a),bk=parseBase(C).keys,ord=[...bk,...SKEYS.filter(k=>!bk.includes(k))];st.assign={};ord.forEach((k,i)=>st.assign[k]=vals[i]);render();toast("Распределено: большие значения — в опору класса. Любое можно поменять.");};if(Object.values(st.assign||{}).some(v=>v!=null&&v!==""))askConfirm("Распределить заново по классу? Текущее распределение заменится.",go);else go();break;}
     case "rerollFives":{let seen=0;const k=keptPool(C);let idx=C.stats.pool.map((v,i)=>i).filter(i=>i!==C.stats.drop);idx.forEach(i=>{if(Number(C.stats.pool[i])===5){seen++;if(seen>2)C.stats.pool[i]=Math.ceil(rnd(10)/2);}});C.stats.fv5=true;pruneAssign();render();toast("Лишние пятёрки переброшены");break;}
     case "rollHp": C.stats.hp=rnd(5)+10;LASTSTAMP="hp";render();break;
@@ -19701,10 +19798,10 @@ X3.tablePreview=function(){const def=X3.TBLSTEP[STEP];const main=$("#main");if(!
 document.addEventListener("click",e=>{const b=e.target.closest("[data-x3pick]");if(!b)return;const [label,i]=b.dataset.x3pick.split("|");const sel=document.querySelector(`select[data-tablesel="${label}"]`);if(!sel)return;sel.value=i;sel.dispatchEvent(new Event("change",{bubbles:true}));sel.dispatchEvent(new Event("input",{bubbles:true}));});
 
 /* --- создание: итог и Академия --- */
-X3.finalCard=function(R){const pend=[];try{STEPS.slice(0,7).forEach((s,i)=>{const st=stepStatus(C,R,i);if(st==="pending")pend.push(s);});}catch(e){}
+X3.finalCard=function(R){const pend=[];try{STEPS.slice(0,7).forEach((s,i)=>{const st=stepStatus(C,R,i);if(st==="pending"||st==="")pend.push(s);});}catch(e){}
   const stats=STATS.map(([k,n])=>{let ms=[];try{ms=modsFor(R,k);}catch(e){}return `<div class="fcs"><span>${icon(k)} ${n}</span><b>${R.tot[k]}</b><span class="note">${ms.map(m=>`${sgn(m.v)} ${X3.esc(m.src)}`).join(", ")}</span></div>`;}).join("");
   const gear=(C.gear||[]).map(g=>X3.esc(g.name||"предмет")+(Number(g.qty)>1?` ×${g.qty}`:"")).join(", ");const tal=(C.talents||[]).map(t=>X3.esc(t.name)).join(", ");
-  return `<div class="card x3final"><h3 style="margin-top:0">Что получилось</h3>${pend.length?`<div class="warnbox">Не закончены шаги: ${pend.map(X3.esc).join(", ")}</div>`:`<div class="okbox">Все шаги создания пройдены.</div>`}
+  return `<div class="card x3final"><h3 style="margin-top:0">Что получилось</h3>${pend.length?`<div class="warnbox">Не пройдены шаги: ${pend.map(X3.esc).join(", ")}</div>`:`<div class="okbox">Все шаги создания пройдены.</div>`}
     <div class="fcgrid">${stats}</div><p style="margin:8px 0 2px"><b>ОЗ</b> ${R.hp} · <b>Очки судьбы</b> ${R.fate} · <b>Инициатива</b> ${2*R.tot.agi+(R.extra.ini||0)}</p>
     <p class="note" style="margin:4px 0"><b>Снаряжение:</b> ${gear||"нет"}</p><p class="note" style="margin:4px 0"><b>Таланты:</b> ${tal||"нет"}</p></div>`;};
 X3.academySum=function(){const A=C.academy||{};const m=Object.entries(A.mods||{}).filter(([,v])=>Number(v));const res=[["xp","опыт"],["hp","ОЗ"],["fate","Очки судьбы"],["light","светлая карма"],["dark","тёмная карма"],["infl","Влияние"]].filter(([k])=>Number(A[k]));const items=(C.gear||[]).filter(g=>g.src==="academy").length;
@@ -19782,7 +19879,7 @@ addEventListener("resize",()=>{try{X3.bottomNav();}catch(e){}});
 /* --- 7. шапка: вниз — уезжает, вверх — возвращается --- */
 X3.hdr={last:0,hidden:false};
 addEventListener("scroll",()=>{if(!X3.isPhone()){if(X3.hdr.hidden){X3.hdr.hidden=false;document.body.classList.remove("x3hdrhide");X3.hdrSync();}return;}
-  const y=scrollY,d=y-X3.hdr.last;if(X3.hdr.lock>Date.now()){X3.hdr.last=y;return;}if(Math.abs(d)<6)return;X3.hdr.last=y;const hide=d>0&&y>120;
+  const y=scrollY,d=y-X3.hdr.last;if(X3.hdr.lock>Date.now()){X3.hdr.last=y;return;}if(Math.abs(d)<6)return;X3.hdr.last=y;const hide=d>0&&y>120&&!(X3.pin136&&X3.pin136());
   if(hide!==X3.hdr.hidden&&!document.body.classList.contains("x3typing")){X3.hdr.hidden=hide;document.body.classList.toggle("x3hdrhide",hide);X3.hdrSync();}},{passive:true});
 addEventListener("resize",()=>X3.hdrSync());
 
@@ -21914,7 +22011,7 @@ X3.dice38=function(){if(STEP!==9)return;const t=$("#tRoll");if(!t)return;const c
   const R=compute(C),E=X3.esc;[$("#tStat"),$("#tType")].forEach(s=>{const l=s&&s.closest("label");if(l)l.style.display="none";});
   const seg=`<div class="x38seg" role="radiogroup" aria-label="Тип теста">${X3.TYPES38.map(([k,n])=>`<button type="button" class="pill" role="radio" aria-checked="${TEST.type===k}" aria-pressed="${TEST.type===k}" data-x38ty="${k}">${n}</button>`).join("")}</div>`;
   const shy=n=>E(n).replace(/^(Сообрази|Наблюда)(тельность)$/,"$1&shy;$2");
-  const tiles=["rng","mel","str","agi","wil","tou","int","wit","per","cha"].map(k=>[k,LABEL[k]]).map(([k,n])=>`<button type="button" class="btn x38st${parseBase(C).keys.includes(k)?" isbase":""}" data-x38st="${k}" aria-pressed="${TEST.stat===k}" aria-label="${E(n)} ${R.tot[k]}"><span>${shy(n)}</span><b>${R.tot[k]}</b></button>`).join("")+
+  const tiles=["rng","mel","str","agi","wil","tou","int","wit","per","cha"].map(k=>[k,LABEL[k]]).map(([k,n])=>`<button type="button" class="btn x38st x139t${parseBase(C).keys.includes(k)?" isbase":""}" data-x38st="${k}" aria-pressed="${TEST.stat===k}" aria-label="${E(n)} ${R.tot[k]}">${icon(k,"ico sico")}<span class="sname">${shy(n)}</span><b class="sval">${R.tot[k]}</b></button>`).join("")+
     `<button type="button" class="btn x38st x38own" data-x38st="custom" aria-pressed="${TEST.stat==="custom"}"><span>Своё значение</span></button>`;
   const grid=card.querySelector(".grid2");if(!grid)return;grid.insertAdjacentHTML("beforebegin",seg);grid.insertAdjacentHTML("afterend",`<div class="x38tiles" role="group" aria-label="Характеристика: касание — бросок">${tiles}</div>`);
   t.textContent=TEST.stat==="custom"?"Бросить тест":`Бросить: ${LABEL[TEST.stat]||"тест"}`;};
@@ -23718,7 +23815,7 @@ const AB={rng:"Дальний бой",mel:"Ближний бой",str:"Сила"
 X3.stats88=function(){if(STEP!==10)return;const c=document.querySelector("#main .combat");if(!c||c.querySelector(".x88stats"))return;
   const tiles=[...document.querySelectorAll('#main .stile [data-roll]')].filter(b=>AB[b.dataset.roll]);if(!tiles.length)return;
   const chips=tiles.map(b=>{const k=b.dataset.roll,v=(b.querySelector(".sval")||{}).textContent||"",n=LABEL[k]||k;
-    return `<button type="button" class="x88s${parseBase(C).keys.includes(k)?" isbase":""}" data-x88roll="${k}" aria-label="Тест: ${E(n)} ${E(v)}"><span>${AB[k]}</span><b>${E(v)}</b></button>`;}).join("");
+    return `<button type="button" class="x88s x139t${parseBase(C).keys.includes(k)?" isbase":""}" data-x88roll="${k}" aria-label="Тест: ${E(n)} ${E(v)}">${icon(k,"ico sico")}<span class="sname">${AB[k]}</span><b class="sval">${E(v)}</b></button>`;}).join("");
   const at=(c.classList.contains("x49pre")&&c.querySelector(":scope > details.cbwdet"))||c.querySelector(":scope > .cbactrow")||c.querySelector(":scope > .cbhead");
   at.insertAdjacentHTML("afterend",`<div class="x88stats"><div class="x88sh">Тест характеристики</div><div class="x88sg">${chips}</div></div>`);};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x88roll]");if(!b)return;const t=document.querySelector(`#main .stile [data-roll="${b.dataset.x88roll}"]`);if(t)t.click();});
@@ -23744,7 +23841,7 @@ X3.go89=function(el,keep){if(!el)return;const b=bar(),hh=hdrNow();
   /* keep — место, где вкладку оставили (ux88): если оно глубже начала блока, остаться там */
   /* (заметно глубже: разница в высоту шапки — это ещё «начало») */
   const y0=el.getBoundingClientRect().top+scrollY-stick-8,y=keep>y0+120?keep:y0;
-  const hides=X3.isPhone()&&(Math.abs(y-scrollY)<6?X3.hdr.hidden:(y>scrollY&&y>120));
+  const hides=X3.isPhone()&&!(X3.pin136&&X3.pin136())&&(Math.abs(y-scrollY)<6?X3.hdr.hidden:(y>scrollY&&y>120));
   const hd=document.querySelector("header.top"),full=hd&&X3.isPhone()?hd.getBoundingClientRect().height:0;
   scrollTo({top:Math.max(0,hides?y:y-full),behavior:"instant"});};
 
@@ -23799,7 +23896,7 @@ X3.sheet90=function(){const m=document.getElementById("main");if(!m)return;if(ST
 document.addEventListener("click",e=>{if(STEP===7&&e.target.closest&&e.target.closest("[data-x87tab],[data-jumpsec]")){const m=document.getElementById("main");if(m)m.dataset.x90s=X3.tab87||"char";}},true);
 
 /* ---------- 2. «Кубы»: вкладки ---------- */
-const DT=[["test","Характ.",/^Тест/,"Тест характеристики"],["inv","Силы",/^Взывание/,"Взывание к Силам"],["tech","Техника",/^Повреждение техники/,"Повреждение техники"],["skill","Навыки",/^Навыки/],["fear","Страх",/^Тест на Страх/],["calc","Кальк.",/^Калькулятор/,"Калькулятор"],["hist","История",/^История бросков/]];
+const DT=[["test","Характ.",/^Тест/,"Тест характеристики"],["inv","Силы",/^Взывание/,"Взывание к Силам"],["tech","Техника",/^Повреждение техники/,"Повреждение техники"],["skill","Навыки",/^Навыки/],["fear","Страх",/^Тест на Страх/],["calc","Калькулятор",/^Калькулятор/,"Калькулятор"],["hist","История",/^История бросков/]];
 const LD="x90dice";
 X3.tab90=ls(LD)||"test";
 const h3=c=>((c.querySelector("h3")||{}).textContent||"").trim();
@@ -23852,7 +23949,7 @@ X3.testDlg90=function(){let R;try{R=compute(C);}catch(e){toast("Сначала �
   const mod=Number(ROLLMOD)||0;
   d.innerHTML=`<div class="x90dhd"><h3 id="x90dh">Тест характеристики</h3><button type="button" class="iconbtn" data-x90close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p class="note x90dn">d20 против значения${mod?` · модификатор ко всем тестам ${mod>0?"+":""}${mod}`:""}. Сложные и встречные тесты — в «Кубах».</p>
-    <div class="x90dg">${["rng","mel","str","agi","wil","tou","int","wit","per","cha"].map(k=>[k,LABEL[k]]).map(([k,n])=>`<button type="button" class="btn x38st${parseBase(C).keys.includes(k)?" isbase":""}" data-roll="${k}" aria-label="Тест: ${E(n)} ${E(R.tot[k])}"><span>${E(n)}</span><b>${E(R.tot[k])}</b></button>`).join("")}</div>`;
+    <div class="x90dg">${["rng","mel","str","agi","wil","tou","int","wit","per","cha"].map(k=>[k,LABEL[k]]).map(([k,n])=>`<button type="button" class="btn x38st x139t${parseBase(C).keys.includes(k)?" isbase":""}" data-roll="${k}" aria-label="Тест: ${E(n)} ${E(R.tot[k])}">${icon(k,"ico sico")}<span class="sname">${E(n)}</span><b class="sval">${E(R.tot[k])}</b></button>`).join("")}</div>`;
   d.showModal();const f=d.querySelector("[data-roll]");if(f)f.focus();};
 document.addEventListener("click",e=>{if(!e.target.closest)return;if(e.target.closest("#x90testBtn")){X3.testDlg90();return;}
   const d=document.getElementById("x90dlg");if(!d||!d.open)return;if(e.target.closest("[data-x90close]")){d.close();return;}
@@ -24940,6 +25037,123 @@ const i0=importText;importText=function(txt){try{const o=JSON.parse(txt);if(o&&o
 const io=document.querySelector("#ioDlg h3");if(io&&!document.querySelector("#ioDlg [data-x135open]"))io.insertAdjacentHTML("afterend",`<p class="note" style="margin:0 0 6px">Тема, вкладки, звуки и правила без персонажа — в «Под себя». <button type="button" class="jump ph" data-x135open="1">Открыть</button></p>`);
 const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{const m=document.querySelector("#main .sheetacts .morepop");if(m&&!m.querySelector("[data-x135open]"))m.insertAdjacentHTML("afterbegin",`<button class="btn" data-x135open="1">Под себя</button>`);}catch(e){console.error(e);}};
 try{render();}catch(e){}
+})();
+</script>
+<script>
+/* ===== ux136: «Вернуть» после −ОЗ и удаления; шапка в «Миссии» не прячется (полоса ОЗ не прыгает под пальцем) ===== */
+(function(){
+X3.pin136=()=>typeof STEP!=="undefined"&&STEP===10;
+let U=null,hpO=null;
+const hide=()=>{if(!U)return;if(U.key==="hp")hpO=null;clearTimeout(U.t);U.el.remove();document.body.classList.remove("x136u");U=null;};
+/* key — одно окно на действие подряд (−ОЗ копятся в одно «−3 ОЗ») */
+X3.undo136=function(key,msg,restore,keep){if(U&&U.key!==key)hide();
+  if(!U){const el=document.createElement("div");el.id="x136u";el.className="noprint";el.setAttribute("role","status");el.setAttribute("aria-live","polite");
+    el.innerHTML='<span></span><button type="button">Вернуть</button>';document.body.appendChild(el);U={key,el,keep};
+    el.querySelector("button").addEventListener("click",()=>{const r=U&&U.restore;hide();if(r){r();save();render();}});}
+  U.restore=restore;U.el.querySelector("span").textContent=msg;document.body.classList.add("x136u");clearTimeout(U.t);U.t=setTimeout(hide,6000);return U;};
+X3.undoKeep136=k=>U&&U.key===k?U.keep:undefined;
+X3.undoHide136=hide;
+const hpNow=()=>{const w=W();return w.cur==null?compute(C).hp:Number(w.cur);};
+/* −ОЗ в строке состояния: до основного обработчика запомнить, после — предложить вернуть */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hpd]");if(!b||C.stats.hp==null)return;
+  const was=hpNow();if(hpO==null)hpO=X3.undoKeep136("hp")??was;
+  setTimeout(()=>{const now=hpNow(),orig=hpO;if(orig==null)return;if(now===was){if(!(U&&U.key==="hp"))hpO=null;return;}
+    if(now>=orig){if(U&&U.key==="hp")hide();hpO=null;return;}
+    X3.undo136("hp",`−${orig-now} ОЗ · осталось ${now}`,()=>{W().cur=orig;},orig);},0);},true);
+/* удаление предметов, талантов, расстройств, заслуг и прочего — без вопроса, но с «Вернуть» */
+const DEL={delman:"manual",delgear:"gear",deltal:"talents",deldis:"disorders"};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-delman],[data-delgear],[data-deltal],[data-deldis],[data-delle]");if(!b)return;
+  const d=b.dataset;let keys,id;
+  if(d.delle){const p=d.delle.split("|");keys=[p[0]];if(p[0]==="merits")keys.push("gear");id=p[1];}
+  else{const a=Object.keys(DEL).find(k=>d[k]!=null);keys=[DEL[a]];id=d[a];}
+  const snap={};keys.forEach(k=>{snap[k]=JSON.parse(JSON.stringify(C[k]||[]));});
+  const it=(snap[keys[0]]||[]).find(x=>x&&x.id===id)||{};const nm=it.name||it.title||it.n||it.text||(it.k&&it.src&&LABEL[it.k]?`${LABEL[it.k]} ${sgn(Number(it.v))} (${it.src})`:"");
+  const len=(C[keys[0]]||[]).length;
+  setTimeout(()=>{if((C[keys[0]]||[]).length===len)return;
+    X3.undo136("del:"+id,nm?`Удалено: ${String(nm).slice(0,40)}`:"Удалено",()=>{keys.forEach(k=>{C[k]=snap[k];});});},0);},true);
+/* в «Миссии» шапка стоит на месте: если была спрятана — показать */
+const a0=X3.after;X3.after=function(){a0.apply(this,arguments);try{if(X3.pin136()&&X3.hdr&&X3.hdr.hidden){X3.hdr.hidden=false;document.body.classList.remove("x3hdrhide");X3.hdrSync();}}catch(e){console.error(e);}};
+})();
+</script>
+<script>
+/* ===== ux137: порядок блоков «Хода» в бою на телефоне; Взывание — рядом с особенностью класса ===== */
+(function(){
+/* колонки боя (x110cols) собирает обёртка render — значит, после неё */
+const r0=render;render=function(){const out=r0.apply(this,arguments);try{
+  if(typeof STEP==="undefined"||STEP!==10||!matchMedia("(max-width:759px)").matches)return;
+  const card=document.querySelector("#main .card.combat");if(!card||!card.querySelector(".x110cols"))return;
+  card.classList.add("x137");
+  const inv=document.querySelector("#main > .x3inv");if(inv)card.appendChild(inv);
+}catch(e){console.error(e);}return out;};
+try{render();}catch(e){}
+})();
+</script>
+<script>
+/* ===== ux140: на широком экране вкладки листа — полными словами («Сост.» → «Состояние») ===== */
+(function(){
+const r0=render;render=function(){const out=r0.apply(this,arguments);try{
+  if(!matchMedia("(min-width:600px)").matches)return out;
+  document.querySelectorAll("#main .x87tabs button[aria-label],#main .x86tabs button[aria-label]").forEach(b=>{
+    const full=b.getAttribute("aria-label"),t=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+    if(!t||!full||!/\.$/.test(t.textContent.trim())||/[:,]/.test(full))return;const short=t.textContent;t.textContent=full;if(b.scrollWidth>b.clientWidth+1)t.textContent=short;});
+}catch(e){console.error(e);}return out;};
+addEventListener("resize",()=>{clearTimeout(render.t140);render.t140=setTimeout(()=>{try{render();}catch(e){}},250);});
+})();
+</script>
+<script>
+/* ===== ux141: шапка-бланк «Личное дело · МИСП» над листом ===== */
+(function(){
+const r0=render;render=function(){const out=r0.apply(this,arguments);try{
+  document.body.classList.toggle("x141",STEP===7);if(STEP!==7)return out;
+  const main=document.getElementById("main"),tabs=main&&main.querySelector(":scope > .x111lh");
+  if(main&&!main.querySelector(".x141blank")){
+    let R=null;try{R=compute(C);}catch(e){}const cl=R&&R.cl;
+    const rank=typeof RANKS!=="undefined"?RANKS[Math.max(0,(C.rankLvl||1)-1)]:"";
+    const no=X3.caseNo();
+    const meta=[rank,cl&&cl.variant,cl&&cl.group].filter(Boolean).map(s=>`<span>${X3.esc(s)}</span>`).join("");
+    let stamp="";try{if(C.stats.hp!=null&&R){const w=W(),cur=w.cur==null?R.hp:Number(w.cur);if(cur<R.hp/2)stamp=`<span class="x141stamp">Тяжело ранен</span>`;}}catch(e){}
+    const el=document.createElement("div");el.className="x141blank noprint"+(stamp?" hasst":"");el.setAttribute("aria-label","Личное дело МИСП № "+no);
+    el.innerHTML=`<div class="bk"><span>Личное дело · МИСП</span><span>№ <b>${no}</b></span></div>${meta?`<div class="bm">${meta}</div>`:""}${stamp}`;
+    main.insertBefore(el,tabs||main.querySelector(".sheet"));
+    const ds=main.querySelector(".dossier");if(ds&&ds.offsetHeight)el.hidden=true;
+  }
+  main&&main.querySelectorAll(".sheet > details.sec > summary h3").forEach((h,i)=>h.dataset.n=i+1);
+}catch(e){console.error(e);}return out;};
+})();
+</script>
+<script>
+/* ===== ux142: строка бланка над Миссией, Лором и шагами создания ===== */
+(function(){
+X3.caseNo=function(){let h=7;for(const ch of String(C.id||C.name||""))h=(h*31+ch.charCodeAt(0))>>>0;return String(h%10000).padStart(4,"0");};
+const TITLE=s=>s===10?"Оперативная сводка · МИСП":s===12?"Архив МИСП · выписки":(s<=6||s===8)?"Личное дело · МИСП · заполнение":"";
+const r0=render;render=function(){const out=r0.apply(this,arguments);try{
+  document.body.classList.add("x142");
+  const main=document.getElementById("main"),t=TITLE(STEP);
+  if(main&&t&&!main.querySelector(".x142h")){
+    const el=document.createElement("div");el.className="x142h noprint";el.dataset.x86="all";
+    el.innerHTML=`<span>${t}</span>${STEP===12?"":`<span>№ <b>${X3.caseNo()}</b></span>`}`;
+    main.prepend(el);
+  }
+}catch(e){console.error(e);}return out;};
+})();
+</script>
+<script>
+/* ===== ux144: «+ модификатор» под характеристикой → C.manual ===== */
+(function(){
+let dlg,K=null,V=1;
+const paint=()=>{dlg.querySelector("[data-v]").textContent=(V>0?"+":"")+V;dlg.querySelector("[data-ok]").disabled=!V;};
+function open144(k){
+  if(!dlg){dlg=document.createElement("dialog");dlg.id="x144dlg";dlg.setAttribute("aria-labelledby","x144t");document.body.appendChild(dlg);
+    dlg.innerHTML=`<h3 id="x144t" style="margin:14px 0 4px"></h3><div class="x144row"><button type="button" class="btn" data-d="-1" aria-label="Меньше">−</button><b data-v aria-live="polite"></b><button type="button" class="btn" data-d="1" aria-label="Больше">+</button></div>
+      <label>Откуда <input class="inp" data-src maxlength="60" placeholder="например, имплант или ранение"></label>
+      <div class="x144acts"><button type="button" class="btn" data-no>Отмена</button><button type="button" class="btn primary" data-ok>Добавить</button></div>`;
+    dlg.addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){V=Math.max(-20,Math.min(20,V+Number(d.dataset.d)));paint();return;}
+      if(e.target.closest("[data-no]")||e.target===dlg){dlg.close();return;}
+      if(e.target.closest("[data-ok]")&&V){const src=dlg.querySelector("[data-src]").value.trim()||"Вручную";
+        C.manual.push({id:uid(),k:K,v:V,src});save();dlg.close();render();toast(`${LABEL[K]} ${V>0?"+":""}${V} (${src})`);}});}
+  K=k;V=1;dlg.querySelector("#x144t").textContent="Модификатор: "+LABEL[k];dlg.querySelector("[data-src]").value="";paint();dlg.showModal();
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x144add]");if(b)open144(b.dataset.x144add);});
 })();
 </script>
 </body>

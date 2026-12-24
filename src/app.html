@@ -15892,6 +15892,13 @@ function stFlaw(R){
   return head+tableStep("","",BOOK.flaws,f,"d20","flaw",R,"flaw").replace(/^<h2><\/h2><p class="lead"><\/p>/,"");
 }
 /* sheet */
+/* v151: нужны первой отрисовке, поэтому объявлены здесь, а не в последнем слое */
+const XI150=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>`;
+function modRow150(m,name){return `<div class="x150r"><b class="${m.v>0?"pos":"neg"}">${sgn(Number(m.v))}</b><span>${name?`${esc(name)}<small>${esc(m.src)}</small>`:esc(m.src)}</span>${m.rm?`<button type="button" class="x150x noprint" data-x150rm="${esc(m.rm)}" aria-label="Снять ${sgn(Number(m.v))}: ${esc(name?name+", ":"")}${esc(m.src)}">${XI150}</button>`:""}</div>`;}
+function modRows150(ms){return ms.map(m=>modRow150({...m,rm:m.id?"man|"+m.id:m.mi!=null&&!m.tal?"mm|"+m.mi:""})).join("");}
+function gearQty150(g){return g.qty==null?1:Number(g.qty)||0;}
+function gearAmount150(g,p){const a=[];if(p&&p.mag)a.push(`${g.ammo==null?p.mag:g.ammo}/${p.mag}`);if(!a.length&&!(p&&p.kind==="melee")||gearQty150(g)!==1)a.push(`${gearQty150(g)} шт.`);return a.join(", ");}
+function gearCount150(){return (C.gear||[]).filter(g=>!isResItem(g)).length;}
 function modsFor(R,k){const all=[];["cls","cls2","birth","parents","char","flaw","academy","dev","gear","merits","manual","fix"].forEach(s=>(R.steps[s]||{mods:[]}).mods.filter(m=>m.k===k).forEach(m=>all.push(m)));return all;}
 function stSheet(R){
   const c=C, cl=R.cl;
@@ -15908,7 +15915,7 @@ function stSheet(R){
   const statRows = sheetEditOn()?sheetEditTiles(R,TILE_ORDER):TILE_ORDER.map(k=>{const n=LABEL[k];const ms=modsFor(R,k);const base=bk.includes(k);
     return `<div data-ik="s:${k}" class="stile ${base?"isbase":""}" style="--len:${Math.max(n.length,11)}"><button class="stbtn" data-roll="${k}" aria-label="${n} ${R.tot[k]}${base?", базовая для класса":""}. Бросить d20" title="Бросить d20 на ${n}${base?" (базовая характеристика класса)":""}">${icon(k,"ico sico")}<span class="sname">${n}</span><span class="sval">${R.tot[k]}</span></button>
     ${upBtn(R,k,n)}
-    ${ms.length||statLevel(k)||SHOWMODS?`<div class="smods mods x150m">${X3.modRows150(ms)}${statLevel(k)?`<button class="btn small noprint" data-unstat="${k}">Отменить прокачку</button>`:""}${SHOWMODS?`<button class="btn small noprint" data-x144add="${k}" aria-label="Добавить модификатор: ${n}">Добавить</button>`:""}</div>`:""}</div>`;}).join("");
+    ${ms.length||statLevel(k)||SHOWMODS?`<div class="smods mods x150m">${modRows150(ms)}${statLevel(k)?`<button class="btn small noprint" data-unstat="${k}">Отменить прокачку</button>`:""}${SHOWMODS?`<button class="btn small noprint" data-x144add="${k}" aria-label="Добавить модификатор: ${n}">Добавить</button>`:""}</div>`:""}</div>`;}).join("");
   const sectionH=(title,html,id="")=>html?`<details class="entry" ${id?`id="det-${id}"`:""}><summary><h5 style="display:inline">${title}</h5></summary><div class="secin">${html}</div></details>`:"";
   const section=(title,obj,extra="",id="")=>obj?`<details class="entry" ${id?`id="det-${id}"`:""}><summary><h5 style="display:inline">${title}</h5></summary><div class="rules">${extra}${paras(obj)}</div></details>`:"";
   return `<div class="inline" style="justify-content:space-between;align-items:flex-end"><div><h2>Лист персонажа</h2></div>${isFinished(C)?"":`<button class="btn noprint" data-go="${C.lastStep??0}">Вернуться к созданию</button>`}</div>
@@ -25480,7 +25487,7 @@ function weaponHtml(R){const L=weapons(R);
   const props=[...new Set([...(p.props||[]),...(row?[...row.querySelectorAll(".wprop")].map(e=>e.textContent.replace(/\u00AD/g,"").trim()):[])])];
   const book=cur.thr?String(ARS[gearRef(g)].text):p.orig||p.line||"";
   const known=term==="Пробитие"||props.includes(term)||term==="Описание",def=!known?"":term==="Описание"?book:DEF[term]?DEF[term](p):`Описание оружия: ${book}`;
-  const need=`Нужно <b class="x150nd ${q<base?"dn":q>base?"up":""}">${q}</b> и меньше`,am=X3.amount150(g,cur.thr?null:p);
+  const need=`Нужно <b class="x150nd ${q<base?"dn":q>base?"up":""}">${q}</b> и меньше`,am=gearAmount150(g,cur.thr?null:p);
   const facts=cur.thr?`${T("Описание","описание")}. ${need}`
     :`${p.dmg?`Урон <button type="button" class="x146t" data-dmg="${g.id}" aria-label="Бросить урон ${E(p.dmg)}">${E(p.dmg)}</button>, `:""}${T("Пробитие","пробитие")} ${Number(p.pen)||0}${props.map(k=>`, ${T(k,k.toLowerCase())}`).join("")}. ${blind?"Ослеплён: Невозможный тест, сумма 3d20. ":""}${need}`,on=fight()?tricks().on.map(i=>markTx(i)[0]):[];
   return `${pick}<div class="x146w"><div class="x146wh"><b>${E(nm||g.name)}</b>${am?`<b class="x146pct" aria-label="Осталось: ${E(am)}">${E(am)}</b>`:""}</div><p class="note">${facts}${tags?" "+tags:""}${on.length?` <b class="x146on2">Включено: ${E(on.join(", "))}</b>`:""}</p>${def?`<p class="x146ex" role="status">${E(def)}</p>`:""}${g.x3broken?`<p class="x146ex">Выпало 20: оружие сломано и не стреляет до ремонта. Выберите другое.</p>`:""}</div><div class="x146row">${btns}</div>`;}
@@ -25557,7 +25564,7 @@ X3.hod146=function(){const card=$m(".card.combat"),on=fight();rest=calm();docume
       +(x.neuro146&&x.neuroR!==c.round?B("neuro","Тест Стойкости: Нейролок",`${X3.testV146("tou",5-X3.sysPen(R))} и меньше. Провал отнимает действия`,"dng"):"")
       +weaponHtml(R)
       :`${B("test","Тест характеристики","сложность и навыки там же")}<details class="x146wd" ${ls(LO)==="1"?"open":""}><summary><span>Оружие с собой</span><small>${w0?E(short(w0.g.name))+(w0.p&&w0.p.mag?` ${w0.g.ammo==null?w0.p.mag:w0.g.ammo}/${w0.p.mag}`:""):"нет"}</small></summary><div class="x146wi">${weaponHtml(R)}</div></details>`)
-      +`<div class="x146row x146lo">${trickBtn()}<button type="button" class="btn x146a" data-x150gear aria-haspopup="dialog"><span>Снаряжение</span><small>предметов ${X3.gearN150()}</small></button>${clsBtn()}${["res","rob","emb"].filter(k=>$m(VIEW[k][1])).map(k=>B("view|"+k,VIEW[k][0])).join("")}</div><div data-slot="cls"></div>`))
+      +`<div class="x146row x146lo">${trickBtn()}<button type="button" class="btn x146a" data-x150gear aria-haspopup="dialog"><span>Снаряжение</span><small>предметов ${gearCount150()}</small></button>${clsBtn()}${["res","rob","emb"].filter(k=>$m(VIEW[k][1])).map(k=>B("view|"+k,VIEW[k][0])).join("")}</div><div data-slot="cls"></div>`))
     +`<div class="x146bar">${barHtml()}</div>`;
   card.prepend(box);card.classList.add("x146on");
   if(help){box.prepend(help);help.innerHTML=help.innerHTML.replace("«Новый ход»","«Начать мой ход»");}
@@ -25865,13 +25872,10 @@ X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error
 const E=s=>X3.esc(String(s==null?"":s)),sg=n=>n>0?"+"+n:n<0?"−"+-n:"0",fight=()=>(CB().round||0)>0;
 const KEYS=["rng","mel","str","agi","wil","tou","int","wit","per","cha","res","ini"],SHORT={rng:"Дальн. бой",mel:"Ближн. бой",int:"Интеллект",wit:"Сообраз.",per:"Наблюд.",res:"Устойчив.",ini:"Инициат."};
 const val=(R,k)=>k==="ini"?2*R.tot.agi+(R.extra.ini||0):k==="res"?Math.max(0,Math.floor((R.tot.tou-1)/3))+(R.extra.res||0):R.tot[k];
-const XI=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>`;
 let dlg,K="rng",V=1,mis=false,term=1,from="";
 /* что можно снять: свои постоянные, временные без кнопки у таланта, старые правки «только на миссию» */
 const temp=()=>[...(C.missionMods||[]).map((m,i)=>({k:m.k,v:m.v,src:m.src,rm:"mm|"+i,tal:m.tal})).filter(m=>!m.tal),...Object.entries(C.misAdj||{}).filter(([,v])=>Number(v)).map(([k,v])=>({k,v:Number(v),src:"до конца миссии",rm:"adj|"+k}))];
-X3.modRow150=(m,name)=>`<div class="x150r"><b class="${m.v>0?"pos":"neg"}">${sg(Number(m.v))}</b><span>${name?`${E(name)}<small>${E(m.src)}</small>`:E(m.src)}</span>${m.rm?`<button type="button" class="x150x noprint" data-x150rm="${E(m.rm)}" aria-label="Снять ${sg(Number(m.v))}: ${E(name?name+", ":"")}${E(m.src)}">${XI}</button>`:""}</div>`;
 /* строки под плиткой характеристики в «Листе» */
-X3.modRows150=ms=>ms.map(m=>X3.modRow150({...m,rm:m.id?"man|"+m.id:m.mi!=null&&!m.tal?"mm|"+m.mi:""})).join("");
 function paint(){const R=compute(C),L=mis?temp():[],src=dlg.querySelector("[data-src]"),keep=src?src.value:"",act=dlg.contains(document.activeElement)&&document.activeElement.dataset.f,top=dlg.scrollTop;
   dlg.innerHTML=`<div class="x150hd"><h3 id="x144t">${mis?"Временный модификатор":"Модификатор"}</h3><button type="button" class="btn" data-no data-f="no">Закрыть</button></div>
     <div class="x150st" role="radiogroup" aria-label="Характеристика">${KEYS.map(k=>`<button type="button" role="radio" data-k="${k}" data-f="k${k}" aria-checked="${k===K}" aria-label="${E(LABEL[k])} ${val(R,k)}">${E(SHORT[k]||LABEL[k])}<b>${val(R,k)}</b></button>`).join("")}</div>
@@ -25879,7 +25883,7 @@ function paint(){const R=compute(C),L=mis?temp():[],src=dlg.querySelector("[data
     ${mis?`<div class="x146pick n2" role="radiogroup" aria-label="Срок">${["До конца боя","До конца миссии"].map((l,i)=>`<button type="button" role="radio" data-t="${i}" data-f="t${i}" aria-checked="${term===i}" ${!i&&!fight()?"disabled":""}><span>${l}</span></button>`).join("")}</div>`:""}
     <input class="inp" data-src maxlength="60" aria-label="Откуда модификатор" placeholder="Откуда: ${mis?"укрытие, приказ, ранение":"имплант, ранение"}">
     <button type="button" class="btn x146a primary" data-ok data-f="ok" ${V?"":"disabled"}><span>Добавить: ${E(LABEL[K])} ${sg(V)}</span></button>
-    ${L.length?`<div class="x150hd"><b>Сейчас действуют</b>${L.length>1?`<button type="button" class="btn" data-x150rm="all">Снять все</button>`:""}</div><div class="x150l">${L.map(m=>X3.modRow150(m,LABEL[m.k])).join("")}</div>`:""}
+    ${L.length?`<div class="x150hd"><b>Сейчас действуют</b>${L.length>1?`<button type="button" class="btn" data-x150rm="all">Снять все</button>`:""}</div><div class="x150l">${L.map(m=>modRow150(m,LABEL[m.k])).join("")}</div>`:""}
     ${mis?`<p class="note">Временные снимаются сами в конце боя или миссии. Постоянные добавляйте в «Листе».</p>`:""}`;
   dlg.querySelector("[data-src]").value=keep;dlg.scrollTop=top;const f=act&&dlg.querySelector(`[data-f="${act}"]`);if(f&&!f.disabled)f.focus({preventScroll:true});}
 function open150(k,m){mis=!!m;K=k||"rng";V=1;term=fight()?0:1;
@@ -25908,11 +25912,8 @@ const mr0=missionRun;missionRun=function(ph){const out=mr0.apply(this,arguments)
 let gd,tab="";
 const TABS=[["item","Предметы"],["expl","Гранаты"],["wep","Оружие"],["arm","Броня"]];
 const items=()=>(C.gear||[]).filter(g=>!isResItem(g)),grp=g=>{let k="misc";try{k=gearGroupOf(g);}catch(e){}return k==="rng"||k==="mel"?"wep":k==="expl"||k==="arm"?k:"item";};
-const qty=g=>g.qty==null?1:Number(g.qty)||0;
-X3.amount150=(g,p)=>{const a=[];if(p&&p.mag)a.push(`${g.ammo==null?p.mag:g.ammo}/${p.mag}`);if(!a.length&&!(p&&p.kind==="melee")||qty(g)!==1)a.push(`${qty(g)} шт.`);return a.join(", ");};
-X3.gearN150=()=>items().length;
 const btn=(at,l,o)=>`<button type="button" class="btn x146a" ${at} ${o?"disabled":""}><span>${l}</span></button>`;
-function acts(g,k){const r=gearRef(g),out=qty(g)<=0,off=X3.dead50()||!!X3.ko77(),a=r!=null?ARS[r]:null;
+function acts(g,k){const r=gearRef(g),out=gearQty150(g)<=0,off=X3.dead50()||!!X3.ko77(),a=r!=null?ARS[r]:null;
   if(k==="wep")return btn(`data-x150pick="${E(g.id)}"`,"Взять",off);
   if(k==="arm")return btn(`data-x150wear="${E(g.id)}"`,g.on===false?"Надеть":"Снять",off);
   if(k==="expl"){if(r!=null&&isThrown(r))return btn(`data-x150pick="${E(g.id)}"`,out?"Нет":"Взять",out||off);
@@ -25925,7 +25926,7 @@ function paintGear(){const L=items(),by=k=>L.filter(g=>grp(g)===k);if(!tab||!by(
   gd.innerHTML=`<div class="x150hd"><h3 id="x150gT">Снаряжение</h3><button type="button" class="btn" data-x150close>Закрыть</button></div>
     <div class="x146pick" role="radiogroup" aria-label="Раздел снаряжения">${TABS.map(([k,l])=>`<button type="button" role="radio" data-x150tab="${k}" aria-checked="${k===tab}" ${by(k).length?"":"disabled"}><span>${l}</span><small>${by(k).length}</small></button>`).join("")}</div>
     <div>${by(tab).map(g=>{let p=null;try{p=profile(g,R);}catch(e){}const r=gearRef(g),tx=g.desc!=null?g.desc:r!=null?ARS[r].text:g.note||"";
-      return `<div class="x150i"><details data-g="${E(g.id)}" ${op.has(g.id)?"open":""}><summary><span>${E(g.name||"Без названия")}</span><small>${E([X3.amount150(g,p),tab==="arm"?g.on===false?"снято":"надето":"",g.dose?"действует":""].filter(Boolean).join(", "))}</small></summary><p>${E(tx||"Описания нет.")}</p></details><div class="x150b">${acts(g,tab)}</div></div>`;}).join("")||'<p class="note">Снаряжения нет. Добавьте его в «Листе».</p>'}</div>`;gd.scrollTop=top;}
+      return `<div class="x150i"><details data-g="${E(g.id)}" ${op.has(g.id)?"open":""}><summary><span>${E(g.name||"Без названия")}</span><small>${E([gearAmount150(g,p),tab==="arm"?g.on===false?"снято":"надето":"",g.dose?"действует":""].filter(Boolean).join(", "))}</small></summary><p>${E(tx||"Описания нет.")}</p></details><div class="x150b">${acts(g,tab)}</div></div>`;}).join("")||'<p class="note">Снаряжения нет. Добавьте его в «Листе».</p>'}</div>`;gd.scrollTop=top;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-x150gear],[data-x150tab],[data-x150close],[data-x150pick],[data-x150wear],[data-x150use]");
   if(!b){if(gd&&gd.open&&e.target===gd)gd.close();return;}if(b.disabled)return;const d=b.dataset,g=(C.gear||[]).find(x=>x.id===(d.x150pick||d.x150wear||d.x150use));
   if(d.x150gear!=null){if(!gd){gd=document.createElement("dialog");gd.id="x150gd";gd.className="x146d";gd.setAttribute("aria-labelledby","x150gT");document.body.append(gd);}gd.innerHTML="";paintGear();if(!gd.open)gd.showModal();}
@@ -25934,7 +25935,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(!g)return;
   else if(d.x150pick){g.on=true;try{localStorage.setItem("x90w",g.id);if(!fight())localStorage.setItem("x146w","1");}catch(_){}gd.close();save();render();toast(`Выбрано: ${g.name}`);}
   else if(d.x150wear){g.on=g.on===false;pushLog(`${g.name}: ${g.on?"надето":"снято"}`);save();render();}
-  else{if(qty(g)<=0)return;if(fight())payActs(itemActs(g),g.name);g.qty=qty(g)-1;pushLog(`${g.name}: потрачено 1, осталось ${g.qty}`);save();render();toast(`Осталось: ${g.qty}`);}});
+  else{if(gearQty150(g)<=0)return;if(fight())payActs(itemActs(g),g.name);g.qty=gearQty150(g)-1;pushLog(`${g.name}: потрачено 1, осталось ${g.qty}`);save();render();toast(`Осталось: ${g.qty}`);}});
 /* итог броска показывает панель под окном: окно снаряжения закрыть */
 document.addEventListener("click",e=>{if(gd&&gd.open&&e.target.closest&&e.target.closest("#x150gd :is([data-plant],[data-xuse],[data-dose])"))gd.close();},true);
 const r0=render;render=function(){const out=r0.apply(this,arguments);try{if(gd&&gd.open)paintGear();if(dlg&&dlg.open)paint();}catch(e){console.error(e);}return out;};

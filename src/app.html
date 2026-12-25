@@ -17554,7 +17554,7 @@ document.addEventListener("click",e=>{
     const dm=hits&&p.dice?rollHits(p,hits,r===1?2:1):"";const tot=dm?LASTDMG:0;LASTT={name:g.name,v,r};
     const what=melee?`вихрь ударов ${n}`:`очередь ${n}`,sk=skLbl(p);
     const cn=r===1?`<div class="okbox" style="margin-top:6px">Крит 1: максимум попаданий, двойной урон, цель не может среагировать.</div>`:r===2&&ok?`<div class="okbox" style="margin-top:6px">Крит 2: +3 степени (считается против ${ve}), цель получает −3 к реакциям.</div>`:"";
-    LASTSTAMP="roll";$("#rollNow").innerHTML=`<div class="big">${esc(g.name)}: ${what}, ${sk} ${v}${wp?` (ранение ${sgn(wp)})`:""}${ROLLMOD?` (${sgn(ROLLMOD)})`:""}</div><div class="inline" style="margin-top:4px">${stamp(r,"roll")}<span class="verdict ${ok?"ok":"bad"}">${r===1?"Критический успех, ":r===20?"Критический провал, ":""}${ok?`попаданий: ${hits}${twin?` (спаренное: ${H0}×2)`:` из ${n}`}`:"промах"}</span></div><div class="note" style="margin-top:4px">Степень ${melee?"вихря":"очереди"} ${k}: ${esc(seq)} (нужно не больше ${ve})${twin?". Спаренное: каждая успешная реакция цели снимает 2 попадания":""}</div>${cn}${dm?`<div style="margin-top:6px;font-size:15px">${dm}</div>`:""}${ok?wpnExtras(p):""}${!melee&&p.mag?`<div class="note">Осталось патронов: ${g.ammo}.</div>`:""}`;
+    LASTSTAMP="roll";$("#rollNow").innerHTML=`<div class="big">${esc(g.name)}: ${what}, ${sk} ${v}${wp?` (ранение ${sgn(wp)})`:""}${ROLLMOD?` (${sgn(ROLLMOD)})`:""}</div><div class="inline" style="margin-top:4px">${stamp(r,"roll")}<span class="verdict ${ok?"ok":"bad"}">${r===1?"Критический успех, ":r===20?"Критический провал, ":""}${ok?`попаданий: ${hits}${twin?` (спаренное: ${H0}×2)`:` из ${n}`}`:"промах"}</span></div><div class="note" style="margin-top:4px">Степень ${melee?"вихря":"очереди"} ${k}: ${esc(seq)} (против ${ve})${twin?". Спаренное: каждая успешная реакция цели снимает 2 попадания":""}</div>${cn}${dm?`<div style="margin-top:6px;font-size:15px">${dm}</div>`:""}${ok?wpnExtras(p):""}${!melee&&p.mag?`<div class="note">Осталось патронов: ${g.ammo}.</div>`:""}`;
     pushLog(`${g.name}: ${what}, ${r} против ${v} — ${ok?"попаданий "+hits+(dm?", урон "+tot:""):"промах"}`);showPanel();render();fateOffer(r);const st=$("#rollNow .stamp");if(st)setTimeout(()=>st.classList.remove("hit"),400);return;}
   if(d.shoot){const g=C.gear.find(x=>x.id===d.shoot),R=compute(C),p=profile(g,R);
     if(p.mag){if(g.ammo==null)g.ammo=p.mag;if(g.ammo<1){toast("Магазин пуст: перезарядите");return;}}
@@ -25477,10 +25477,7 @@ const E=s=>X3.esc(String(s==null?"":s)),$m=s=>document.querySelector("#main "+s)
 const RU=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c,sg=n=>n>0?"+"+n:n<0?"−"+-n:"0";
 const pip=(n,f)=>`<span class="x146pip" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<(f==null?n:f)?"f":""}"></i>`).join("")}</span>`;
 const CHECK=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5"/></svg>`;
-const IC={"calc":"M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01","ask":"M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5","gun": "M3 7h18v4h-9l-1 3H8.5L7 19H3l1.5-8H3z", "blade": "M20 4 9.5 14.5M20 4h-4l-9 9 4 4 9-9zM5 11l8 8M7.5 16.5 4 20", "nade": "M9.5 9h5a5.5 5.5 0 1 1-5 0zM10 9V5h4v4M14 5h3l2 4", "hit": "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM13 7l-3 5h4l-3 5", "play": "M7 4.5 19 12 7 19.5z", "more": "M5 12h.01M12 12h.01M19 12h.01", "bolt": "M13 3 5 14h6l-1 7 8-11h-6z", "bag": "M5 8h14l1 12H4zM9 8V6a3 3 0 0 1 6 0v2", "cls": "M12 4l7 4.5-7 4.5-7-4.5zM5 13l7 4.5L19 13", "die": "M12 2.5 20.5 7.3v9.4L12 21.5 3.5 16.7V7.3zM12 7.5l5 8H7zM12 2.5v5M20.5 7.3 17 15.5M3.5 7.3 7 15.5", "load": "M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4", "heart": "M12 20C5 15 3.5 11.500 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 2.500-1.500 6-8.500 11z", "pm": "M12 4v10M7 9h10M7 19h10", "set": "M4 8h9M17 8h3M4 16h3M11 16h9M15 5.500v5M9 13.500v5", "help": "M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19z", "flag": "M6 21V4h12l-3 4 3 4H6", "batt": "M4 8h14v8H4zM18 11h2v2h-2M8 8v8M12 8v8", "inv": "M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"};
-const ic=k=>IC[k]?`<svg class="x153i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`:"";
-const CMI={hit:"hit",more:"more",test:"die",states:"heart","view|inv":"inv","view|charges":"batt","view|set":"set","view|help":"help","view|res":"cls","view|rob":"cls","view|emb":"inv",start:"play",acts:"play","px|openMc":"calc","px|openInfl":"ask",ko:"die",burn:"die",neuro:"die"};
-const B=(cmd,label,small,cls,attr)=>`<button type="button" class="btn x146a ${cls||""}" ${cmd?`data-x146="${cmd}"`:""} ${attr||""}><span>${ic(/x150open/.test(attr)?"pm":CMI[cmd])}${label}</span>${small?`<small>${small}</small>`:""}</button>`;
+const B=(cmd,label,small,cls,attr)=>`<button type="button" class="btn x146a ${cls||""}" ${cmd?`data-x146="${cmd}"`:""} ${attr||""}><span>${label}</span>${small?`<small>${small}</small>`:""}</button>`;
 const T=(k,l)=>`<button type="button" class="x146t" data-x146="term|${E(k)}" aria-expanded="${term===k}">${E(l||k)}</button>`;
 let term="",view="",clsOpen=false,modTerm=2,wasFight=false;X3.term157=v=>v==null?modTerm:(modTerm=v);X3.view157=()=>{view=term="";clsOpen=wasFight=false;};
 const LW="x90w",LO="x154w",ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;};
@@ -25507,7 +25504,7 @@ const DEF={"Пробитие":p=>p.pen?`Отнимает ${p.pen} от пока�
   "Точное":()=>"Кнопка «Целиться» за 1 действие даёт +4 к следующему выстрелу.","Надежное":()=>"На 19 не клинит. На 20 клинит, но не ломается.","Медленное":()=>"После атаки нельзя уклоняться и парировать до вашего хода.",
   "Подавление":()=>"Враги под огнём проходят тест Стойкости. Провал отнимает у них 2 действия.","Спаренное":()=>"При успехе два попадания. Одна реакция цели снимает оба.",
   "Сбалансированное":()=>"+2 к вашему парированию этим оружием.","Несбалансированное":()=>"−2 к вашему парированию этим оружием."};
-const short=n=>{const m=/«(.+?)»/.exec(n);let x=m?m[1]:String(n).split(/[ (]/)[0];return x.length>12?x.slice(0,11)+"…":x;};
+const short=n=>{const m=/«(.+?)»/.exec(n);let x=m?m[1]:String(n).split(/[ (]/)[0];return x.length>18?x.slice(0,17)+"…":x;};
 const thrown=()=>(C.gear||[]).filter(g=>g.on!==false&&gearRef(g)!=null&&isThrown(gearRef(g)));
 function weapons(R){const idx=id=>C.gear.findIndex(g=>g.id===id),L=[];
   document.querySelectorAll("#main .combat .cbw .cbwrow").forEach(row=>{const b=row.querySelector("[data-shoot],[data-burst],[data-dmg],[data-reload]");if(!b)return;const id=b.dataset.shoot||b.dataset.burst||b.dataset.dmg||b.dataset.reload,g=C.gear[idx(id)];if(g&&!L.some(x=>x.g===g))L.push({g,row,p:profile(g,R)});});
@@ -25518,7 +25515,7 @@ function weaponHtml(R){const L=weapons(R);
   if(!L.length)return `<div class="x146w"><b>Оружия с собой нет</b><p class="note">Отметьте в «Снаряжении», что вы взяли на миссию.</p><button type="button" class="btn" data-x108gear="1">Открыть снаряжение</button></div>`;
   const cur=L.find(x=>x.g.id===ls(LW))||L[0],{g,p,row}=cur,x=X3.cbx(),nm=X3.itemName?X3.itemName(g):g.name;
   const sub=w=>w.g.x3broken?"сломано":w.g.x3jam?"клин":w.thr?`${w.g.qty==null?1:w.g.qty} шт.`:w.p.mag?`${w.g.ammo==null?w.p.mag:w.g.ammo}/${w.p.mag}`:w.p.kind==="melee"?"ближний":"";
-  const pick=L.length>1?`<div class="x146pick n${L.length<5?L.length:[5,6,9].includes(L.length)?3:4}" role="radiogroup" aria-label="Чем действуете">${L.map(w=>`<button type="button" role="radio" aria-checked="${w===cur}" data-x146="weap|${w.g.id}" aria-label="${E(w.g.name)}, ${E(sub(w))}"><span>${E(short(w.g.name))}</span><small>${ic(w.thr?"nade":w.p.kind==="melee"?"blade":"gun")}${E(sub(w))}</small></button>`).join("")}</div>`:"";
+  const pick=L.length>1?`<div class="x146pick n${Math.min(L.length,4)}" role="radiogroup" aria-label="Чем действуете">${L.map(w=>`<button type="button" role="radio" aria-checked="${w===cur}" data-x146="weap|${w.g.id}" aria-label="${E(w.g.name)}, ${E(sub(w))}"><span>${E(short(w.g.name))}</span><small>${E(sub(w))}</small></button>`).join("")}</div>`:"";
   const aim=x.aim35&&x.aim35[g.id]?4:0,base=cur.thr?(R.tot.rng||0)+(X3.noTrain36&&X3.noTrain36(g,R)?-2:0):Number(p.total)||0,q=stat(base)+aim,free=!cur.thr&&X3.noAtk157(g),blind=x.blind35&&!cur.thr&&!free;
   let btns="",tags="";const add=(b,label,n,o)=>{const c=b.cloneNode(true);c.className="btn x146a "+(o||"");c.removeAttribute("style");c.innerHTML=`<span>${label}</span>${n==null?"":cost(n)}`;if(n!=null&&n>(Number(CB().act)||0))c.classList.add("debt");btns+=c.outerHTML;};
   const jam=g.x3jam||g.x3broken,mag=p.mag?(g.ammo==null?p.mag:g.ammo):null;
@@ -25535,17 +25532,18 @@ function weaponHtml(R){const L=weapons(R);
     if(!jam)row.querySelectorAll(".x35tag").forEach(t=>{if(!free||!/Выучк/.test(t.textContent))tags+=t.outerHTML;});}
   const props=[...new Set([...(p.props||[]),...(row?[...row.querySelectorAll(".wprop")].map(e=>e.textContent.replace(/\u00AD/g,"").trim()):[])])];
   const book=cur.thr?String(ARS[gearRef(g)].text):p.orig||p.line||"";
-  const known=term==="Пробитие"||props.includes(term)||term==="Описание",def=!known?"":term==="Описание"?book:DEF[term]?DEF[term](p):`Описание оружия: ${book}`;
-  const am=gearAmount150(g,cur.thr?null:p),cell=(l,v,a)=>a?`<button type="button" ${a}><small>${l}</small><b>${v}</b></button>`:`<div><small>${l}</small><b>${v}</b></div>`;
-  const xd=cur.thr?explDmg(gearRef(g)).map(d=>d.expr).join(", "):"";
-  const read=`<div class="x153rd">${free?"":`<div aria-label="Нужно ${q} и меньше"><small>Не больше</small><b class="x150nd ${q<base?"dn":q>base?"up":""}">${q}</b></div>`}${cur.thr?(xd&&xd.length<14?cell("Урон",E(xd)):""):(p.dmg?cell("Урон",E(p.dmg),`data-dmg="${g.id}" aria-label="Бросить урон ${E(p.dmg)}"`):"")+cell("Пробитие",Number(p.pen)||0,`data-x146="term|Пробитие" aria-expanded="${term==="Пробитие"}"`)}${am?`<div><small>${p.mag&&!cur.thr?"Патроны":"Осталось"}</small><b class="x146pct">${E(am)}</b></div>`:""}</div>`;
-  const facts=(free?"Без броска на попадание, цель бросает Уклонение. ":"")+[...(cur.thr?[]:props.map(k=>T(k,k.toLowerCase()))),T("Описание","описание")].join(", ")+(blind?". Ослеплён: Невозможный тест, сумма 3d20":""),on=fight()&&!cur.thr?tricks().on.filter(i=>X3.onFit157(i,g,p)).map(i=>markTx(i)[0]):[];
-  return `<div class="x153w">${pick}<div class="x153hd"><b>${E(nm||g.name)}</b> <p class="note">${facts}${tags?" "+tags:""}${on.length?` <b class="x146on2">Включено: ${E(on.join(", "))}</b>`:""}</p></div>${def?`<p class="x146ex" role="status">${E(def)}</p>`:""}${g.x3broken?`<p class="x146ex">Выпало 20: оружие сломано и не стреляет до ремонта. Выберите другое.</p>`:""}${read}</div><div class="x146row">${btns}</div>`;}
+  const known=term==="Пробитие"||props.includes(term)||term==="Описание",def=!known?"":term==="Описание"?book:DEF[term]?DEF[term](p):(m=>m?ARS[m.i].text:`Описание оружия: ${book}`)(MODS.find(x=>x.name&&x.name.toLowerCase()===term.toLowerCase()));
+  /* «1d10+3 +3» читается как «1d10+6»: складываются готовые числа, бросок не меняется */
+  const sum=t=>{const m=/^(\d+d\d+)((?:\s*[+\-−]\s*\d+){2,})$/.exec(String(t).trim());if(!m)return t;const n=m[2].replace(/−/g,"-").replace(/\s+/g,"").match(/[+-]\d+/g).reduce((a,x)=>a+Number(x),0);return m[1]+(n?(n>0?"+":"−")+Math.abs(n):"");};
+  const need=free?"Без броска на попадание, цель бросает Уклонение":`${LABEL[cur.thr?"rng":p.skill]||"Дальний бой"} <b class="x150nd ${q<base?"dn":q>base?"up":""}">${q}</b>`,am=gearAmount150(g,cur.thr?null:p),xd=cur.thr?explDmg(gearRef(g)).map(d=>d.expr).join(", "):"";
+  const facts=cur.thr?`${xd&&xd.length<14?`Урон ${E(xd)}, ${T("Описание","описание")}`:T("Описание","описание")}. ${need}`
+    :`${p.dmg?`Урон <button type="button" class="x146t" data-dmg="${g.id}" aria-label="Бросить урон ${E(sum(p.dmg))}">${E(sum(p.dmg))}</button>, `:""}${T("Пробитие","пробитие")} ${Number(p.pen)||0}<span class="x159p">${props.map(k=>`, ${T(k,k.toLowerCase())}`).join("")}</span>. ${blind?"Ослеплён: Невозможный тест, сумма 3d20. ":""}${need}`,on=fight()&&!cur.thr?tricks().on.filter(i=>X3.onFit157(i,g,p)).map(i=>markTx(i)[0]):[];
+  return `${pick}<div class="x146w"><div class="x146wh"><b>${E(nm||g.name)}</b>${am?`<b class="x146pct" aria-label="Осталось: ${E(am)}">${E(am)}</b>`:""}</div><p class="note">${facts}${tags?" "+tags:""}${on.length?` <b class="x146on2">Включено: ${E(on.join(", "))}</b>`:""}</p>${def?`<p class="x146ex" role="status">${E(def)}</p>`:""}${g.x3broken?`<p class="x146ex">Выпало 20: оружие сломано и не стреляет до ремонта. Выберите другое.</p>`:""}</div><div class="x146row">${btns}</div>`;}
 
 /* больше трёх кнопок у класса — в шторку, иначе «Ход» снова придётся прокручивать */
 const clsCtl=n=>[...n.querySelectorAll("button,input,select")].filter(b=>!b.closest("h3,.x146fa"));
 function clsBtn(){const n=document.getElementById("x3cls");if(!n)return "";const sys=n.querySelectorAll("[data-x3cfsys]"),big=n.classList.contains("x146big"),k=n.querySelectorAll("[data-x3cfsys]:checked").length;
-  return `<button type="button" class="btn x146a" data-x146="cls" aria-haspopup="dialog"><span>${ic("cls")}${sys.length?"Системы костюма":"Класс"}</span><small>${sys.length?`включено ${k} из ${sys.length}`:E(X3.cls(compute(C))||"")}</small></button>`;}
+  return `<button type="button" class="btn x146a" data-x146="cls" aria-haspopup="dialog"><span>${sys.length?"Системы костюма":"Класс"}</span><small>${sys.length?`включено ${k} из ${sys.length}`:E(X3.cls(compute(C))||"")}</small></button>`;}
 /* ---------- приёмы: настоящие кнопки с вкладки «Таланты», собранные в шторку ---------- */
 const START='[data-x3vp="cover"],[data-x3vp="weStart"],[data-x3tt="agile"],[data-x3v="plan"],[data-x30="pair"],#x30pair',MARK="[data-x3tt],[data-x3vp]",SKIP='[data-x3t="burnOn"],[data-x3t="burnOff"]';
 const tal=()=>document.getElementById("x3tal"),lab=i=>i.closest("label")||i;
@@ -25558,7 +25556,7 @@ const chg=()=>[...document.querySelectorAll("#main .x3card .chgrow")].filter(e=>
 function tricks(){const L=tal()?[...tal().querySelectorAll("button,input,select")].filter(i=>!skipIn(i)&&!i.disabled):[],on=L.filter(i=>i.matches(MARK)&&i.checked);
   /* «Цель под трассерами» есть у всех: ради неё одной строку не показываем */
   return {n:L.filter(i=>!i.matches('[data-x3tt="tracer"],[type=number]')).length+chg().length+drugs().length,on};}
-const trickBtn=()=>{const t=tricks();return t.n||t.on.length?`<button type="button" class="btn x146a" data-x146="tr" aria-haspopup="dialog"><span>${ic("bolt")}Приёмы</span><small>${t.on.length?`включено ${t.on.length}`:`доступно ${t.n}`}</small></button>`:"";};
+const trickBtn=()=>{const t=tricks();return t.n||t.on.length?`<button type="button" class="btn x146a" data-x146="tr" aria-haspopup="dialog"><span>Приёмы</span><small>${t.on.length?`включено ${t.on.length}`:`доступно ${t.n}`}</small></button>`:"";};
 const keep=n=>n.querySelectorAll(".x3cfrow:has(.x3cfctr) button,[data-x30=pair]").forEach(b=>b.setAttribute("data-keep",""));
 function markUp(i){const l=lab(i),[a,b]=markTx(i);l.className="x146m";l.replaceChildren(i,Object.assign(document.createElement("span"),{innerHTML:E(a)+(b?`<small>${E(b)}</small>`:"")}));return l;}
 const sec=(t,...n)=>{const d=document.createElement("div");d.className="x146sec";d.innerHTML=`<h4>${t}</h4>`;d.append(...n);return d;},grid=L=>{const g=document.createElement("div");g.className="x146g2";g.append(...L);return g;};
@@ -25584,8 +25582,8 @@ function clsNode(){const n=document.getElementById("x3cls");if(!n)return null;co
   return n;}
 const barHtml=()=>{const c=CB(),dead=X3.dead50(),ko=X3.ko77(),ini=$m("[data-rollini]");
   if(dead)return B("undo","Отменить последнее")+B("more","Ещё");
-  if(!fight())return B("hit","По мне попали","","dng")+(ini&&!ko?`<button type="button" class="btn x146a primary" data-rollini="${E(ini.dataset.rollini)}"><span>${ic("blade")}Начать бой</span><small>инициатива ${ini.dataset.rollini} − d20</small></button>`:"")+B("more","Ещё");
-  return B("hit","По мне попали","","dng")+`<button type="button" class="btn x146a ${c.act||ko&&ko.die?"":"primary"}" data-cbturn="1"><span>${ic("play")}${ko?"Раунд прошёл":"Начать мой ход"}</span><span hidden>Новый ход</span></button>`+B("more","Ещё");};
+  if(!fight())return B("hit","По мне попали","","dng")+(ini&&!ko?`<button type="button" class="btn x146a primary" data-rollini="${E(ini.dataset.rollini)}"><span>Начать бой</span><small>инициатива ${ini.dataset.rollini} − d20</small></button>`:"")+B("more","Ещё");
+  return B("hit","По мне попали","","dng")+`<button type="button" class="btn x146a ${c.act||ko&&ko.die?"":"primary"}" data-cbturn="1"><span>${ko?"Раунд прошёл":"Начать мой ход"}</span><span hidden>Новый ход</span></button>`+B("more","Ещё");};
 function stopHtml(){const k=X3.ko77();
   if(X3.dead50()){let left=0;try{left=fateInfo().left;}catch(e){}return `<div class="x146stop"><b>Персонаж погиб</b><p class="note">Критическое ранение 10. Действия в бою недоступны.</p>${left>0?B("burnfate","Сжечь Очко судьбы","исчезнет навсегда, решает мастер"):""}</div>`;}
   if(k)return `<div class="x146stop"><b>Без сознания${k.left!=null?`: ещё ${k.left} ${RU(k.left,"раунд","раунда","раундов")}`:k.die?"":": до медпомощи"}</b><p class="note">Атаки и защита недоступны.</p>${k.die?B("ko",`Бросить ${k.expr}`,"сколько раундов без сознания","primary"):""}<button type="button" class="btn x146a" data-x77wake="1"><span>Пришёл в себя</span><small>${k.left==null&&!k.die?"медпомощь оказана":"если помогли раньше"}</small></button></div>`;
@@ -25610,11 +25608,11 @@ X3.hod146=function(){const card=$m(".card.combat"),on=fight();rest=calm();docume
   box.innerHTML=(vn?`<div class="x146back">${B("view|","К ходу")}<b>${V[0]}</b></div><div data-slot="view"></div>`
     :head+(chips.length?`<div class="x146chips">${chips.map(t=>/^Крит/.test(t)?`<button type="button" class="btn" data-x86tab="dmg">${t}</button>`:`<button type="button" class="btn" data-x146="states">${t}</button>`).join("")}</div>`:"")
     +(stop||(on?`<div data-slot="warn"></div>`
-      +(cf.burn&&x.burn146?B("burn","Тест Ловкости: вы горите",`${X3.testV146("agi",0)} и меньше. Провал: урон и ход без действий`,"dng"):"")
-      +(x.neuro146&&x.neuroR!==c.round?B("neuro","Тест Стойкости: Нейролок",`${X3.testV146("tou",5-X3.sysPen(R))} и меньше. Провал отнимает действия`,"dng"):"")
+      +(cf.burn&&x.burn146?B("burn","Тест Ловкости: вы горите",`Ловкость ${X3.testV146("agi",0)}. Провал: урон и ход без действий`,"dng"):"")
+      +(x.neuro146&&x.neuroR!==c.round?B("neuro","Тест Стойкости: Нейролок",`Стойкость ${X3.testV146("tou",5-X3.sysPen(R))}. Провал отнимает действия`,"dng"):"")
       +weaponHtml(R)
       :`${B("test","Тест характеристики","или навыка")}<details class="x146wd" ${(ls(LO)||(X3.tight153===C.id+innerHeight?"0":"1"))==="1"?"open":""}><summary><span>Оружие с собой</span><small>${w0?E(short(w0.g.name))+(w0.p&&w0.p.mag?` ${w0.g.ammo==null?w0.p.mag:w0.g.ammo}/${w0.p.mag}`:""):"нет"}</small></summary><div class="x146wi">${weaponHtml(R)}</div></details>`)
-      +`<div class="x146row x146lo">${trickBtn()}<button type="button" class="btn x146a" data-x150gear aria-haspopup="dialog"><span>${ic("bag")}Снаряжение</span><small>${X3.mineCount157()?`на поле: ${X3.mineCount157()}`:`${gearCount150()} шт.`}</small></button>${clsBtn()}${["res","rob","emb"].filter(k=>$m(VIEW[k][1])).map(k=>B("view|"+k,VIEW[k][0])).join("")}</div><div data-slot="cls"></div>`))
+      +`<div class="x146row x146lo">${trickBtn()}<button type="button" class="btn x146a" data-x150gear aria-haspopup="dialog"><span>Снаряжение</span><small>${X3.mineCount157()?`на поле: ${X3.mineCount157()}`:`предметов ${gearCount150()}`}</small></button>${clsBtn()}${["res","rob","emb"].filter(k=>$m(VIEW[k][1])).map(k=>B("view|"+k,VIEW[k][0])).join("")}</div><div data-slot="cls"></div>`))
     +`<div class="x146bar">${barHtml()}</div>`;
   card.prepend(box);card.classList.add("x146on");
   if(help){box.prepend(help);help.innerHTML=help.innerHTML.replace("«Новый ход»","«Начать мой ход»");}
@@ -25657,9 +25655,9 @@ const SH={
     <button type="button" class="btn x146a" data-cbfree="1"><span>${c.free?"Вернуть свободное действие":"Свободное действие"}</span><small>${c.free?"сейчас потрачено":"есть, одно за ход"}</small></button>
     <div class="x146row">${B("back","Вернуть 1")}${B("endturn","Закончить ход")}</div>`];},
   more(){const ini=$m("[data-rollini]"),has=k=>!!$m(VIEW[k][1]),dead=X3.dead50();rest=!fight(),px=(id,l)=>document.getElementById(id)?B("px|"+id,l):"";return ["Ещё",`<div class="x146g2">`+
-    (dead?"":(has("inv")?B("view|inv","Взывание к Силам"):"")+B("states","Состояния","","","data-keep")+(ini&&!rest?`<button type="button" class="btn x146a" data-rollini="${E(ini.dataset.rollini)}"><span>${ic("die")}${CB().ini?"Перебросить инициативу":"Бросить инициативу"}</span></button>`:"")+(has("charges")?B("view|charges","Заряды и снаряжение"):"")+B("","Модификаторы","","","data-x150open"))
+    (dead?"":(has("inv")?B("view|inv","Взывание к Силам"):"")+B("states","Состояния","","","data-keep")+(ini&&!rest?`<button type="button" class="btn x146a" data-rollini="${E(ini.dataset.rollini)}"><span>${CB().ini?"Перебросить инициативу":"Бросить инициативу"}</span></button>`:"")+(has("charges")?B("view|charges","Заряды и снаряжение"):"")+B("","Модификаторы","","","data-x150open"))
     +(has("set")?B("view|set","Настройки боя"):"")+(has("help")?B("view|help","Как устроен бой"):"")+px("openMc","Калькулятор")+px("openInfl","Запрос на Влияние")+(rest?(dead?"":B("start","Начать бой без инициативы","","",starts().length?"data-keep":""))
-      :`<button type="button" class="btn x146a dng" data-cbend="1"><span>${ic("flag")}Закончить бой</span></button>`)+`</div>`];},
+      :`<button type="button" class="btn x146a dng" data-cbend="1"><span>Закончить бой</span></button>`)+`</div>`];},
   states(){const cf=X3.cf(),x=X3.cbx(),t=(k,on,l,s)=>`<button type="button" class="btn x146a" data-keep data-x146="st|${k}" aria-pressed="${!!on}"><span>${on?CHECK:""}${l}</span><small>${s}</small></button>`;
     return ["Состояния",t("burn",cf.burn,"Горит","в начале хода тест Ловкости: провал — d10 урона без брони и ход без действий")+t("blind",x.blind35,"Ослеплён","атаки проходят как Невозможный тест")+(X3.ko77()?"":B("st|ko","Потерял сознание","до медпомощи"))+B("view|","Готово","","primary")];},
   mod(){const v=Number(ROLLMOD)||0,R=compute(C),wp=woundPen(R)||0,o=["На один бросок","До конца боя","До конца миссии"];return ["Поправка ко всем тестам",`<div class="x146step">${B("m|-1","−1","","","data-keep")}<b aria-live="polite">${sg(v)}</b>${B("m|1","+1","","","data-keep")}</div>
@@ -25885,7 +25883,7 @@ function dlg(){let d=document.getElementById("x148d");if(!d){document.body.inser
 function paint(){const g=D.g,p=pen(),wp=woundPen(compute(C))||0,m=Number(ROLLMOD)||0,d=dlg(),r=D.r,ok=D.ok,parts=[wp?`ранение ${sgn(wp)}`:"",m?`модификатор ${sgn(m)}`:"",p?`прошлые провалы −${p}`:""].filter(Boolean);
   const b=(k,l,s,pri)=>`<button type="button" class="btn x146a ${pri?"primary":""}" data-x148="${k}"><span>${l}</span><small>${E(s)}</small></button>`;
   d.innerHTML=`<h3 id="x148dT">${E(X3.itemName(g))}: тест Стойкости</h3><p class="note">Концентрированная доза. При провале эффект обычный и до конца боя −1 к таким тестам.</p>`+
-    (r==null?`<button type="button" class="btn x146a primary" data-x148="roll"><span>Бросить Стойкость</span><small>нужно ${val()} и меньше${parts.length?`: ${parts.join(", ")}`:""}</small></button>`
+    (r==null?`<button type="button" class="btn x146a primary" data-x148="roll"><span>Бросить Стойкость</span><small>Стойкость ${val()}${parts.length?`: ${parts.join(", ")}`:""}</small></button>`
       :`<p role="status"><b>Выпало ${r} при ${D.v}: ${ok?"тест пройден":"провал"}</b></p>${!D.again&&X3.ownT(C,"Наркотическое безумие")?b("again","Перебросить","Наркотическое безумие"):""}`)+
     `<div class="x146g2">${b("ok","Тест пройден",tx(g,2),r!=null&&ok)}${b("fail","Провал",tx(g,1),r!=null&&!ok)}</div><button type="button" class="btn x146a" data-x148="close"><span>Не принимать</span></button>`;
   if(!d.open)d.showModal();const f=d.querySelector(".primary");if(f)f.focus();}
@@ -26001,328 +25999,21 @@ document.addEventListener("click",e=>{if(gd&&gd.open&&e.target.closest&&e.target
 const r0=render;render=function(){const out=r0.apply(this,arguments);try{if(gd&&gd.open)paintGear();if(dlg&&dlg.open)paint();}catch(e){console.error(e);}return out;};
 })();
 </script>
-<style id="ux153">
-/* ===== ux153: вид «Миссии». Одна поверхность вместо рамок в рамках, цифры крупно, у действий значки ===== */
-.x153i{flex:none;width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-html body #main[data-x86t] .mstrip.mstrip{gap:0!important;padding:0!important;border:0!important;border-radius:4px;background:var(--panel)!important;box-shadow:none!important;overflow:hidden}
-html body #main[data-x86t] .mstrip.mstrip>.msi.msi{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:54px}
-html body #main[data-x86t] .mstrip.mstrip>.msi.msi+.msi{border-left:1px solid var(--line)!important}
-html body #main[data-x86t] .mstrip.mstrip .msb.msb{border:0!important;background:none!important;color:var(--accent);font-size:20px}
-html body #main[data-x86t] .mstrip.mstrip .msi>b{font-size:20px;font-variant-numeric:tabular-nums}
-html body #main[data-x86t] .mstrip .mshp{position:relative}
-html body #main[data-x86t] .mstrip .mshp::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--hp153,100%);background:var(--ok);transition:width .3s cubic-bezier(.16,1,.3,1)}
-html body #main[data-x86t] .mstrip .mshp.low::after{background:var(--warn)}
-html body #main[data-x86t] .x86tabs.x86tabs{gap:0!important;margin:4px 0 10px!important;padding:0!important;border:0!important;border-bottom:1px solid var(--line)!important;background:none!important}
-html body #main[data-x86t] .x86tabs .x86t.x86t{position:relative;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font-size:16px}
-html body #main[data-x86t] .x86tabs .x86t[aria-selected=true],html body #main[data-x86t] .x86tabs .x86t.on{color:var(--ink)!important}
-html body #main[data-x86t] .x86tabs .x86t:is([aria-selected=true],.on)::after{content:"";position:absolute;inset:auto 6px -1px;height:3px;background:var(--accent)}
-html body #main[data-x86t] .x86tabs .x86b.x86b{padding:0;background:none!important;color:inherit;font-size:14px;font-weight:400}
-html body #main .card.combat.x146on.x146on.x146on{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
-html body #main .card.combat.x146on::before,html body #main .card.combat.x146on::after{content:none!important}
-.x146.x146{gap:10px}
-/* кнопки: заливка вместо рамки */
-.x146 .x146a.x146a,.x146bar .x146a.x146a,.x146d .x146a.x146a{border-color:transparent;border-radius:4px;background:var(--soft)}
-.x146 .x146a.primary.primary,.x146bar .x146a.primary.primary,.x146d .x146a.primary.primary{background:var(--accent)}
-.x146 .x146a.x146a:disabled,.x146d .x146a.x146a:disabled{border-color:transparent;background:color-mix(in srgb,var(--soft) 45%,transparent)}
-.x146bar .x146a.dng.dng,.x146 .x146a.dng.dng,.x146d .x146a.dng.dng{border-color:transparent;background:color-mix(in srgb,var(--warn) 11%,var(--panel))}
-.x146d .x146a[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 24%,var(--soft))}
-.x146 .x146a:hover:not(:disabled),.x146bar .x146a:hover,.x146d .x146a:hover:not(:disabled){border-color:var(--accent)}
-.x146 .x146row>.x146a.primary{font-size:18px}
-.x146bar .x146a.x146a{padding:4px;white-space:nowrap}
-/* ход */
-.x146turn.x146turn{gap:12px}.x146turn>span b{font-size:22px;line-height:1.1}
-.x146turn .x146dots.btn.btn{padding:0 4px;border:0;background:none;box-shadow:none}
-.x146turn .x146dots .x146pip i{width:17px;height:17px}
-.x146turn [data-cbend].btn.btn.btn{width:auto;max-width:84px;min-height:44px;border:0;background:none;box-shadow:none;color:var(--muted)!important;font-size:14px;text-align:right}
-/* оружие */
-.x146pick.x146pick{gap:1px;border:0;border-radius:4px;background:var(--line)}
-.x146pick button{box-shadow:none;background:var(--panel);min-height:50px}
-.x146pick [aria-checked=true]{background:color-mix(in srgb,var(--accent) 34%,var(--panel))}
-.x146pick .x153i{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
-.x153w{overflow:hidden;border-radius:4px;background:var(--panel)}
-.x153w>.x146pick{border-radius:0;border-bottom:1px solid var(--line)}
-.x153w>.x153hd{padding:8px 12px 0}
-.x153hd b{font-size:20px;line-height:1.15}.x153w>.x146pick+.x153hd b{font-size:16px}
-.x153hd .note{display:inline}.x153w .x146ex,.x153hd~.x146ex{margin:6px 12px 0!important}
-.x153rd{display:flex;padding:4px 0 8px}
-.x153rd>*{flex:1 1 auto;min-width:0;margin:0;padding:2px 12px;border:0;background:none;color:var(--ink);font:400 14px/1.25 var(--narrow);text-align:left}
-.x153rd>*+*{border-left:1px solid var(--line)}
-.x153rd small{display:block;font-size:14px;color:var(--muted);white-space:nowrap}
-.x153rd b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
-.x153rd>:first-child b{font-size:30px;line-height:.95}
-.x153rd button{position:relative;cursor:pointer}.x153rd button b{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
-.x153rd button::after{content:"";position:absolute;inset:-2px 0}
-/* класс */
-#x146 #x3cls .x3cfctr{border:0;background:var(--panel)}#x146 #x3cls .btn:not(.primary){border-color:transparent;background:var(--soft)}#x146 #x3cls .btn:disabled{background:color-mix(in srgb,var(--soft) 45%,transparent)}
-/* до боя */
-body.x146c #main .mis99.on.mis99{border:0!important;background:none!important;box-shadow:none!important;padding:0 0 0 2px!important}
-body.x146c #main .mis99.on .btn{border:0;background:none;color:var(--accent);font-size:16px}
-#x146 .x146wd{border:0}
-body.x146c #x146>[data-x146="test"]{flex-direction:row;justify-content:flex-start;gap:10px;min-height:60px;padding:8px 14px;text-align:left;font-size:18px}
-body.x146c #x146>[data-x146="test"] small{margin-left:auto;max-width:130px;text-align:right}
-body.x146c #x146>[data-x146="test"] .x153i{width:28px;height:28px;stroke-width:1.4;vertical-align:-8px;margin-right:10px;color:var(--accent)}
-/* состояние */
-html body #main[data-x86t] .missec.missec,html body #main[data-x86t] #x108st.card,html body #main[data-x86t] .missec .card.card{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
-html body #main[data-x86t] :is(.missec,#x108st)::before,html body #main[data-x86t] :is(.missec,#x108st)::after,html body #main[data-x86t] .missec .card::before,html body #main[data-x86t] .missec .card::after{content:none!important}
-.x153st{margin:0 0 12px;border-radius:4px;background:var(--panel)}
-.x153st .x153rd{padding:8px 0}
-#x108st h4.x3sub{display:none}
-#x108st .x3cfrow{display:grid!important;grid-template-columns:1fr;gap:1px!important;margin:0 0 14px!important;border-radius:4px;overflow:hidden;background:var(--line)}
-html body #main #x108st .x3cfrow>:is(.btn,.x3cfsw){width:100%;min-height:48px;margin:0!important;padding:6px 12px!important;border:0!important;border-radius:0!important;background:var(--panel)!important;display:flex!important;align-items:center;justify-content:flex-start;gap:12px;font:400 16px/1.2 var(--narrow)!important;text-align:left}
-html body #main #x108st .x3cfsw:has(:checked){background:color-mix(in srgb,var(--warn) 18%,var(--panel))!important}
-.x153f{margin:0 0 12px;border-radius:4px;background:var(--panel)}
-.x153f>summary{display:flex;align-items:center;min-height:48px;padding:0 12px;font:400 16px/1.2 var(--narrow);cursor:pointer;list-style:none}.x153f>summary::-webkit-details-marker{display:none}
-.x153f>summary::after{content:"";width:8px;height:8px;margin-left:auto;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.x153f[open]>summary::after{transform:rotate(225deg)}
-.x153f>:not(summary){margin:0 12px 12px!important}
-/* таланты */
-html body #main[data-x86t="tal"] .misjump.misjump{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;mask:none!important;-webkit-mask:none!important}
-html body #main[data-x86t="tal"] .misjump .mj{width:auto!important;min-width:0!important;border:0!important;background:var(--panel)!important}
-html body #main[data-x86t="tal"] .misjump .mj span{font-size:14px}
-html body #main[data-x86t="tal"] .card.x3tal.x3tal{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
-html body #main[data-x86t="tal"] .card.x3tal::before,html body #main[data-x86t="tal"] .card.x3tal::after{content:none!important}
-html body #main[data-x86t="tal"] .card.x3tal>h3{margin:14px 0 8px!important;font:700 20px/1.2 var(--narrow)!important}
-html body #main[data-x86t="tal"] #x3tal .x3tsec{margin:0 0 8px!important;padding:10px 12px!important;border:0!important;border-radius:4px;background:var(--panel)}
-html body #main[data-x86t="tal"] #x3tal .x3tsec h4{margin:0 0 6px!important;font:700 16px/1.2 var(--narrow)!important}
-html body #main[data-x86t="tal"] #x3tal .x3cfrow{margin:0!important;gap:8px}html body #main[data-x86t="tal"] #x3tal .x3cfrow:empty{display:none}
-html body #main[data-x86t="tal"] #x3tal .btn:not(.primary){border-color:transparent;background:var(--soft)}
-html body #main[data-x86t="tal"] #x3tal .x3cfctr{border:0;background:none;padding:0}
-html body #main[data-x86t="tal"] #x3tal .x153f .x3tsec{margin:0!important;padding:8px 0!important;border-radius:0;border-top:1px solid var(--line)!important}
-html body #main[data-x86t="tal"] #x3tal .x153f .x3tsec h4{font-size:14px!important;color:var(--muted)}
-html body #main[data-x86t="tal"] #x3tal .x153f .note{margin:0;padding:0;background:none;color:var(--ink);font-size:14px}
-html body #main[data-x86t="tal"] .x130list{border-radius:4px;background:var(--panel);overflow:hidden}
-/* журнал */
-html body #main[data-x86t="log"] .card.combat.card{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}html body #main[data-x86t="log"] .card.combat::before,html body #main[data-x86t="log"] .card.combat::after{content:none!important}
-@media(prefers-reduced-motion:reduce){html body #main[data-x86t] .mstrip .mshp::after{transition:none}}
-
-/* линейки бланка под текстом: в «Миссии» поверхности свои */
-html body.mis,html body.mis .wrap,html body.mis #main,html body.mis #main>*{background-image:none!important}
-html body #main .x146wi{grid-template-columns:minmax(0,1fr)}
-html body #main #x146 :is(.x146a,.btn):disabled{border:1px solid transparent!important}
-.x153rd b,.x153rd>:first-child b{line-height:30px}
-.x146lo:has(>:nth-child(4)) .x153i{display:none}
-html body #main .missec .x91heal{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;margin:0 0 12px!important;padding:10px 12px 12px!important;border:0!important;border-radius:4px;background:var(--panel)!important}
-html body #main .missec .x91heal label{margin:0;font:400 16px/1.2 var(--narrow)}
-html body #main .missec .x91heal>.btn{width:100%;min-height:48px!important;height:48px;margin:0;border-color:transparent;background:var(--soft);font:400 16px/1.2 var(--narrow)}
-html body #main .missec .x91heal>#wRepair{grid-column:1/-1;color:var(--ink);text-decoration:none}
-html body #main .missec .x102step{border:0!important;border-radius:4px;background:var(--soft)!important;overflow:hidden}html body #main .missec .x102step :is(button,input){border:0!important;background:none!important}
-html body #main .missec .x85man{margin:0 0 12px!important;padding:0!important;border:0!important}
-html body #main .missec .card>:is(hr,.inline)::before{content:none}
-#x108st .x153i{width:20px;height:20px;margin:0;color:var(--warn)}
-html body #main[data-x86t="tal"] #x3tal .x3cfsw{min-height:44px;margin:0;padding:0;font:400 16px/1.25 var(--narrow)}
-html body #main[data-x86t="tal"] #x3tal{gap:8px!important}
-html body #main[data-x86t="tal"] #x3tal .btn{font:400 16px/1.2 var(--narrow);min-height:44px}
-html body #main[data-x86t="tal"] #x3tal .btn:disabled{border-color:transparent;background:color-mix(in srgb,var(--soft) 45%,transparent)}
-html body #main[data-x86t="tal"] .misbar.misbar{margin:0 0 4px!important;padding:0!important;border:0!important}
-html body #main[data-x86t][data-x86t] :is(.btn,.x146a):disabled{border:1px solid transparent!important;background:color-mix(in srgb,var(--soft) 45%,transparent)!important}
-html body #main[data-x86t] .missec .x91heal.x91heal{box-sizing:border-box;width:100%;max-width:100%;min-width:0;column-gap:8px}
-html body #main[data-x86t] .missec .x91heal.x91heal>*{box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;flex:none}
-html body #main[data-x86t] .missec .x91heal.x91heal>.btn.btn{height:46px!important;min-height:46px!important;padding:4px 8px!important}
-html body #main[data-x86t] #x108st.card{margin:0!important}html body #main[data-x86t] .missec.missec{margin:0!important}html body #main[data-x86t] .missec>.card{margin:0!important}
-html body #main[data-x86t] .missec>summary{display:none}
-html body #main[data-x86t] .x86tabs.x86tabs{background:var(--bg)!important}
-html body #main[data-x86t][data-x86t] :is(.btn,.x146a):disabled{color:var(--muted)!important}
-.x146pick.n3>:last-child:nth-child(3n+2){grid-column:span 2}.x146pick.n3>:last-child:nth-child(3n+1){grid-column:span 3}
-.x146pick:not(.n1,.n2,.n3)>:last-child:nth-child(4n+3){grid-column:span 2}.x146pick:not(.n1,.n2,.n3)>:last-child:nth-child(4n+2){grid-column:span 3}.x146pick:not(.n1,.n2,.n3)>:last-child:nth-child(4n+1){grid-column:span 4}
-/* окна «Миссии» — те же кнопки */
-html body .x39hp.x39hp .btn:not(.primary,.dng,:disabled),html body .x146d.x146d .btn:not(.primary,.dng,[aria-pressed=true],:disabled){border-color:transparent;background:var(--soft)}
-html body .x39hp.x39hp :is(.btn,.x146a):disabled,html body .x146d.x146d :is(.btn,.x146a):disabled,html body .x39hp.x39hp .off,html body .x146d.x146d .off{border:1px solid transparent;background:color-mix(in srgb,var(--soft) 45%,transparent);color:var(--muted)}
-.x146d .x146m{border-color:transparent}.x146d .x3cfctr{border:0!important;background:var(--soft)!important}
-html body #main .missec>p{margin:0 0 10px!important;padding:0 12px}
-@media(max-width:380px){.x146lo .x153i,.x146bar .x146a:not(.dng) .x153i{display:none}}
-#x146 .x146wi,#x146 .x146wi *,#main .x153f>*,#main .x153f>* *{box-sizing:border-box}
-.x146.x146{gap:8px}html body #main[data-x86t] .x86tabs.x86tabs{margin:2px 0 8px!important}
-@media(max-width:560px) and (max-height:760px){body.x146f #x146.x146{gap:6px}html body #main[data-x86t] .x86tabs.x86tabs{margin:0 0 6px!important}.x153hd.x153hd{padding-top:4px}.x153w .x153rd{padding:0 0 4px}.x146pick button{min-height:44px;padding-block:2px}}
-.x153q::details-content{transition:none!important}
-html body #main #x146 #x3cls#x3cls .btn.btn:disabled{color:var(--muted)!important}
-html body dialog:is(.x39hp,.x146d) :is(.btn,.x146a,button):disabled{border-style:solid!important;border-color:transparent!important}
-.x146lo:has(>:nth-child(4))>.btn.btn{padding-inline:3px}
-.x146a.dng small{opacity:1}
-</style>
-<script>
-/* ===== ux153: «Состояние» и «Таланты» собраны в понятные группы; кнопки и обработчики прежние ===== */
-(function(){
-const E=X3.esc;let openDmg=null,openSelf=false;
-const fold=(t,cls,on)=>{const d=document.createElement("details");d.className="x153f "+cls;d.open=on;d.innerHTML=`<summary>${t}</summary>`;return d;};
-function strip(){const m=document.querySelector("#main .mstrip .mshp");if(!m)return;const h=X3.hpNow39(),k=h.R.hp>0?Math.max(0,Math.min(1,h.cur/h.R.hp)):0;m.style.setProperty("--hp153",k*100+"%");m.classList.toggle("low",k<=.35);}
-function state(){const s=document.querySelector("#main .missec"),st=document.getElementById("x108st");if(!s||s.dataset.x153)return;s.dataset.x153="1";
-  const h=X3.hpNow39(),p=X3.hpPrev39(0),R=h.R,wp=woundPen(R)||0,c=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`,box=document.createElement("div");box.className="x153st";box.dataset.x86="dmg";
-  box.innerHTML=`<div class="x153rd">${c("ОЗ",`${h.cur}/${R.hp}`)}${c("Броня",p.A.armor||0)}${c("Прочность",p.A.total?`${p.dur}/${p.A.total}`:"нет")}${c("Устойч.",p.res)}${c("Ранение",wp?String(wp).replace("-","−"):"нет")}</div>`;
-  s.before(box);if(st)s.before(st);
-  const pen=s.querySelector("p[data-x110]");if(pen&&!wp)pen.hidden=true;
-  const dm=s.querySelector(".x91dmg");if(dm){const f=fold("Записать урон по цифрам","x153dm",openDmg==null?!document.body.classList.contains("x146b"):openDmg);dm.before(f);f.append(dm);f.addEventListener("toggle",()=>{openDmg=f.open;});const hl=s.querySelector(".x91heal");if(hl)f.before(hl);}
-  const rp=s.querySelector("#wRepair"),hl=s.querySelector(".x91heal");if(rp&&hl){const n=rp.closest("p");rp.className="btn small";rp.textContent="Восстановить прочность брони";rp.disabled=!p.A.total||p.dur>=p.A.total;hl.append(rp);if(n)n.hidden=true;}
-  const bn=st&&st.querySelector('[data-x3t="burnOn"],[data-x3t="burnOff"]');if(bn&&!bn.querySelector("svg"))bn.insertAdjacentHTML("afterbegin",'<svg class="x153i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-4 3-7 2 1 2 3 2 4 1-2 2-5 1-9z"/></svg>');
-  const g=s.querySelector(".dfgrid");if(g)g.hidden=true;}
-function talents(){const t=document.querySelector("#main #x3tal");if(!t||t.dataset.x153)return;t.dataset.x153="1";const L=[...t.querySelectorAll(":scope>.x3tsec")].filter(s=>!s.querySelector("button,input,select")&&s.querySelector(".note"));
-  if(!L.length)return;const f=fold(`Работает само: ${L.length}`,"x153self",openSelf);f.append(...L);t.append(f);f.addEventListener("toggle",()=>{openSelf=f.open;});}
-const r0=render;render=function(){const out=r0.apply(this,arguments);if(STEP===10)for(const f of [strip,state,talents])try{f();}catch(e){console.error(e);}return out;};
-X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
-})();
-</script>
-<style id="ux154">
-/* ===== ux154: один вид у всех строк, окон и полей «Миссии» ===== */
-/* окна: заголовок и крестик на одном месте */
-.x154x.x154x.x154x{flex:none;display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;background:none!important;color:var(--muted)}
-.x154x .x153i{width:22px;height:22px;margin:0;vertical-align:0}
-.x146d .x150hd h3{min-width:0}
-/* значок «Ещё»: точки видны */
-.x153i path[d^="M5 12h.01"]{stroke-width:3.2}
-/* флажки */
-html body :is(#main[data-x86t],.x146d,#x39hp) input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--muted);border-radius:4px;background:transparent center/16px no-repeat;cursor:pointer}
-html body :is(#main[data-x86t],.x146d,#x39hp) input[type=checkbox]:checked{border-color:var(--accent);background-color:var(--accent);background-image:linear-gradient(var(--accent-ink),var(--accent-ink));background-size:0;position:relative}
-html body :is(#main[data-x86t],.x146d,#x39hp) input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
-html body :is(#main[data-x86t],.x146d,#x39hp) input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-html body :is(#main[data-x86t],.x146d,#x39hp) input[type=checkbox]:disabled{opacity:.5}
-/* поля и списки */
-html body #main[data-x86t] :is(.inp,.sel),html body .x146d :is(.inp,.sel){min-height:44px;height:auto;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background-color:var(--soft);color:var(--ink);font:400 16px/1.2 var(--narrow)}
-/* до боя */
-@media(max-width:560px){body.mis #main .x142h.x142h{display:none!important}}
-html body #main #x146 .x146wd[open]:not(.x154s)>summary{display:none!important}
-body.x146c #x146>[data-x146="test"].btn{min-height:52px;padding:4px 14px}
-body.x146c #x146>[data-x146="test"] small{max-width:none;color:var(--muted);font-size:16px}
-/* счётчики: подпись обычными буквами */
-html body :is(#main[data-x86t],.x146d) .x3cfctr{display:flex;align-items:baseline;gap:8px}
-html body :is(#main[data-x86t],.x146d) .x3cfctr span{text-transform:none;letter-spacing:0;font:400 16px/1.2 var(--narrow);color:var(--muted)}
-html body :is(#main[data-x86t],.x146d) .x3cfctr b{font:700 22px/1.1 var(--narrow);font-variant-numeric:tabular-nums}
-html body :is(#main[data-x86t],.x146d) .x3cfctr small{font-size:14px;color:var(--muted)}
-/* «Таланты» */
-body.x146b #main[data-x86t="tal"] .misjump.misjump{display:none!important}
-html body #main[data-x86t="tal"] .card.x3tal>h3:first-child{margin-top:4px!important}
-html body #main[data-x86t="tal"] #x3tal .x3cfrow{display:flex!important;flex-wrap:wrap;gap:8px;margin:0 0 8px!important}
-html body #main[data-x86t="tal"] #x3tal .x3cfrow:last-child{margin-bottom:0!important}
-html body #main[data-x86t="tal"] #x3tal .x3cfrow>.btn{flex:1 1 40%;width:auto;margin:0;min-height:48px;padding:6px 10px;white-space:normal}
-html body #main[data-x86t="tal"] #x3tal .x3cfrow>.x3cfctr{flex:1 1 100%;margin:0}
-html body #main[data-x86t="tal"] #x3tal .x3cfsw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%}
-html body #main[data-x86t="tal"] #x3tal .x3cfsw .sel{flex:1 1 60%;min-width:0;margin:0 0 8px}
-html body #main[data-x86t="tal"] #x3tal .note.note{margin:4px 0 0;padding:0;border:0;background:none;font:400 14px/1.4 var(--narrow);color:var(--muted)}
-html body #main[data-x86t="tal"] #x3tal .x153f .note.note{color:var(--ink)}
-html body #main[data-x86t="tal"] #x3tal .x37kit>b{font:700 16px/1.2 var(--narrow)}
-html body :is(#main[data-x86t],.x146d) .x37pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
-html body :is(#main[data-x86t],.x146d) .x37pills .pill{width:100%;min-height:48px;margin:0;padding:6px 10px;border:1px solid transparent;border-radius:4px;background:var(--soft);color:var(--ink);font:400 16px/1.2 var(--narrow);white-space:normal}
-html body :is(#main[data-x86t],.x146d) .x37pills .pill[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 24%,var(--soft));font-weight:700}
-html body #main[data-x86t="tal"] .x130list.x130list{border:0}
-html body #main[data-x86t="tal"] .x130list>li{background:var(--panel);padding:2px 12px}
-html body #main[data-x86t="tal"] .x130list .taltog{min-height:48px;padding-top:13px!important;font:400 16px/1.35 var(--narrow)!important}
-html body #main[data-x86t="tal"] .x130list .taltog>.caret{top:calc(13px + .5lh - 6px)}
-html body #main[data-x86t="tal"] .x130list .taltog[aria-expanded=true]{font-weight:700!important}
-html body #main[data-x86t] .x153f>summary{color:var(--ink)}
-/* «Состояние»: правка вручную как остальные свёрнутые строки */
-html body #main[data-x86t] .missec .x85man.x85man{margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:4px;background:var(--panel)!important}
-html body #main[data-x86t] .missec .x85man>summary{position:relative;display:block!important;min-height:48px;margin:0;padding:8px 36px 8px 12px!important;color:var(--ink);font:400 16px/1.3 var(--narrow);list-style:none;cursor:pointer}
-html body #main[data-x86t] .missec .x85man>summary::-webkit-details-marker{display:none}
-html body #main[data-x86t] .missec .x85man>summary::before{content:none!important}
-html body #main[data-x86t] .missec .x85man>summary::after{content:"";position:absolute;right:14px;left:auto;top:20px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;background:none;transform:rotate(45deg)}
-html body #main[data-x86t] .missec .x85man[open]>summary::after{top:25px;transform:rotate(225deg)}
-html body #main[data-x86t] .missec .x85man>summary small{display:block;margin:0;font:400 14px/1.3 var(--narrow);color:var(--muted)}
-html body #main[data-x86t] .missec .x85man>:not(summary){margin:0 12px 12px!important}
-html body #main[data-x86t] .missec .x85man .defpanel{padding:0!important;border:0!important;background:none!important}
-html body #main[data-x86t] .missec .x85man .trk{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;align-items:end}
-html body #main[data-x86t] .missec .x85man .trk label{min-width:0;margin:0;font:400 14px/1.25 var(--narrow);color:var(--muted)}
-html body #main[data-x86t] .missec .x85man .trk :is(.inp,.sel){box-sizing:border-box;width:100%;margin:4px 0 0}
-html body #main[data-x86t] .missec .x85man .note{font:400 14px/1.4 var(--narrow)}
-html body #main[data-x86t] .missec .x85man .inline .btn{flex:1 1 40%;min-height:48px;margin:0;border-color:transparent;background:var(--soft);font:400 16px/1.2 var(--narrow);white-space:normal}
-html body #main[data-x86t] .missec .x85man .inline{gap:8px!important}
-html body #main[data-x86t] .x153dm label.inline:has([type=checkbox]){min-height:48px;margin:0;border:0!important;border-radius:4px;background:var(--soft)!important;font:400 16px/1.2 var(--narrow)}
-html body #main[data-x86t] .x153dm .btn.primary{font:700 18px/1.2 var(--narrow)}
-/* «Журнал»: строки как в остальных списках */
-html body #main[data-x86t="log"] .cblog .cblogh b{font:700 20px/1.2 var(--narrow)}
-html body #main[data-x86t="log"] .cblog ol{margin:8px 0;padding:0;border-radius:4px;background:var(--panel);overflow:hidden}
-html body #main[data-x86t="log"] .cblog li{display:flex;gap:12px;align-items:baseline;min-height:0;margin:0;padding:10px 12px;border:0;font:400 16px/1.3 var(--narrow)}
-html body #main[data-x86t="log"] .cblog li+li{border-top:1px solid var(--line)}
-html body #main[data-x86t="log"] .cblog li:first-child{font-weight:700}
-html body #main[data-x86t="log"] .cblog .lr.lr{flex:0 0 58px;font:400 14px/1.3 var(--narrow);color:var(--muted)}
-html body #main[data-x86t="log"] .cblog .x108clr{border:0;padding:0;margin:0}
-html body #main[data-x86t="log"] .cblog .btn{min-height:44px;border-color:transparent;background:var(--soft);font:400 16px/1.2 var(--narrow)}
-/* экраны из «Ещё» */
-#x146 .x146back .btn{min-width:84px}
-html body #main #x146 [data-slot="view"]>*{margin:0!important}
-html body #main #x146 [data-slot="view"]>.card{display:block!important;padding:12px!important;border:0!important;border-radius:4px;background:var(--panel)!important;box-shadow:none!important}
-html body #main #x146 [data-slot="view"]>.card::before,html body #main #x146 [data-slot="view"]>.card::after{content:none!important}
-html body #main #x146 [data-slot="view"] :is(h3,h4,.x3sub){margin:14px 0 6px;font:700 16px/1.25 var(--narrow);text-transform:none;letter-spacing:0;color:var(--ink)}
-html body #main #x146 [data-slot="view"] :is(.x3head h3,.card>h3:first-child){display:none}
-html body #main #x146 [data-slot="view"] :is(label,.note,p,.remind){font:400 16px/1.35 var(--narrow);text-transform:none;letter-spacing:0}
-html body #main #x146 [data-slot="view"] :is(.note,.chgtxt .note){font-size:14px;color:var(--muted)}
-html body #main #x146 [data-slot="view"] .x3invgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;align-items:end}
-html body #main #x146 [data-slot="view"] .x3invgrid label{min-width:0;margin:0;font-size:14px;color:var(--muted)}
-html body #main #x146 [data-slot="view"] .x3invgrid :is(.inp,.sel){box-sizing:border-box;width:100%;margin:4px 0 0}
-html body #main #x146 [data-slot="view"] .btn:not(.primary,:disabled){border-color:transparent;background:var(--soft)}
-html body #main #x146 [data-slot="view"] .btn{min-height:44px;padding:6px 12px;font:400 16px/1.2 var(--narrow);white-space:normal}
-html body #main #x146 [data-slot="view"] .btn.primary{font-weight:700}
-html body #main #x146 [data-slot="view"] .warnbox{margin:10px 0 0;padding:8px 12px;border:0!important;border-radius:4px;background:color-mix(in srgb,var(--warn) 14%,var(--panel));font:400 16px/1.35 var(--narrow)}
-html body #main #x146 [data-slot="view"] .x3cfrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-html body #main #x146 [data-slot="view"] .x3cfrow>.btn{flex:1 1 40%;margin:0}
-html body #main #x146 [data-slot="view"] .x3cfsw{display:flex;align-items:center;gap:12px;width:100%}
-html body #main #x146 [data-slot="view"] .x3cfsw .sel{flex:1}
-html body #main #x146 [data-slot="view"] .x3rbuild{margin:10px 0 0;padding:0;border:0;background:none}
-html body #main #x146 [data-slot="view"] .x3rbuild>summary{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:4px;background:var(--soft);color:var(--ink);font:400 16px/1.2 var(--narrow);list-style:none}
-html body #main #x146 [data-slot="view"] .x3rbuild>summary::before,html body #main #x146 [data-slot="view"] .x3rbuild>summary::after{content:none}
-html body #main #x146 [data-slot="view"] .x3rbuild[open]>summary{margin-bottom:10px}
-html body #main #x146 [data-slot="view"] .chgrow{margin:0;padding:10px 0;border:0;border-top:1px solid var(--line);background:none}
-html body #main #x146 [data-slot="view"] .chgrow b{font:700 16px/1.3 var(--narrow)}
-html body #main #x146 [data-slot="view"] .remind{margin:10px 0 6px;padding:0;border:0;background:none}
-.x154as{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font:400 16px/1.3 var(--narrow)}.x154as b{flex:none;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-html body #main #x146 [data-slot="view"]>details{padding:0!important;border:0!important;background:none!important}
-html body #main #x146 [data-slot="view"]>details>summary{display:none!important}
-html body #main #x146 [data-slot="view"] .hintbody{margin:0;padding:12px;border:0!important;border-radius:4px;background:var(--panel)!important}
-html body #main #x146 [data-slot="view"] .hintbody p{margin:0 0 10px;font:400 16px/1.45 var(--narrow)}html body #main #x146 [data-slot="view"] .hintbody p:last-child{margin:0}
-html body #main #x146 [data-slot="view"] .cbsetb{display:block;margin:0;padding:0;border-radius:4px;background:var(--panel);overflow:hidden}
-html body #main #x146 [data-slot="view"] .cbsetb>*{margin:0;padding:8px 12px}
-html body #main #x146 [data-slot="view"] .cbsetrow{display:grid!important;grid-template-columns:minmax(0,1fr) 64px;align-items:center;gap:12px!important;font-size:16px;color:var(--ink)}
-html body #main #x146 [data-slot="view"] .cbsetb>*+*{border-top:1px solid var(--line)}
-html body #main #x146 [data-slot="view"] .cbsetrow .inp{box-sizing:border-box;width:64px!important;text-align:center;font-weight:700;font-size:18px}
-/* окна: строки снаряжения, приёмы, лечение, тест */
-#x150gd .x150i{border-color:var(--line)}
-#x150gd .x150i summary>span{text-decoration-color:var(--accent);color:var(--ink)}
-.x146d .x146m.x146m{border-radius:4px}
-.x146d .x146m:has(:checked){border-color:var(--accent)}
-.x146d .x146body h4{color:var(--ink)!important;font-weight:700!important}
-.x146d .x37kit>b,.x146d .chgrow b{font:700 16px/1.3 var(--narrow)}
-.x146d .note{font-family:var(--narrow)}
-#x39hp .x39seg.x39seg{gap:1px;margin:12px 0 8px;border:0;border-radius:4px;background:var(--line)}
-#x39hp .x39seg .pill.pill{min-height:50px;background:var(--panel);font:400 16px/1.2 var(--narrow);box-shadow:none;color:var(--ink)}
-#x39hp .x39seg .pill[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 34%,var(--panel));font-weight:700}
-#x39hp .x39disp.heal{justify-content:flex-start;padding:4px 0 0}#x39hp .x39disp.heal .x39num{font-size:30px}#x39hp .x39disp.heal .x39unit{font:400 16px/1.2 var(--narrow);color:var(--ink)}
-#x39hp .x39prev.note{margin:0 0 10px;text-align:left;font-family:var(--narrow)}
-html body #x144dlg button,html body .x146d .x144g button{border-radius:4px}
-html body #x90dlg .x90dg .btn.x38st,html body #x90dlg .btn.x3skb{border:1px solid transparent!important;border-radius:4px!important;background:var(--soft)!important;box-shadow:none!important}
-html body #x90dlg .x90dg .btn.x38st .sname{color:var(--ink)!important;font:400 16px/1.15 var(--narrow)}
-html body #x90dlg .btn.x3skb b{font:700 16px/1.2 var(--narrow)}html body #x90dlg .btn.x3skb .note{font:400 14px/1.3 var(--narrow)}
-html body #x90dlg :is(.x90dg .btn,.x3skb):hover{border-color:var(--accent)!important}
-html body #x90dlg .note{font-family:var(--narrow)}
-html body #x90dlg h4{font:700 16px/1.2 var(--narrow)}
-html body #x90dlg .x90dhd .btn{border-color:transparent;background:var(--soft);font:400 16px/1.2 var(--narrow)}html body #x90dlg .x90dhd .iconbtn{border:0;background:none;color:var(--muted)}
-/* итог броска */
-body.mis #rollPanel .x38acts .btn{min-height:46px;border-color:transparent;border-radius:4px;background:var(--soft);font:400 16px/1.2 var(--narrow)}
-body.mis #rollPanel .x38acts{display:flex;flex-wrap:wrap;gap:8px}
-body.mis #rollPanel .note{font-family:var(--narrow)}
-/* полоса окна модификаторов */
-@media(max-width:560px){.x146d .x146pick button{min-height:50px}}
-html body #main[data-x86t] .missec [hidden]{display:none!important}
-html body #main[data-x86t] .x153f[open]{padding-bottom:12px}html body #main[data-x86t] .x153dm>:not(summary){margin-bottom:0!important}
-html body #main[data-x86t="tal"] #x3tal .x3tsec{display:flex;flex-direction:column;gap:8px}
-html body #main[data-x86t="tal"] #x3tal .x3tsec>:is(h4,.x3cfrow,.note,.x3cfsw,.sel).x3sub,html body #main[data-x86t="tal"] #x3tal .x3tsec>:is(.x3cfrow,.note,.x3cfsw,label){margin:0!important}
-html body #main[data-x86t="tal"] #x3tal .x3cfsw .sel{margin:0}
-html body #main[data-x86t="log"] .cblog.cblog{border:0;padding:0}
-html body #main[data-x86t="log"] .x75more{border:0;background:none;color:var(--accent);font:400 16px/1.2 var(--narrow)}
-html body dialog:is(.x39hp,.x146d) :is(.btn,.x146a):disabled:not(.x154x){background:color-mix(in srgb,var(--soft) 65%,var(--panel))}
-html body #main #x146 .cbwarn.cbwarn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0 0 0 12px;min-height:46px;border:0!important;border-radius:4px;background:color-mix(in srgb,var(--warn) 11%,var(--panel));color:var(--warn);font:400 16px/1.25 var(--narrow);overflow:hidden}
-html body #main #x146 .cbwarn .btn{min-height:46px;margin:0;border:0;border-radius:0;background:var(--soft);color:var(--ink);font:700 16px/1.2 var(--narrow)}
-body.x146c #main .mis99.on.mis99{min-height:44px;margin-bottom:0!important}body.x146c #main .mis99.on .btn{min-height:44px}
-html body .x146d .x150st button{border:1px solid transparent;border-radius:4px;background:var(--soft)}html body .x146d .x150st button[aria-checked=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 34%,var(--panel))}
-html body dialog:is(.x39hp,.x146d) :is(.btn,.x146a):disabled:not(.x154x):not(#z){background:color-mix(in srgb,var(--soft) 65%,var(--panel))!important}
-html body #main #x146 .cbwarn .btn{display:inline-flex;align-items:center;padding:0 14px}
-/* до боя главная кнопка одна: «Начать бой» */
-body.x146c #x146 .x146wi .x146a.primary.primary{background:var(--soft);color:var(--ink)}
-</style>
 <script>
 /* ===== ux154: до боя оружие видно сразу, пустой журнал объясняет себя ===== */
 (function(){
+/* строка свойств оружия целиком, пока «Ход» помещается без прокрутки; иначе свойства за счётчиком */
+let openP="";
+function props(){const l=document.querySelector("body.x146f #x146 .x159p");if(!l)return;const T=l.querySelectorAll(".x146t"),on=document.querySelector("#x146 .x146pick [aria-checked=true]"),id=(on?on.dataset.x146:"")+C.id;if(T.length<3)return;
+  requestAnimationFrame(()=>{if(!l.isConnected||l.previousElementSibling.matches(".x159b")||document.documentElement.scrollHeight<=innerHeight)return;
+    const show=openP===id||!!l.querySelector("[aria-expanded=true]"),b=document.createElement("button");b.type="button";b.className="x146t x159b";b.textContent="свойства: "+T.length;b.setAttribute("aria-expanded",show);l.hidden=!show;l.before(", ",b);
+    b.onclick=()=>{const v=l.hidden;openP=v?id:"";l.hidden=!v;b.setAttribute("aria-expanded",v);};});}
 /* если с раскрытым оружием экран прокручивается и игрок сам не решал, оно сворачивается; когда помещается, строка сворачивания не нужна */
 function calm(){const d=document.querySelector("body.x146c #x146 .x146wd");if(!d)return;requestAnimationFrame(()=>{if(!d.isConnected)return;let v=null;try{v=localStorage.getItem("x154w");}catch(e){}
   if(!d.open){d.classList.add("x154s");return;}if(document.documentElement.scrollHeight<=innerHeight)return;
   d.classList.add("x154s");if(v==null){X3.tight153=C.id+innerHeight;d.classList.add("x153q");d.open=false;}});}
 function emptyLog(){const c=document.querySelector('#main[data-x86t="log"] .card.combat');if(c&&!c.querySelector(".cblog"))c.insertAdjacentHTML("beforeend",'<div class="cblog"><div class="cblogh"><b>Журнал боя</b></div><p class="note">Здесь появятся броски и действия боя.</p></div>');}
-const r0=render;render=function(){const out=r0.apply(this,arguments);if(STEP===10)for(const f of [calm,emptyLog])try{f();}catch(e){console.error(e);}return out;};
+const r0=render;render=function(){const out=r0.apply(this,arguments);if(STEP===10)for(const f of [calm,emptyLog,props])try{f();}catch(e){console.error(e);}return out;};
 X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
 })();
 </script>
@@ -26334,18 +26025,13 @@ X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error
 html body :is(#x3cbbar,#x146) .btn.x146a{white-space:normal!important;padding:4px;line-height:1.12;font-size:calc(16px*var(--tc,1));height:auto!important}
 html body :is(#x3cbbar,#x146) .btn.x146a>span{white-space:normal!important;max-width:100%;font-size:inherit;line-height:inherit;text-align:center}
 html body :is(#x3cbbar,#x146) .btn.x146a small{font-size:calc(14px*var(--tc,1));line-height:1.1;white-space:normal!important}
-html body #x146 .btn.x146a.primary{font-size:calc(18px*var(--tc,1))}
+html body #x146 .btn.x146a.primary{font-size:calc(16px*var(--tc,1))}
 html body #x3cbbar .x146bar{align-items:stretch}
 html body .x86tabs.x86tabs{flex-wrap:nowrap!important}
-html body.x86 #main .x86tabs .x86t{font-size:calc(16px*var(--tc,1))!important;padding-inline:4px;flex:1 1 auto}
+html body.x86 #main .x86tabs .x86t{font-size:calc(14px*var(--tc,1))!important;padding-inline:4px;flex:1 1 auto}
 html body.x86 #main .x86tabs .x86t.x113ed{flex:0 0 44px;padding:0}
-html body .x86tabs .x86b{font-size:calc(14px*var(--tc,1))!important}
-html body #main .x153rd small{font-size:calc(14px*var(--tc,1))!important}
-html body #main .x153rd b{font-size:calc(22px*var(--tc,1))!important}
-html body #main .x153rd>:first-child b{font-size:calc(28px*var(--tc,1))!important}
-html body #main .x153rd b.x146pct{font-size:calc(18px*var(--tc,1))!important}
-html body #main .x153rd>*{padding-inline:8px}html body #main .x153rd>:first-child{padding-left:12px}
-html body .x146pick button{font-size:calc(15px*var(--tc,1))!important;overflow:hidden}
+html body .x86tabs .x86b{font-size:calc(12px*var(--tc,1))!important}
+html body .x146pick button{font-size:calc(16px*var(--tc,1))!important;overflow:hidden}@media(max-width:380px){html body .x146pick button{font-size:calc(15px*var(--tc,1))!important}}
 html body .x146pick button small{font-size:calc(14px*var(--tc,1))!important}
 /* окно «Тест»: крестик всегда на месте */
 html body .x90dhd h3,html body .x150hd h3{min-width:0;flex:1 1 0;line-height:1.15;font-size:calc(21px*var(--tc,1))}
@@ -26355,7 +26041,7 @@ html body .x139t.x139t.x38st .sname.sname,html body #x90dlg .x90dg .btn.x38st .s
 html body .x38st .sval{font-size:calc(24px*var(--tc,1))!important}
 /* «Кубы»: два ряда вместо обрезанного «Невозможный» */
 html body .x38seg .pill{font-size:calc(13.5px*var(--tc,1))!important;padding-inline:2px;white-space:nowrap}
-html body .x87tabs .x86t{font-size:calc(15px*var(--tc,1))!important;padding-inline:2px}
+html body .x87tabs .x86t{font-size:calc(14px*var(--tc,1))!important;padding-inline:2px}
 html body #main #x3tal .x3tsec label{flex-wrap:nowrap!important}html body #main .x3tsec label>input{flex:0 0 auto}
 html body .btn.x93dem,html body #x146 .missec .btn,html body [data-slot="view"] .btn{white-space:normal;text-overflow:clip;overflow:visible}
 html body .x100fin .btn,html body .x100fin~.btn{font-size:calc(16px*var(--tc,1))}
@@ -26379,326 +26065,70 @@ function fit(){try{const p=document.createElement("span"),f="100px sans-serif",t
 X3.fit155=fit;fit();addEventListener("resize",fit);document.addEventListener("visibilitychange",()=>{if(!document.hidden)fit();});
 })();
 </script>
-<style id="ux156">
-/* ===== ux156: «Ход» одним строем: панели показывают и открывают, заливка только у действий ===== */
-/* полоса состояния: цифры на одной линии */
-html body #main[data-x86t] .mstrip.mstrip{margin-bottom:4px!important}
-html body #main[data-x86t] .mstrip.mstrip>.msfate{display:grid!important;align-content:center;gap:7px}
-/* вкладки: метка рядом с названием, все подписи на одной линии */
-html body.x86 #main[data-x86t] .x86tabs .x86t.x86t{display:flex;flex-direction:row!important;align-items:center;justify-content:center;flex-wrap:nowrap;gap:5px;min-height:44px;height:44px;padding-block:0;line-height:1.2;white-space:nowrap}
-html body.x86 #main[data-x86t] .x86tabs .x86t.x113ed{align-items:center}
-html body.x86 #main[data-x86t] .x86tabs .x86b.x86b{display:inline;margin:0;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
-html body.x86 #main[data-x86t] .x86tabs [data-x86tab="dmg"] .x86b:not(.bad){display:none}
-html body.x86 #main[data-x86t] .x86tabs .x86b.bad{color:var(--warn)}
-/* оружие: выбор без сетки линий, у всего один левый край */
-html body #main #x146 .x146pick.x146pick{gap:2px;padding:2px;border:0;background:var(--panel)}
-html body #main #x146 .x153w>.x146pick{border-bottom:1px solid var(--line)}
-html body #main #x146 .x146pick button{padding:4px 4px 4px 10px;border-radius:3px;box-shadow:none;background:none;text-align:left;hyphens:manual;overflow-wrap:normal}
-html body #main #x146 .x146pick button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body #main #x146 .x146pick [aria-checked=true]{background:color-mix(in srgb,var(--accent) 34%,var(--panel))}
-html body #main #x146 .x146pick>button:last-child{grid-column:auto}
-@media(hover:hover){html body #main #x146 .x146pick [aria-checked=false]:hover{background:var(--soft)}}
-/* название и свойства */
-#x146 .x156h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin:0 -12px 0 0}
-#x146 .x156h>b{min-width:0;padding-top:2px;font:700 calc(18px*var(--tc,1))/1.15 var(--narrow)!important}
-#x146 .x156p{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;margin:-4px 0;padding:0 14px 0 8px;border:0;background:none;color:var(--accent);font:400 calc(16px*var(--tc,1))/1.2 var(--narrow);cursor:pointer}
-#x146 .x156p::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-#x146 .x156p[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
-#x146 .x156p:focus-visible,#x146 .x156l button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-#x146 .x153hd:has(.x156h){padding:0 12px}
-#x146 .x153hd:has(.x156h) .note{display:block;margin:0 0 6px}#x146 .x153hd .note:empty{display:none!important}
-#x146 .x156l{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 12px 12px;border-top:1px solid var(--line)}#x146 .x156l[hidden]{display:none}
-#x146 .x156l .x146t{min-height:40px;margin:0;padding:0 10px;border:1px solid transparent;border-radius:4px;background:var(--soft);color:var(--ink);font:400 15px/1.2 var(--narrow);text-decoration:none}
-#x146 .x156l .x146t::first-letter{text-transform:uppercase}
-#x146 .x156l .x146t[aria-expanded=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 24%,var(--soft))}
-#x146 .x156l>.x146ex{flex:1 0 100%;box-sizing:border-box;margin:0!important}#x146 .x153rd+.x146ex{margin:0 12px 10px!important}
-html body #main[data-x86t] .missec p.note{margin:8px 0 10px!important}
-/* цифры: урон бросается по касанию, об этом говорит кубик */
-html body #main .x153rd [data-dmg] b{text-decoration:none}
-#x146 .x153rd [data-dmg] .x153i{width:15px;height:15px;margin:0 0 0 5px;vertical-align:-2px;color:var(--accent)}
-/* «Приёмы», «Снаряжение», «Класс» открывают окна: одна полоса, а не три кнопки */
-html body #main #x146 .x146lo{gap:1px;border-radius:4px;overflow:hidden;background:var(--line)}
-html body #main #x146 .x146lo>.btn.x146a{border:0;border-radius:0;background:var(--panel)}
-html body #main #x146 .x146lo>.btn.x146a small{color:var(--muted);opacity:1}
-html body #main #x146 .x146lo>.btn.x146a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-@media(hover:hover){html body #main #x146 .x146lo>.btn.x146a:hover{background:var(--soft)}}
-@media(min-width:350px){html:not(.x155z) body #main #x146 .x146lo:not(:has(>:nth-child(4))) .x153i{display:inline-block;width:16px;height:16px;margin-right:5px;vertical-align:-3px;color:var(--accent)}}
-/* класс: главная кнопка на экране одна, «Стрелять» */
-html body #main #x146 #x3cls#x3cls .btn.primary:not(:disabled){border:1px solid transparent;background:color-mix(in srgb,var(--accent) 22%,var(--panel));color:var(--ink);font-weight:400;font-size:calc(16px*var(--tc,1))}
-/* мелочи: один шрифт, отступ у флажка, «По мне попали» в одну строку на узком экране */
-html body #main .mis99 .btn.btn,html body #main[data-x86t] .missec p.note,html body #main[data-x86t="log"] .cblog .note{font-family:var(--narrow)}
-html body #main[data-x86t="tal"] #x3tal .x3cfsw:has(>[type=checkbox]){box-sizing:border-box;padding:0 12px;border:0;border-radius:4px;background:var(--soft)}
-@media(max-width:380px){body.x146c .x146bar .x146a.dng .x153i{display:none}}
-@media(max-width:350px){#x146 .x156h{gap:4px}#x146 .x156h>b{font-size:calc(16px*var(--tc,1))!important}#x146 .x156p{padding:0 12px 0 4px}}
-@media(max-width:560px) and (max-height:760px){html body #main #x146 .x146pick.x146pick{gap:1px;padding:1px}html body #main #x146 .x146pick button{padding-block:1px}#x146 .x156h{min-height:32px}#x146 .x156p{margin:-6px 0}#x146 .x153hd:has(.x156h) .note{margin-bottom:2px}}
-/* пометки «Без Выучки −2» и прочие: строка текста, рамка кнопки ни к чему */
-html body #main #x146 .x153hd:has(.x156h) .note :is(span,.x35tag):not(button){min-height:0;margin:0 10px 0 0;padding:0;border:0;background:none;color:var(--warn);font:700 calc(15px*var(--tc,1))/1.25 var(--narrow)}
-</style>
-<script>
-/* ===== ux156: свойства оружия свёрнуты за счётчиком, урон одним числом, имена гранат целиком ===== */
-(function(){
-let open=false,last="";
-/* «1d10+3 +3» → «1d10+6»: только сложение готовых чисел, бросок не меняется */
-const sum=X3.sum156=t=>{const m=/^(\d+d\d+)((?:\s*[+\-−]\s*\d+){2,})$/.exec(t.trim());if(!m)return t;const n=m[2].replace(/−/g,"-").replace(/\s+/g,"").match(/[+-]\d+/g).reduce((a,x)=>a+Number(x),0);return m[1]+(n?(n>0?"+":"−")+Math.abs(n):"");};
-function props(){const hd=document.querySelector("#x146 .x153hd"),p=hd&&hd.querySelector(".note"),b=hd&&hd.querySelector("b");if(!p||hd.querySelector(".x156h"))return;
-  const T=[...p.querySelectorAll(":scope>.x146t")],on=document.querySelector('#x146 .x146pick [aria-checked=true]'),id=on?on.dataset.x146:b.textContent;if(id!==last){last=id;open=false;}
-  if(T.length<3)return;
-  const l=document.createElement("div");l.className="x156l";l.id="x156l";l.hidden=!open;
-  T.forEach(t=>{const n=t.nextSibling;if(n&&n.nodeType===3)n.data=n.data.replace(/^\s*[,.]\s*/,"");l.append(t);});p.normalize();if(!p.textContent.trim())p.textContent="";
-  const h=document.createElement("div");h.className="x156h";b.before(h);h.append(b);
-  h.insertAdjacentHTML("beforeend",`<button type="button" class="x156p" aria-expanded="${open}" aria-controls="x156l">Свойства ${T.length-1}</button>`);
-  /* список под цифрами: при раскрытии «Не больше» и «Урон» остаются на месте */
-  const rd=document.querySelector("#x146 .x153rd"),ex=hd.nextElementSibling;rd.after(l);if(ex&&ex.matches('.x146ex[role="status"]')){const t=l.querySelector("[aria-expanded=true]");(t||rd).after(ex);
-    /* у модификации свой текст, а не общее описание оружия */
-    const n=t&&t.dataset.x146.split("|")[1],m=n&&n!=="Описание"&&/^Описание оружия:/.test(ex.textContent)&&MODS.find(x=>x.name&&x.name.toLowerCase()===n.toLowerCase());if(m)ex.textContent=ARS[m.i].text;}
-  h.lastChild.onclick=e=>{open=!open;if(!open){const t=l.querySelector('[aria-expanded=true]');if(t){t.click();document.querySelector("#x146 .x156p")?.focus();return;}}l.hidden=!open;e.currentTarget.setAttribute("aria-expanded",open);};}
-function names(){document.querySelectorAll("#x146 .x146pick button>span").forEach(s=>{const t=s.textContent;if(!t.endsWith("…"))return;const k=t.slice(0,-1),w=(s.parentNode.getAttribute("aria-label")||"").replace(/\u00ad/g,"").split(/[\s,«»]+/).find(x=>x.toLowerCase().startsWith(k.toLowerCase()));if(w)s.textContent=w;});}
-function dmg(){const c=document.querySelector("#x146 .x153rd [data-dmg]");if(!c||c.querySelector("svg"))return;const b=c.querySelector("b");b.textContent=sum(b.textContent);
-  c.querySelector("small").insertAdjacentHTML("beforeend",'<svg class="x153i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>');}
-const r0=render;render=function(){const out=r0.apply(this,arguments);if(STEP===10)for(const f of [props,names,dmg])try{f();}catch(e){console.error(e);}return out;};
-X3.rq||(X3.rq=1,queueMicrotask(()=>{X3.rq=0;try{render();}catch(e){console.error(e);}}));
-})();
-</script>
-<style id="ux157">
-/* окно «Снаряжение»: кнопки уходят под название, если самое длинное слово рядом с ними не помещается */
-#x150gd .x150i{display:flex;flex-wrap:wrap}#x150gd .x150i>details{flex:999 1 0;min-width:min-content}#x150gd .x150i>.x150b{flex:1 0 auto}#x150gd .x150b .x146a{flex:1}
-/* мины: взрыватель и подрыв */
-.x157m{flex:1 0 100%;display:flex;gap:6px;align-items:stretch}.x157m .x146m{flex:1 1 0;min-width:0;min-height:44px}
-
-/* ===== один вид на всех экранах, как в «Миссии»: у панелей и кнопок нет рамок, рамка только у полей ввода и у выбранного ===== */
+<style id="ux159">
+/* ===== ux159: прежний вид (рамки, вкладки-кнопки). Здесь только то, без чего новые механики и крупный шрифт не работают ===== */
 @media screen{
-html body:not(#_):not(#_) #main{background-image:none!important}
-
-/* --- панели --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) :is(.card,.trkl,.group,.lcard,.arsgrp,.x92xp,.dblk,.entry,.defpanel,.x3tbl,.x3prev,.sec:where(:not(.x113one))){border:0!important;border-radius:4px!important;background:var(--panel)!important;box-shadow:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) :is(.card,details.sec)::before,html body:not(#_):not(#_) :where(#main:not([data-x86t])) :is(.card,details.sec)::after{border:0!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) #sheet details.sec .card,html body:not(#_):not(#_) :where(#main:not([data-x86t])) .card :is(.iblk,.trkl,.entry,.card),html body:not(#_):not(#_) :where(#main:not([data-x86t])) #clsList{background:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) #clsList{padding:0!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .iblk{margin:0!important;padding:12px 0!important;border:0!important;border-radius:0!important;background:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .iblk+.iblk,html body:not(#_):not(#_) :where(#main:not([data-x86t])) h3+.iblk,html body:not(#_):not(#_) :where(#main:not([data-x86t])) .clshead+.iblk{border-top:1px solid var(--line)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .hintbody,html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .hintbody{margin:0!important;border:0!important;border-radius:0 0 4px 4px!important;background:var(--soft)!important}
-
-/* --- кнопки --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn,.pill),html body:not(#_):not(#_) :where(#main[data-x86t]) :is(.btn,.pill){box-sizing:border-box}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn,.hintbtn,.ck,.opt,.kitopt,.x3oc,.stbtn,.x38st):where(:not(.primary,.eq)){border:1px solid transparent!important;border-radius:4px!important;box-shadow:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn,.hintbtn,.ck,.opt,.kitopt,.x3oc,.stbtn,.x38st):where(:not(.primary,.eq)){background-color:var(--soft)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn,.hintbtn,.pill){font-family:var(--narrow)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .btn:where(:not(.x38st,.x3ib)){font-size:calc(16px*var(--tc,1))}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn.primary,.ck.eq){border:1px solid transparent!important;border-radius:4px!important;box-shadow:none;font-family:var(--narrow)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn:disabled,.btn[aria-disabled="true"],.x83off,.x54off,.ck:disabled){border:1px solid transparent!important;background:color-mix(in srgb,var(--soft) 45%,transparent)!important;color:var(--muted)!important;opacity:1}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .btn.danger:not(:disabled){background:color-mix(in srgb,var(--warn) 11%,var(--panel));color:var(--warn)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.opt,.kitopt,.x3oc,.btn:not(.primary),.stbtn,.lcard,.ck)[aria-pressed="true"],html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x3tr,.x3chr).on{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 24%,var(--soft))!important;box-shadow:none!important}
-@media(hover:hover){html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn,.hintbtn,.ck,.opt,.kitopt,.x3oc,.stbtn,.x38st):where(:not(.primary,.eq,:disabled)):hover{border-color:var(--accent)!important}}
-/* кнопка-значок */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x3ib,.x102x){border-color:transparent!important;background:none!important;color:var(--muted)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3ib:hover,html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102x:hover{color:var(--ink)}
-
-/* --- вкладки первого уровня: подчёркнутая строка; второго — выбор внутри одной панели --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x111lh{padding:0!important}html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x111lh>.sheetacts{gap:0;margin:0}html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x111lh>.sheetacts :is(.btn,summary){flex:none;height:44px;min-height:44px;margin:0}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x87tabs:where(:not(.x91sub)){gap:0!important;align-content:start}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x87tabs:where(:not(.x91sub)) .x86t{position:relative;flex-direction:row!important;gap:5px;height:44px;min-height:44px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font-size:calc(16px*var(--tc,1))!important;font-weight:700}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x87tabs:where(:not(.x91sub)) .x86t[aria-selected=true]{color:var(--ink)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x87tabs:where(:not(.x91sub)) .x86t[aria-selected=true]::after{content:"";position:absolute;inset:auto 6px 0;height:3px;background:var(--accent)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x87tabs .x86b{padding:0;border:0;background:none!important;color:var(--muted)!important;font-size:calc(14px*var(--tc,1));font-weight:400}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x87tabs .x86b.bad{color:var(--warn)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x38seg{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x91sub,html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x38seg{display:grid;gap:2px!important;padding:2px!important;border:0!important;border-radius:4px;background:var(--panel)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .card .x38seg,html body:not(#_):not(#_) :where(#main:not([data-x86t])) .sec .x38seg,html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x38seg{background:var(--soft)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x91sub .x86t,html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x38seg .pill{min-height:44px!important;height:auto;margin:0;padding-block:4px;border:0!important;border-radius:3px!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;font:400 calc(15px*var(--tc,1))/1.15 var(--narrow)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x91sub .x86t[aria-selected=true],html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x38seg .pill[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 34%,var(--panel))!important;font-weight:700!important}
-
-/* --- выбор «пилюлями» --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .pill{min-height:44px;border:1px solid transparent;border-radius:4px;background:var(--soft);color:var(--ink);font-size:calc(16px*var(--tc,1))}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .pill[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 24%,var(--soft));color:var(--ink);font-weight:700}
-
-/* --- поля и флажки --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(input.inp,select.sel){border:1px solid var(--line)!important;border-radius:4px;background-color:var(--soft);font-family:var(--narrow)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) textarea.inp{border:1px solid var(--line);border-radius:4px;background-color:var(--soft)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--muted);border-radius:4px;background:transparent;cursor:pointer}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) input[type=checkbox]:checked{border-color:var(--accent);background:var(--accent)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) input[type=checkbox]:disabled{opacity:.5}
-/* счётчик: минус, число, плюс на одной заливке */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x102step,.trkrow){border:0!important;border-radius:4px!important;background:var(--soft)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x102step,.trkrow) :is(.inp,.fateval){border:0!important;background:none!important;text-align:center;font-weight:700}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .trkrow .pm,html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102step>button{border:0!important;border-radius:4px;background:none!important;color:var(--accent);font-size:20px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .trkrow:not(:has(>:first-child:is(.pm)))>.pm:nth-of-type(1){order:-1}
-
-/* --- предупреждения и сообщения --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x41pend.x41pend{border:0!important;border-radius:4px;background:color-mix(in srgb,var(--base) 14%,var(--panel))!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .okbox{border:0!important;border-radius:4px;background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .warnbox{border:0!important;border-radius:4px;background:color-mix(in srgb,var(--warn) 14%,var(--panel))}
-
-/* --- списки: строки в одной панели через тонкую линию --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .ggrp{border-radius:4px;background:var(--panel)!important;overflow:hidden}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .ggh{padding:8px 12px!important;border:0!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .ggn{padding:0!important;border:0!important;background:none!important;color:var(--muted);font-size:14px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .ggrp .geartbl tr[data-gid]{margin:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .entry+.entry{margin-top:0!important;border-top:1px solid var(--line)!important;border-radius:0!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .entry:has(+.entry){margin-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .entry:has(+.entry)+.entry:not(:has(+.entry)),html body:not(#_):not(#_) :where(#main:not([data-x86t])) .entry+.entry:not(:has(+.entry)){border-radius:0 0 4px 4px!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .lgrid{gap:0!important;border-radius:4px;background:var(--panel);overflow:hidden}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .lcard{border-radius:0!important;padding:12px!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .entry{margin:0!important;padding:12px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .arsgrp{margin:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .arsgh{padding-inline:0!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x129list{border:0!important}html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x129list .x129main{padding-inline:0!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3tr{border:1px solid transparent;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3tr.static{background:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x3prevgrid{gap:0}html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x3pv{border:0;border-top:1px solid var(--line);border-radius:0;padding-inline:0}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) :is(.lcard,.x129row)+:is(.lcard,.x129row){border-top:1px solid var(--line)!important}
-.x3sheet.x3sheet{border-radius:4px 4px 0 0}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3chr{border:1px solid transparent;border-radius:4px;background:var(--soft)}
-
-/* --- мелочи создания, листа и лора --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .card>.rollrow:last-child{margin-bottom:0}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .card.x3tbl:not([open]){padding-block:2px!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3ocm{padding:0;border:0!important;background:none!important;color:var(--muted);font-size:14px;letter-spacing:0;text-transform:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3oc[aria-pressed=true] .x3ocm{color:var(--accent);font-weight:700}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3ock{font-size:14px;letter-spacing:0;text-transform:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .groups .group h3{margin:0 0 8px!important;font:700 16px/1.2 var(--narrow)!important;letter-spacing:0;text-transform:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .dossier{border:0!important;border-radius:4px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .stamp{border:0;border-radius:4px;background:none;padding:0}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x91dmg>label:has(>[type=checkbox]){border:0!important;border-radius:4px!important;background:var(--soft)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) details.sec>summary{border-bottom:1px solid var(--line)}html body:not(#_):not(#_) :where(#main:not([data-x86t])) details.sec>summary>h3{border:0!important}
-html body:not(#_):not(#_) .x3railbar.x3railbar{border:0!important;border-radius:4px!important}
-html body:not(#_):not(#_) :is(.totop,.x3navmore){border-radius:4px}
-
-html body:not(#_):not(#_) .x3railbar *{text-transform:none!important;letter-spacing:0!important}
-
-/* --- раскрытый предмет или талант: показатели через тонкую черту, как у оружия в «Миссии» --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x118spec,.x130spec,.x122spec,.dfgrid){gap:0 12px!important;border:0!important;border-radius:0!important;background:none!important;overflow:visible!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x118sc,.x122sc,.dfi){position:relative;gap:0!important;padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x118sc,.x122sc,.dfi)+:is(.x118sc,.x122sc,.dfi)::before{content:"";position:absolute;left:-7px;top:4px;bottom:4px;width:1px;background:var(--line)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x118sc small,.x122sc small,.dfi .msl){font:400 calc(14px*var(--tc,1))/1.25 var(--narrow)!important;letter-spacing:0!important;color:var(--muted)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x118spec .x118sc,.dfi) b{font-size:calc(22px*var(--tc,1))!important;line-height:1.3!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x130spec .x118sc b{font-size:calc(17px*var(--tc,1))!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .dmgbtn{position:relative;border:0!important;background:none!important;color:var(--accent);text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x118sc .dmgbtn{margin:0!important;padding:0!important;min-height:0!important;font-size:calc(22px*var(--tc,1))!important;line-height:1.3!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x118sc .dmgbtn::after{content:"";position:absolute;inset:-14px -6px -6px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .ammo:where(:not(.combat .ammo)){margin-top:0!important;padding:0!important;border:0!important;background:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .pm.sm{border:0!important;border-radius:4px;background:var(--soft)!important;color:var(--accent)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x118on,html body:not(#_):not(#_) :where(#main:not([data-x86t])) .geartbl label.note{min-height:44px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .stile .smods.x150m{border:0!important;border-radius:0 0 4px 4px;background:var(--panel)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .stile .smods.x150m .btn{min-height:44px!important;font-size:calc(16px*var(--tc,1))!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .ged{padding:12px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .gedh,html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x135s>h4{font:700 calc(17px*var(--tc,1))/1.25 var(--narrow)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
-
-/* --- правка вручную: подпись сверху, поле во всю ширину --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .trk>label{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end;gap:4px!important;padding:0!important;text-align:left;border:0!important;background:none!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .trk>label>:is(.inp,.sel){width:100%!important;min-height:44px}
-
-/* --- кубики и шаги создания --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .chip{border:1px solid transparent;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .chip.drop{border:1px dashed var(--muted);background:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .chip:has(>input){border-color:var(--line)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .choice{border:0!important;border-radius:4px!important}
-nav.rail.rail .rbtn .rst{align-self:flex-start;max-width:100%}
-
-/* --- читаемость на выбранном и размер под палец --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.btn,.opt,.kitopt,.x3oc,.stbtn)[aria-pressed="true"] :is(small,.note,.x3ock,.x3ocm,.sname),html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.x3tr,.x3chr).on :is(.x3n,.note),html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x135seg .btn[aria-pressed="true"]{color:var(--ink)!important}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .iblk.pot .iblk-t{color:var(--x44baseT,var(--base))}
-html body:not(#_):not(#_) #x146 .btn.x146a>small{color:color-mix(in srgb,var(--ink) 35%,var(--muted))}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x130more>summary{min-height:44px;font-size:calc(16px*var(--tc,1))}
+/* окна: крестик на одном месте, заголовок не выталкивает его */
+.x153i{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.x154x.x154x.x154x{flex:none;display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0}
+.x146d .x150hd h3{min-width:0}
+/* до боя: оружие раскрыто, если помещается */
+.x153q::details-content{transition:none!important}
+.x154as{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font:400 16px/1.3 var(--narrow)}.x154as b{flex:none;font-weight:400;color:var(--muted)}
+/* окно «Снаряжение» и мины */
+#x150gd .x150i{display:flex;flex-wrap:wrap}#x150gd .x150i>details{flex:999 1 0;min-width:min-content}#x150gd .x150i>.x150b{flex:1 0 auto}#x150gd .x150b .x146a{flex:1}
+.x157m{flex:1 0 100%;display:flex;gap:6px;align-items:stretch}.x157m .x146m{flex:1 1 0;min-width:0;min-height:44px}
+html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x118acts>[data-mine]{grid-column:1/-1}
+/* размер под палец */
+html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .btn:where(:not(.x3ib,.x38st)),html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(input.inp,select.sel){min-height:44px}
+html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x130more>summary{min-height:44px}
 html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.delico,.pedit),html body:not(#_):not(#_) :where(#main:not([data-x86t])) .trkl>.inline>.btn{position:relative}
 html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(.delico,.pedit)::after{content:"";position:absolute;inset:-4px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) td .delico::after{inset:-4px 0 -4px -8px} /* справа край таблицы: выступ заставлял её ездить вбок */
+html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) td .delico::after{inset:-4px 0 -4px -8px}
 html body:not(#_):not(#_) :where(#main:not([data-x86t])) .trkl>.inline>.btn::after{content:"";position:absolute;inset:-7px 0}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x118acts>[data-mine]{grid-column:1/-1}
-
-/* на широком экране «Назад» и «Далее» уезжали за правый край: строка состояния занимала всю ширину */
+html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x118on,html body:not(#_):not(#_) :where(#main:not([data-x86t])) .geartbl label.note{min-height:44px}
+/* узкий экран, крупный шрифт, планшет: ничего не выходит за край */
 @media(min-width:701px){html body:not(#_):not(#_) :where(#main:not([data-x86t])) .navbtns{flex-wrap:wrap}}
-/* --- узкий экран, крупный шрифт, планшет --- */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .btn:where(:not(.x3ib,.x38st)),html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) :is(input.inp,select.sel){min-height:44px}
 html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x3pv>span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 html body:not(#_):not(#_) :where(#main:not([data-x86t])) .group>h3{overflow-wrap:anywhere;hyphens:auto}
 nav.rail.rail .rbtn .rttl{white-space:normal;overflow:visible;overflow-wrap:anywhere;hyphens:auto}
+nav.rail.rail .rbtn .rst{align-self:flex-start;max-width:100%}
 html body .x146d .x150st button{overflow-wrap:anywhere;hyphens:auto}
 #rollPanel label.note.inline{flex-wrap:wrap}#rollPanel .x102step{flex:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .stile.sedit .sedlab{grid-template-columns:minmax(0,1fr) 64px!important;gap:6px!important;min-height:56px;padding:6px 8px!important;border-radius:4px;box-shadow:none;letter-spacing:0;text-transform:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .stile.sedit :is(.sico){display:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .stile.sedit .sname{grid-column:1;font-size:calc(14px*var(--tc,1));overflow-wrap:anywhere;hyphens:auto}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .stile.sedit .sedinp{grid-column:2!important;grid-row:1;width:64px!important;padding:4px!important;text-align:center;font:700 calc(22px*var(--tc,1))/1 var(--narrow)}
-
-/* --- шторка броска: одна на всех экранах --- */
-.rollpanel.rollpanel{border-radius:4px 4px 0 0!important}
-html body:not(#_):not(#_) #rollPanel .x38acts .btn{min-height:46px;border-color:transparent;border-radius:4px;background:var(--soft);font:400 16px/1.2 var(--narrow)}
-html body:not(#_):not(#_) #rollPanel .x102step{border:0;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) #rollPanel .x102step>button{color:var(--accent)}
-html body:not(#_):not(#_) #campHost{border:0;border-radius:4px}
-
-/* --- «Миссия» до начала: та же полоса и панель без рамок --- */
-html body:not(#_):not(#_) #main .mis99.off{border:0;border-radius:4px;background:var(--panel)}
-html body:not(#_):not(#_) #main .x101off{padding:0 2px;border:0;font-family:var(--narrow);font-size:16px}
-html body:not(#_):not(#_) #main .mstrip .msi:is(.mshp,.x40mod)>.msb{grid-row:1/3;align-self:stretch;height:auto!important;min-height:44px!important;margin:0}
-html body:not(#_):not(#_) #main .mstrip .msi:is(.mshp,.x40mod)>.msl{grid-column:2;grid-row:1;margin:0}
-html body:not(#_):not(#_) #main .mstrip :is([data-hpd="1"],[data-x40mod="1"]){grid-column:3}
-html body:not(#_):not(#_) #main .mstrip .msl:not(.x40mod>*),html body:not(#_):not(#_) #main .mstrip .x40mod .msl::before{font-size:13px!important}
-
-@media(max-width:560px){html body:not(#_):not(#_) #main .mstrip.x146tight>.msi.x40mod{min-width:52px!important}}
+html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x38seg{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .entry>.inline:has(>.delico)>h5{flex:1 1 0;min-width:0}
+html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102hd{flex-wrap:wrap!important}html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102hd h3{flex:1 1 0}html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102hd>.note{order:3;flex:1 0 100%;margin:0!important}
+html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .duskbox .duskrow{grid-template-columns:minmax(min-content,1fr) 44px 36px 44px auto;gap:4px}html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .duskbox .pm{height:44px}
 html body:not(#_):not(#_) :where(#main[data-x86t]) .mstrip .mshp>.msl{justify-self:center;overflow:visible;white-space:nowrap!important}
-@media(max-width:359px){html body:not(#_):not(#_) #main .mstrip .x40mod .msl{font-size:0!important}html body:not(#_):not(#_) #main .mstrip .x40mod .msl>span{display:none!important}html body:not(#_):not(#_) #main .mstrip .x40mod .msl::before{content:"К тестам";white-space:nowrap}}
-
-/* --- «Состояние»: ранение, тест и отметки мастера --- */
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x83state :is(.entry,.critblk){margin:0 0 12px!important;padding:12px!important;border:0!important;border-radius:4px!important;background:color-mix(in srgb,var(--warn) 12%,var(--panel))!important}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x83state :is(.entry,.critblk) .btn{font:400 calc(16px*var(--tc,1))/1.2 var(--narrow)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x83state :is(.entry,.critblk) .btn.primary{flex:1 1 100%;font-weight:700}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x83state :is(.entry,.critblk) .btn:not(.primary){border-color:transparent;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x83state .entry .btn:not(.primary){flex:1 1 40%}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x83state .entry>.inline>.note{flex:1 1 100%;text-align:center}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x83state .entry .note{color:color-mix(in srgb,var(--muted) 55%,var(--ink))}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x73res{border:0!important;border-radius:4px!important}
-/* --- погибший, выбор кармы: цвет вместо рамки --- */
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x146stop{border:0;border-radius:4px;background:color-mix(in srgb,var(--warn) 14%,var(--panel))}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .duskbox{border:0!important;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .duskbox .duskrow{grid-template-columns:minmax(min-content,1fr) 44px 36px 44px auto;gap:4px}
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .duskbox .pm{height:44px;border:0!important;border-radius:4px;background:var(--panel)!important;color:var(--accent)}
-
-/* --- шторка броска: крестик не отнимает ширину у текста --- */
+@media(max-width:560px){html body:not(#_):not(#_) #main .mstrip.x146tight>.msi.x40mod{min-width:52px!important}}
+@media(max-width:359px){html body:not(#_):not(#_) #main .mstrip .x40mod .msl{font-size:0!important}html body:not(#_):not(#_) #main .mstrip .x40mod .msl>span{display:none!important}html body:not(#_):not(#_) #main .mstrip .x40mod .msl::before{content:"К тестам";white-space:nowrap;font-size:12px!important}}
+/* шапка хода и название оружия растут вместе с шрифтом телефона, пока помещаются */
+@media(max-width:560px){
+.x146turn>span b,.x146wh b{font-size:calc(20px*var(--tc,1))}.x146turn small{font-size:calc(14px*var(--tc,1));line-height:1.2}
+.x146turn>span small{display:block}
+.x146turn .x146dots.btn.btn{font-size:calc(14px*var(--tc,1))!important}
+.x146turn [data-cbend].btn.btn.btn{font-size:calc(15px*var(--tc,1))}
+}
+@media(max-width:350px){.x146turn{gap:6px}.x146turn .x146dots.btn.btn{padding:4px 5px}.x146turn .x146dots .x146pip i{width:12px;height:12px}.x146turn [data-cbend].btn.btn.btn{width:74px}}
+/* экран из «Ещё» уже открыт: строка раскрытия на нём лишняя */
+html body #main #x146 [data-slot="view"]>details>summary{display:none!important}
+/* «Навыки» в «Миссии»: подпись слева, выбор справа */
+html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt{display:grid;gap:8px}
+html body :is(#main[data-x86t],#x90dlg) .btn.x3skb{height:auto;min-width:0;padding-inline:8px;white-space:normal}
+html body :is(#main[data-x86t],#x90dlg) .btn.x3skb>*{max-width:100%;overflow-wrap:anywhere;hyphens:auto;font-family:var(--narrow)}
+html body :is(#main[data-x86t],#x90dlg) .btn.x3skb b{font-size:calc(16px*var(--tc,1))}html body :is(#main[data-x86t],#x90dlg) .btn.x3skb .note{font-size:calc(13px*var(--tc,1))}
+html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x3skl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,176px);align-items:center;gap:8px;margin:0}
+html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x3skl :is(.sel,.x102step){box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:auto}
+html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x102step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px}
+html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x102step>.inp{width:100%;min-width:0;text-align:center}
+/* шторка броска: крестик не отнимает ширину у текста */
 #rollPanel>.inline{position:relative}
 #rollPanel>.inline>#rollNow{flex:1 1 100%;min-width:0}
 #rollPanel>.inline>#rollNow>.big:first-child{padding-right:40px}
 #rollPanel>.inline>#rollClose{position:absolute;top:-10px;right:-10px;margin:0}
-
-/* --- окна: содержимое --- */
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x3sheeth b{font-size:calc(21px*var(--tc,1));line-height:1.15}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .nbview{border:0!important;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x129mute[aria-pressed=true]{color:var(--ink)!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x129ic{border-color:transparent!important;border-radius:4px;background:var(--soft)!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .m107i{border:0!important;border-radius:4px;background:var(--soft)!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .calcscreen,html body:not(#_):not(#_) :where(#main:not([data-x86t])) .calcscreen{border:0!important;border-radius:4px;background:var(--bg)}
-
-/* --- окна: заголовок и крестик, как в «Миссии» --- */
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102hd h3{font-size:calc(21px*var(--tc,1))!important;line-height:1.15!important}
-html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102hd{flex-wrap:wrap!important}html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102hd h3{flex:1 1 0}html body:not(#_):not(#_) :where(dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .x102hd>.note{order:3;flex:1 0 100%;margin:0!important}
-
-/* --- «Миссия»: «Ещё в бою» (навыки, Взывание), класс не выбран, вкладка «Состояние» --- */
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x40fold>summary{border:0;border-radius:4px;background:var(--panel)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x40fold>summary b{color:var(--ink)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x40fold>.card{border:0!important;border-radius:4px!important;background:var(--panel)!important}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .btn.x3skb{border-color:transparent!important;border-radius:4px!important;background:var(--soft)!important}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .btn.x3skb b{font:700 calc(16px*var(--tc,1))/1.2 var(--narrow)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .btn.x3skb .note{font:400 calc(14px*var(--tc,1))/1.3 var(--narrow)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt{display:grid;gap:8px}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x3skl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,176px);align-items:center;gap:8px;margin:0;font:400 calc(16px*var(--tc,1))/1.2 var(--narrow);color:var(--ink)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x3skl :is(.sel,.x102step){box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:auto}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x102step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:0!important;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x102step>button{min-height:44px;color:var(--accent)}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x3skopt .x102step>.inp{width:100%;min-width:0;border:0;text-align:center}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x3invgrid label{text-transform:none;letter-spacing:0;font-size:calc(14px*var(--tc,1))}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .btn.primary{border-color:transparent!important;border-radius:4px!important}
-html body:not(#_):not(#_) :where(#main[data-x86t]) .x41go{border-color:transparent;border-radius:4px;background:var(--soft)}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .x41go{border-color:transparent;border-radius:4px;background:var(--soft)}
-
-/* --- ранение в шторке броска: цвет вместо рамки --- */
-html body:not(#_):not(#_) #rollNow :is(.x47w,.x72crit){border:0;border-radius:4px}
-html body:not(#_):not(#_) #rollNow :is(.x47w,.x72crit) .btn:not(.primary){border-color:transparent;border-radius:4px;background:var(--soft)}
 .totop.x157z{display:none}
-.toast.toast{border-radius:4px;width:max-content;text-wrap:balance}
-/* название расстройства и мутации занимает строку, корзина стоит справа от него */
-html body:not(#_):not(#_) :where(#main:not([data-x86t]),dialog:not(.x146d):not(#x90dlg):not(#x39hp),.x3sheet) .entry>.inline:has(>.delico)>h5{flex:1 1 0;min-width:0}
-/* телефон набок и планшет: те же размеры под палец, что и на узком экране */
+.toast.toast{width:max-content;text-wrap:balance}
+/* телефон набок и планшет: те же размеры под палец */
 @media(pointer:coarse) and (min-width:561px){
 html body:not(#_):not(#_) :is(#main,dialog,header.top,#rollPanel) :is(.btn,.pill,.jump,.gname,.gedit,.ownname,.pm,.iconbtn,.x3tr,.hintbtn,#charSel,.card>summary,.card>details>summary,.hsec>summary,.vother>summary){min-height:44px}
 html body:not(#_):not(#_) :is(#main,dialog,header.top) :is(.btn.small,.gedit,.pm,.iconbtn,.ownname){min-width:44px}
@@ -26706,13 +26136,7 @@ html body:not(#_):not(#_) :where(#main:not([data-x86t])) .statrow[style*="120px"
 html body:not(#_):not(#_) :is(#main,dialog) .jump{display:inline-flex;align-items:center}
 html body:not(#_):not(#_) :is(#main,dialog) :is(.card,.card>details,.vother)>summary{display:flex;align-items:center}
 }
-/* телефон набок: заголовок окна с крестиком не уезжает при прокрутке, как и на узком экране */
 @media(max-height:500px) and (min-width:561px){dialog>:first-child{position:sticky;top:0;z-index:3;background:var(--panel);box-shadow:0 -24px 0 var(--panel)}}
-/* стрелка раскрытия одна на всё приложение */
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) .choice details>summary,html body:not(#_):not(#_) :where(#main:not([data-x86t])) .card>details>summary{list-style:none}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) :is(.choice details,.card>details:not(.sec,.x85man,.cbset,.rollfeed,.hint,.more),.card.x3tbl)>summary::before{content:"";display:inline-block;box-sizing:content-box;flex:none;width:7px;height:7px;margin:0 12px 0 3px;border:0 solid currentColor;border-width:0 2px 2px 0;opacity:.75;vertical-align:calc(.3em - 4.5px);transform:rotate(-45deg);transition:transform .18s}
-html body:not(#_):not(#_) :where(#main:not([data-x86t])) :is(.choice details,.card>details:not(.sec,.x85man,.cbset,.rollfeed,.hint,.more),.card.x3tbl)[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)}
-@media(prefers-reduced-motion:reduce){html body:not(#_):not(#_) :where(#main:not([data-x86t])) details>summary::before{transition:none}}
 }
 /* запас высоты после закрытия панели броска, см. panelOff */
 body::after{content:"";display:block;height:var(--hold,0px)}
